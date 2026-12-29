@@ -44,7 +44,7 @@ def _clean(text: str) -> str:
 
 
 def _scanned(page: pymupdf.Page) -> bool:
-    chars = len(page.get_text().strip())
+    chars = len(_clean(page.get_text()).strip())
     if chars >= MIN_TEXT_OVER_IMAGE:
         return False
     if chars < MIN_TEXT:

@@ -1,6 +1,7 @@
 import pymupdf
 import pytest
 
+from ris import docs
 from ris.docs import _clean, find_resumes, load_pages, match_quote, norm
 
 
@@ -117,3 +118,13 @@ def test_load_pages_image_with_a_little_text(tmp_path, cover, text, rotate, scan
 
 def test_norm_folds_curly_quotes():
     assert norm("\u2018a\u2019 \u201cb\u201d") == "'a' \"b\""
+
+
+def test_scanned_ignores_private_use_glyphs():
+    class IconPage:
+        rect = pymupdf.Rect(0, 0, 100, 100)
+        derotation_matrix = pymupdf.Identity
+        get_text = staticmethod(lambda: "\ue000" * 40)
+        get_image_info = staticmethod(list)
+
+    assert docs._scanned(IconPage())
