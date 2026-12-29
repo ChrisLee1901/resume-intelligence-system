@@ -29,4 +29,6 @@ def load(env_file: Path = ENV_FILE) -> dict:
             cfg[name] = type(default)(value)
         except ValueError:
             raise ValueError(f"{name} must be an integer") from None
+        if isinstance(default, int) and cfg[name] <= 0:
+            raise ValueError(f"{name} must be a positive integer")
     return cfg
