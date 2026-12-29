@@ -133,7 +133,7 @@ def test_cli_index(monkeypatch, tmp_path):
     assert e.value.code == 0 and seen == [tmp_path]
 
 
-@pytest.mark.parametrize("error", [gemini.ApiError, gemini.DailyQuota])
+@pytest.mark.parametrize("error", [gemini.DailyQuota])
 def test_index_api_error_keeps_the_complete_index(embed, monkeypatch, tmp_path, error):
     cvs, out = tmp_path / "cvs", tmp_path / "index"
     cvs.mkdir()

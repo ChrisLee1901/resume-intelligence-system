@@ -199,7 +199,7 @@ def index_folder(folder: Path, out: Path = INDEX) -> int:
         try:
             data, pages = extract.extract(resume_id, path)
             items.append((data | {"resume_id": resume_id}, pages))
-        except gemini.ApiError:  # quota or outage: a partial index must not replace a complete one
+        except gemini.DailyQuota:  # out of quota: a partial index must not replace a complete one
             raise
         except Exception as e:  # one bad file must not stop the batch
             extract._report(resume_id, e)
