@@ -1,4 +1,5 @@
 import json
+import re
 import sys
 
 import pytest
@@ -12,8 +13,8 @@ def verdict(resume_id, match, *evidence):
     return {"resume_id": resume_id, "match": match, "evidence": [{"page": p, "quote": q} for p, q in evidence]}
 
 
-def reply(*verdicts, answerable=True, text="Jane Doe."):
-    return {"verdicts": list(verdicts), "answerable": answerable, "answer": text}
+def reply(*verdicts, answerable=True, text="Jane Doe.", kind="list"):
+    return {"type": kind, "verdicts": list(verdicts), "answerable": answerable, "answer": text}
 
 
 class Model:
@@ -25,7 +26,10 @@ class Model:
         item = self.replies.pop(0) if len(self.replies) > 1 else self.replies[0]
         if isinstance(item, Exception):
             raise item
-        return {"data": item}
+        alias = {name: a for a, name in re.findall(r'<resume id="(R\d+)" candidate="([^"]*)">', prompt)}
+        names = {"jane": "Jane Doe", "bob": "Bob Roe"}
+        return {"data": item | {"verdicts": [v | {"resume_id": alias.get(names.get(v["resume_id"]), v["resume_id"])}
+                                             for v in item["verdicts"]]}}
 
 
 @pytest.fixture
@@ -56,7 +60,7 @@ def test_line_shape_and_schema_order(model, folder):
     assert ask(folder) == {"id": 7, "answer": "Jane Doe.", "answerable": True,
                            "citations": [{"resume_id": "jane", "page": 1, "quote": "Python developer"}]}
     prompt, schema, _ = model.calls[0]
-    assert list(schema["properties"]) == ["verdicts", "answerable", "answer"]
+    assert list(schema["properties"]) == ["type", "verdicts", "answerable", "answer"]
     assert list(schema["properties"]["verdicts"]["items"]["properties"]) == ["resume_id", "evidence", "match"]
     assert "Who knows Python?" in prompt and "Java developer" in prompt and "job_description" not in prompt
 
@@ -71,19 +75,76 @@ def test_job_description_is_included_when_present(model, folder):
 def test_missing_verdict_is_asked_once_more(model, folder):
     model.replies = [reply(verdict("jane", True)), reply(verdict("jane", True), verdict("bob", False))]
     ask(folder)
-    assert len(model.calls) == 2 and "bob" in model.calls[1][0].split("Question:")[-1]
+    assert len(model.calls) == 2 and re.search(r"no verdict for: R\d\.", model.calls[1][0])
     model.calls.clear()
     model.replies = [reply(verdict("jane", True))]  # still missing: give up
     assert ask(folder)["answerable"] and len(model.calls) == 2
 
 
-def test_named_person_limits_the_context(model, folder):
-    model.replies = [reply(verdict("bob", True, (1, "Java developer")), text="Bob Roe writes Java.")]
-    ask(folder, "What does bob roe do?")
-    assert len(model.calls) == 1 and "Jane Doe" not in model.calls[0][0]
+def test_single_and_compare_trust_answerable(model, folder):
+    model.replies = [reply(verdict("jane", False), verdict("bob", False), text="No, she does not.", kind="single")]
+    result = ask(folder, "Does Jane Doe know Rust?")
+    assert result == {"id": 7, "answer": "No, she does not.", "citations": [], "answerable": True}
+    model.replies = [reply(verdict("jane", True, (1, "Python developer")), verdict("bob", True, (1, "Java developer")),
+                           text="Jane Doe.", kind="compare")]
+    result = ask(folder, "Who knows more Python, Jane Doe or Bob Roe?")
+    assert {c["resume_id"] for c in result["citations"]} == {"jane", "bob"}
+    assert result["answer"] == "Jane Doe."  # names are only added to lists
+
+
+def test_named_person_gets_all_chunks_and_nobody_is_removed(model, folder):
+    model.replies = [reply(verdict("jane", True), verdict("bob", False))]
+    ask(folder, "What does jane doe do?", k=1)
+    prompt = model.calls[0][0]
+    assert "Led the billing team" in prompt and "Bob Roe" in prompt and "excerpts" in prompt
+    assert prompt.index("Python developer") < prompt.index("Led the billing team")  # document order
     model.calls.clear()
-    ask(folder, "Who knows more Java than Bob Roe?")
-    assert "Jane Doe" in model.calls[0][0]
+    ask(folder, "Who leads?", k=1)
+    assert "Led the billing team" not in model.calls[0][0]
+
+
+def test_names_are_folded_and_never_taken_from_the_file_stem(model, tmp_path):
+    pages = lambda: [Page(1, "opening text", False), Page(2, "closing text", False)]
+    retrieve.build_index([({"resume_id": "a", "name": "Nguyễn Văn Đức"}, pages()),
+                          ({"resume_id": "resume", "name": None}, pages())], tmp_path / "vn")
+    model.replies = [reply()]
+    ask(tmp_path / "vn", "Summarise the resume of nguyen van duc", k=1)
+    assert model.calls[0][0].count("closing text") == 1
+
+
+def test_resume_ids_are_aliased(model, tmp_path):
+    retrieve.build_index([({"resume_id": "secret_stem", "name": "Jane Doe"},
+                           [Page(1, "Python developer", False)])], tmp_path / "one")
+    model.replies = [reply(verdict("R1", True, (1, "Python developer")))]
+    assert ask(tmp_path / "one")["citations"][0]["resume_id"] == "secret_stem"
+    assert "secret_stem" not in model.calls[0][0]
+
+
+@pytest.mark.parametrize("question, uses_jd", [("Who fits the role?", True), ("Ai hợp vị trí này?", True),
+                                               ("Who knows Python?", False)])
+def test_job_questions_rank_with_the_job_description(model, folder, monkeypatch, question, uses_jd):
+    answer.JD.write_text("Backend: Go", encoding="utf-8")
+    queries = []
+    monkeypatch.setattr(gemini, "embed", lambda texts: queries.extend(texts) or [[1.0, 0.0] for _ in texts])
+    model.replies = [reply(verdict("jane", True), verdict("bob", False))]
+    ask(folder, question)
+    assert ("Backend: Go" in queries[0]) == uses_jd and "criteria" in model.calls[0][0]
+
+
+def test_retry_error_keeps_the_first_reply(model, folder):
+    model.replies = [reply(verdict("jane", True)), gemini.ApiError("boom")]
+    assert ask(folder)["answerable"]
+    model.replies = [reply(verdict("jane", True)), gemini.DailyQuota("daily")]
+    with pytest.raises(gemini.DailyQuota):
+        ask(folder, fallback=False)
+
+
+def test_evidence_is_capped_at_three_quotes(model, tmp_path):
+    lines = ["Alpha line one", "Bravo line two", "Charlie line three", "Delta line four"]
+    retrieve.build_index([({"resume_id": "a", "name": "Jane Doe"}, [Page(1, "\n".join(lines), False)])],
+                         tmp_path / "four")
+    model.replies = [reply(verdict("jane", True, *[(1, x) for x in lines]))]
+    assert len(ask(tmp_path / "four")["citations"]) == 3
 
 
 def test_missing_names_are_added(model, folder):
@@ -116,6 +177,9 @@ def test_unanswerable(model, folder, data, expected):
 def test_not_found_follows_the_question_language(model, folder):
     model.replies = [reply(verdict("jane", False), verdict("bob", False), text="")]
     assert ask(folder, "Ai biết tiếng Nhật?")["answer"] == answer.NOT_FOUND["vi"]
+    for english in ("Who has a résumé à la mode?", "Does Nguyễn Đức know Java?"):
+        retrieve.build_index([({"resume_id": "d", "name": "Nguyen Duc"}, [Page(1, "x", False)])], folder)
+        assert ask(folder, english)["answer"] == answer.NOT_FOUND["en"]
 
 
 def test_daily_quota_switches_model(model, folder, capsys):
@@ -134,14 +198,14 @@ def test_daily_quota_switches_model(model, folder, capsys):
 def test_answer_file(model, folder, tmp_path, capsys):
     questions = tmp_path / "q.jsonl"
     questions.write_text('{"id": 1, "question": "Who?", "accept": [["GOLD"]]}\n\n'
-                         '{"id": "b", "question": "Who else?"}\nnot json\n', encoding="utf-8-sig")
+                         '{"id": "b", "question": "Who else?"}\nnot json\n{"question": "Who?"}\n', encoding="utf-8-sig")
     good = reply(verdict("jane", True), verdict("bob", False), text="Jane Doe \ud800")
-    model.replies = [good, gemini.ApiError("boom")]
+    model.replies = [good, gemini.ApiError("boom"), good]
     out = tmp_path / "out" / "a.jsonl"
     assert answer.answer_file(questions, out, folder) == 2
     lines = [json.loads(x) for x in out.read_text(encoding="utf-8").splitlines()]
-    assert [x["id"] for x in lines] == [1, "b", 4]
-    assert [x["answerable"] for x in lines] == [True, False, False]
+    assert [x["id"] for x in lines] == [1, "b", 4, 5]
+    assert [x["answerable"] for x in lines] == [True, False, False, True]
     assert all(set(x) == {"id", "answer", "citations", "answerable"} and x["answer"] for x in lines)
     assert "GOLD" not in model.calls[0][0] and "boom" in capsys.readouterr().err
 
