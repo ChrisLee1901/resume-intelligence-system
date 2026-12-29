@@ -1,0 +1,211 @@
+"""`run.py eval`: run the system on the labelled resumes and write every score to one JSON file."""
+import hashlib
+import json
+import re
+import shutil
+import statistics
+from datetime import date
+from pathlib import Path
+
+from ris import answer, config, docs, extract, gemini, metrics, retrieve
+
+WORK = gemini.ROOT / ".ris" / "eval"  # its own index, so the user's is left alone
+
+PRICING_PAGE = "https://ai.google.dev/gemini-api/docs/pricing"
+CHECKED = f"paid standard tier, read on 2026-12-29 from {PRICING_PAGE} (served from aistudio.google.com/docs/pricing)"
+# USD per 1M tokens: (input, output including thinking)
+PRICES = {"gemini-3.5-flash-lite": (0.30, 2.50), "gemini-3.1-flash-lite": (0.25, 1.50),
+          "gemini-embedding-2": (0.20, 0.0)}
+
+DEFINITIONS = {
+    **metrics.METRICS,
+    "by_file_type": "text_pdf, scanned_pdf (a PDF with any scanned page) or image. A question counts under every "
+                    "file type among its source resumes; unanswerable questions have none.",
+    "quote_match": "Share of the quotes as the model wrote them, before any repair, found on the page it named "
+                   "(on_claimed_page) or on any page of that resume (on_any_page), after the strict text "
+                   "normalization. On scanned pages the page text is the model's own transcription.",
+    "usage": "Tokens and seconds as recorded with each API response when it was made; failed attempts are not "
+             "included. Embedding tokens are estimated (characters / 3) and embedding time is not recorded.",
+    "latency_secs": "Model request time per resume (extraction) or per question (QA).",
+}
+
+
+def _try(missing: list, label: str, call):
+    """Without a key, note what has no recording and go on, so that all of it gets listed."""
+    try:
+        return call()
+    except gemini.ApiError:
+        if config.load()["GEMINI_API_KEY"]:
+            raise
+        missing.append(label)
+
+
+def _stop_if(missing: list) -> None:
+    if missing:
+        raise gemini.ApiError("GEMINI_API_KEY is not set and there is no recorded response for: "
+                              f"{', '.join(missing)}. No scores written.")
+
+
+def _kind(path: Path, pages: list[docs.Page]) -> str:
+    if path.suffix.lower() != ".pdf":
+        return "image"
+    return "scanned_pdf" if any(p.scanned for p in pages) else "text_pdf"
+
+
+def _found(quote: str, claimed: int, pages: list[docs.Page]) -> tuple[bool, bool]:
+    needle = docs.norm(quote)
+    on = [p.number for p in pages if needle and needle in docs.norm(p.text)]
+    return claimed in on, bool(on)
+
+
+def _rate(found: list[tuple[bool, bool]]) -> dict:
+    share = lambda i: sum(f[i] for f in found) / len(found) if found else None
+    return {"n": len(found), "on_claimed_page": share(0), "on_any_page": share(1)}
+
+
+def _usage(groups: list[list[dict]]) -> dict:
+    """groups: the generate responses of each resume or question."""
+    replies = [r for g in groups for r in g]
+    tokens_in = [r["usage"].get("promptTokenCount", 0) for r in replies]
+    tokens_out = [r["usage"].get("candidatesTokenCount", 0) + r["usage"].get("thoughtsTokenCount", 0)
+                  for r in replies]
+    usd = None
+    if all(r["model"] in PRICES for r in replies):
+        usd = sum(i * PRICES[r["model"]][0] + o * PRICES[r["model"]][1]
+                  for r, i, o in zip(replies, tokens_in, tokens_out)) / 1e6
+    secs = [sum(r["secs"] for r in g) for g in groups]
+    latency = {"n": len(secs), "mean": statistics.mean(secs), "median": statistics.median(secs),
+               "max": max(secs), "total": sum(secs)} if secs else {"n": 0}
+    return {"calls": len(replies), "input_tokens": sum(tokens_in), "output_tokens": sum(tokens_out),
+            "usd": usd, "latency_secs": latency}
+
+
+def _replies(start: int) -> list[dict]:
+    """The generate responses used since the log was `start` long."""
+    return [value for _, value, _, _ in gemini.LOG[start:] if "data" in value]
+
+
+def _human_reviewed(labels: Path) -> dict:
+    text = (labels / "PROVENANCE.md").read_text(encoding="utf-8")
+    out = {}
+    for section in re.split(r"^## ", text, flags=re.M)[1:]:
+        if m := re.search(r"human_reviewed:\s*(true|false)", section):
+            out[section.split()[0]] = m[1] == "true"
+    return out
+
+
+def _evaluate(labels: Path) -> dict:
+    folder = labels / json.loads((labels / "config.json").read_text(encoding="utf-8"))["resumes"]
+    ie_bytes, qa_bytes = (labels / "ie_gold.json").read_bytes(), (labels / "qa_gold.jsonl").read_bytes()
+    ie = json.loads(ie_bytes)
+    qa = [json.loads(line) for line in qa_bytes.decode("utf-8-sig").split("\n") if line.strip()]
+    resumes = docs.find_resumes(folder)
+    ids = {i for i, _ in resumes}
+    named = set(ie) | {s["resume_id"] for q in qa for s in q.get("sources") or []}
+    if unknown := sorted(named - ids):
+        raise ValueError(f"labelled resumes not in {folder}: {', '.join(unknown)}")
+
+    # a result stored by an earlier run would hide the response that has to be replayed and recorded
+    extract.STORE = WORK / "extracted"
+    shutil.rmtree(extract.STORE, ignore_errors=True)
+
+    missing, items, predicted, kinds, quotes, extraction_calls = [], [], {}, {}, [], []
+    for resume_id, path in resumes:
+        start = len(gemini.LOG)
+        result = _try(missing, f"extraction of {resume_id}",
+                      lambda: extract.extract(resume_id, path, fallback=False))
+        if not result:
+            continue
+        data, pages = result
+        predicted[resume_id], kinds[resume_id] = data, _kind(path, pages)
+        items.append((data | {"resume_id": resume_id}, pages))
+        extraction_calls.append(_replies(start))
+        for reply in extraction_calls[-1]:
+            quotes += [_found(item["quote"], item["page"], pages) for value in reply["data"].values()
+                       if isinstance(value, list) for item in value if isinstance(item, dict) and "quote" in item]
+    _stop_if(missing)
+    index = WORK / "index"
+    _try(missing, "embeddings of the resume passages", lambda: retrieve.build_index(items, index))
+    _stop_if(missing)
+
+    pages_of = {data["resume_id"]: pages for data, pages in items}
+    answers, ranked, raw, qa_calls = {}, {}, [], []
+    for q in qa:
+        def ask():
+            line = answer.answer({"id": q["id"], "question": q["question"]}, index,
+                                 fallback=False, strict=True, quotes=raw)
+            order = retrieve.rank(answer.query_of(q["question"]), index, strict=True)
+            return line, [(c.resume_id, c.page) for c in order]
+
+        start = len(gemini.LOG)
+        if result := _try(missing, f"question {q['id']}", ask):
+            answers[q["id"]], ranked[q["id"]] = result
+            qa_calls.append(_replies(start))
+    _stop_if(missing)
+
+    names = {i: d.get("name") or i for i, d in predicted.items()}
+    splits = ("dev", "test")
+    file_types = sorted(set(kinds.values()))
+
+    def parts(score, of_split, of_kind):
+        return {"all": score(of_split(None)), **{s: score(of_split(s)) for s in splits},
+                "by_file_type": {k: score(of_kind(k)) for k in file_types}}
+
+    ie_parts = parts(lambda gold: metrics.score_ie(gold, predicted),
+                     lambda s: {i: g for i, g in ie.items() if s in (None, g["split"])},
+                     lambda k: {i: g for i, g in ie.items() if kinds[i] == k})
+    of_split = lambda s: [q for q in qa if s in (None, q["split"])]
+    of_kind = lambda k: [q for q in qa if any(kinds[s["resume_id"]] == k for s in q.get("sources") or [])]
+    qa_parts = parts(lambda gold: metrics.score_qa(gold, answers, names), of_split, of_kind)
+    for part in [qa_parts["dev"], qa_parts["test"], *qa_parts["by_file_type"].values()]:
+        del part["per_question"]  # already listed under "all"
+
+    embedded = {name: text for name, _, _, text in gemini.LOG if text is not None}
+    embed_tokens = sum(map(gemini._estimate, embedded.values()))
+    embed_model = config.load()["RIS_EMBED_MODEL"]
+    replies = [r for g in [*extraction_calls, *qa_calls] for r in g]
+    return {
+        "scores": {
+            "extraction": ie_parts,
+            "retrieval": parts(lambda gold: metrics.score_retrieval(gold, ranked), of_split, of_kind),
+            "qa": qa_parts,
+            "quote_match": {"extraction": _rate(quotes),
+                            "qa": _rate([_found(quote, page, pages_of[i]) for i, page, quote in raw])},
+        },
+        "definitions": DEFINITIONS,
+        "usage": {
+            "extraction": _usage(extraction_calls),
+            "qa": _usage(qa_calls),
+            "embedding": {"texts": len(embedded), "estimated_tokens": embed_tokens,
+                          "usd": embed_tokens * PRICES[embed_model][0] / 1e6 if embed_model in PRICES else None},
+        },
+        "prices_usd_per_million_tokens": {
+            model: {"input": i, "output": o, "source": CHECKED} for model, (i, o) in PRICES.items()},
+        "models": {"generate": sorted({r["model"] for r in replies}), "embed": embed_model},
+        "labels": {"ie_gold.json": hashlib.sha256(ie_bytes).hexdigest(),
+                   "qa_gold.jsonl": hashlib.sha256(qa_bytes).hexdigest()},
+        "human_reviewed": _human_reviewed(labels),
+        "resumes": {"n": len(resumes), "file_types": {k: list(kinds.values()).count(k) for k in file_types}},
+    }
+
+
+def run(labels: Path, output: Path, *, live: bool = False, record: bool = False) -> None:
+    """Write `output` only if everything was scored. record=True copies every response used to recordings/."""
+    gemini.LIVE, gemini.LOG = live, []
+    try:
+        report = _evaluate(labels)
+        sources = {}
+        for name, value, source, _ in gemini.LOG:
+            sources.setdefault(name, ("embed" if "embedding" in value else "generate", source))
+        counts = {kind: {s: list(sources.values()).count((kind, s)) for s in ("recordings", "cache", "live")}
+                  for kind in ("generate", "embed")}
+        made = sum(c["live"] for c in counts.values())
+        report["run"] = {"date": date.today().isoformat(), "responses": counts}
+        if record:
+            gemini.record()
+        output.parent.mkdir(parents=True, exist_ok=True)
+        extract._write(output, report)
+    finally:
+        gemini.LIVE, gemini.LOG = False, None
+    print(f"{len(sources) - made} replayed from recorded API responses, {made} live")
+    print(f"scores written to {output}")

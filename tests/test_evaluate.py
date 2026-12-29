@@ -1,0 +1,133 @@
+import json
+
+import httpx
+import pymupdf
+import pytest
+
+from ris import answer, config, evaluate, extract, gemini
+
+KEY = "sekret-key"
+USAGE = {"promptTokenCount": 1000, "candidatesTokenCount": 100, "thoughtsTokenCount": 100}
+
+
+def fake_api(request):
+    body = json.loads(request.content)
+    if request.url.path.endswith("batchEmbedContents"):
+        return httpx.Response(200, json={"embeddings": [{"values": [1.0] * 768} for _ in body["requests"]]})
+    parts = body["contents"][0]["parts"]
+    if "inlineData" in parts[0]:  # extraction
+        data = {"name": "Jane Doe", "email": None, "phone": None, "education": [], "experience": [],
+                "skills": ["Python"], "projects": [],
+                "certifications": [{"name": "AWS", "issuer": None, "date": "May 2020", "page": 9,
+                                    "quote": "AWS  certificate"}]}
+    else:
+        data = {"type": "single", "answerable": True, "answer": "Python",
+                "verdicts": [{"resume_id": "R1", "match": True, "evidence": [{"page": 1, "quote": "Python"}]}]}
+    return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": json.dumps(data)}]}}],
+                                     "usageMetadata": USAGE})
+
+
+@pytest.fixture
+def world(tmp_path, monkeypatch):
+    class World:
+        cfg = {"GEMINI_API_KEY": KEY, **config.DEFAULTS}
+        requests, handler = [], staticmethod(fake_api)
+
+        def handle(self, request):
+            self.requests.append(request)
+            return self.handler(request)
+
+        def run(self, **options):
+            evaluate.run(tmp_path / "labels", tmp_path / "metrics.json", **options)
+            return json.loads((tmp_path / "metrics.json").read_text(encoding="utf-8"))
+
+    world = World()
+    world.requests, world.path = [], tmp_path
+    monkeypatch.setattr(config, "load", lambda: dict(world.cfg))
+    monkeypatch.setattr(gemini, "_client", httpx.Client(transport=httpx.MockTransport(world.handle)))
+    monkeypatch.setattr(gemini, "_sleep", lambda s: None)
+    monkeypatch.setattr(gemini, "_windows", {})
+    monkeypatch.setattr(gemini, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(gemini, "RECORDINGS", tmp_path / "recordings")
+    monkeypatch.setattr(evaluate, "WORK", tmp_path / "work")
+    monkeypatch.setattr(extract, "STORE", extract.STORE)
+    monkeypatch.setattr(answer, "JD", tmp_path / "job_description.md")
+
+    labels = tmp_path / "labels"
+    labels.mkdir()
+    (tmp_path / "resumes").mkdir()
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((50, 50), "Jane Doe\nPython developer\nAWS certificate May 2020")
+        doc.save(tmp_path / "resumes" / "jane.pdf")
+    (labels / "config.json").write_text('{"resumes": "../resumes"}', encoding="utf-8")
+    (labels / "ie_gold.json").write_text(json.dumps(
+        {"jane": {"split": "dev", "name": "Jane Doe", "skills": ["Python"]}}), encoding="utf-8")
+    question = {"id": "q1", "question": "What does Jane Doe code in?", "type": "single", "split": "test",
+                "answerable": True, "accept": [["Python"]], "reject": [], "candidates": None,
+                "sources": [{"resume_id": "jane", "page": 1}]}
+    (labels / "qa_gold.jsonl").write_text(json.dumps(question) + "\n", encoding="utf-8")
+    (labels / "PROVENANCE.md").write_text("## ie_gold.json\n- `human_reviewed: false`\n## qa_gold.jsonl\n"
+                                          "- `human_reviewed: false`\n## Other\n", encoding="utf-8")
+    return world
+
+
+def test_recorded_run_replays_without_key_or_cache(world, capsys):
+    world.run()  # fills .ris only: a later --record run must still copy everything
+    first = world.run(record=True)
+    assert KEY not in "".join(p.read_text(encoding="utf-8") for p in (world.path / "recordings").iterdir())
+
+    for path in [*(world.path / "cache").iterdir()]:
+        path.unlink()
+    world.cfg["GEMINI_API_KEY"] = ""
+    world.requests.clear()
+    capsys.readouterr()
+    again = world.run()
+    assert not world.requests
+    # 1 extraction, 1 answer, 1 passage and 1 question embedding
+    assert "4 replayed from recorded API responses, 0 live" in capsys.readouterr().out
+    assert again["scores"] == first["scores"] and again["usage"] == first["usage"]
+
+    scores = again["scores"]
+    assert scores["extraction"]["all"]["strict"]["fields"]["skills"]["f1"] == 1.0
+    assert scores["extraction"]["by_file_type"]["text_pdf"]["n"] == 1
+    assert scores["extraction"]["test"]["n"] == 0
+    assert scores["retrieval"]["test"]["recall@5"]["value"] == 1.0
+    assert scores["qa"]["all"]["answer_accuracy"]["value"] == 1.0
+    assert scores["quote_match"]["extraction"] == {"n": 1, "on_claimed_page": 0.0, "on_any_page": 1.0}
+    assert scores["quote_match"]["qa"] == {"n": 1, "on_claimed_page": 1.0, "on_any_page": 1.0}
+    assert again["usage"]["qa"]["usd"] == pytest.approx((1000 * 0.30 + 200 * 2.50) / 1e6)
+    assert again["usage"]["extraction"]["latency_secs"]["n"] == 1
+    assert again["human_reviewed"] == {"ie_gold.json": False, "qa_gold.jsonl": False}
+    assert gemini.LOG is None and not gemini.LIVE
+
+
+@pytest.mark.parametrize("gone", ["generate", "embed"])
+def test_missing_recording_without_key_lists_it_and_writes_nothing(world, gone):
+    world.run(record=True)
+    (world.path / "metrics.json").unlink()
+    for folder in ("cache", "recordings"):
+        for path in (world.path / folder).iterdir():
+            value = json.loads(path.read_text(encoding="utf-8"))
+            if (gone == "embed") == ("embedding" in value):
+                path.unlink()
+    world.cfg["GEMINI_API_KEY"] = ""
+    with pytest.raises(gemini.ApiError, match="jane" if gone == "generate" else "embeddings"):
+        world.run()
+    assert not (world.path / "metrics.json").exists()
+
+
+def test_daily_quota_stops_without_switching_model(world):
+    world.handler = lambda request: httpx.Response(429, text="PerDay")
+    with pytest.raises(gemini.DailyQuota):
+        world.run(record=True)
+    assert len(world.requests) == 1
+    assert not (world.path / "metrics.json").exists() and not (world.path / "recordings").exists()
+
+
+def test_live_ignores_recordings(world, capsys):
+    world.run(record=True)
+    world.requests.clear()
+    capsys.readouterr()
+    world.run(live=True)
+    assert len(world.requests) == 4
+    assert "0 replayed from recorded API responses, 4 live" in capsys.readouterr().out

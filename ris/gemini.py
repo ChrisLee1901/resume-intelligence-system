@@ -1,5 +1,6 @@
 """Gemini REST client: cache, rate limit, retries, schema check."""
 import base64
+import copy
 import hashlib
 import json
 import os
@@ -17,8 +18,10 @@ from ris import config
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".ris" / "cache"
-RECORDINGS = ROOT / "recordings"  # committed replies for the fake dataset, read only
+RECORDINGS = ROOT / "recordings"  # committed replies for the fake dataset, written only by record()
 LIVE = False  # True: ignore both caches when reading
+# A list while eval runs: (cache name, response, "recordings" | "cache" | "live", embedded text or None)
+LOG = None
 
 BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 MIME = {".pdf": "application/pdf", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png"}
@@ -97,21 +100,43 @@ def _cache_name(request):
     return hashlib.sha256(json.dumps(request).encode()).hexdigest() + ".json"
 
 
-def _read(name):
-    if not LIVE:
-        for folder in (RECORDINGS, CACHE):
-            try:
-                return json.loads((folder / name).read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                pass
+def _log(name, value, source, text=None):
+    if LOG is not None:
+        LOG.append((name, copy.deepcopy(value), source, text))  # callers edit what they get
+
+
+def _read(name, text=None):
+    if LIVE:  # only what this eval run has already fetched, so that equal requests get equal replies
+        for logged, value, source, _ in LOG or []:
+            if logged == name:
+                _log(name, value, source, text)
+                return copy.deepcopy(value)
+        return None
+    for folder, source in ((RECORDINGS, "recordings"), (CACHE, "cache")):
+        try:
+            value = json.loads((folder / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        _log(name, value, source, text)
+        return value
     return None
 
 
-def _write(name, value):
-    CACHE.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=CACHE, suffix=".tmp", delete=False) as f:
+def _write(name, value, folder=None):
+    folder = folder or CACHE
+    folder.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=folder, suffix=".tmp", delete=False) as f:
         json.dump(value, f)
-    os.replace(f.name, CACHE / name)
+    os.replace(f.name, folder / name)
+
+
+def record() -> None:
+    """Copy every response in LOG into recordings/."""
+    key = config.load()["GEMINI_API_KEY"]
+    for name, value, _, _ in LOG:
+        if key and key in json.dumps(value):
+            raise ApiError("a response contains the API key, not recorded")
+        _write(name, value, RECORDINGS)
 
 
 def _request(prompt, schema, files, model, run):
@@ -165,6 +190,7 @@ def generate(prompt: str, schema: dict, *, files: list[Path] = (), model: str | 
             continue
         result = {"data": data, "usage": usage, "secs": secs, "model": model}
         _write(name, result)
+        _log(name, result, "live")
         return result | {"cached": False}
     raise ApiError(f"{model} gave no valid JSON in 3 tries ({problem})")
 
@@ -179,7 +205,7 @@ def embed(texts: list[str]) -> list[list[float]]:
     cfg = config.load()
     model = cfg["RIS_EMBED_MODEL"]
     names = {t: _cache_name({"model": model, "dimensions": DIMENSIONS, "text": t}) for t in texts}
-    vectors = {t: hit["embedding"] for t, name in names.items() if (hit := _read(name))}
+    vectors = {t: hit["embedding"] for t, name in names.items() if (hit := _read(name, t))}
     batches, size = [], 0
     for text in (t for t in names if t not in vectors):
         # A batch holds at most 100 texts (API limit) and fits the token window.
@@ -205,4 +231,5 @@ def embed(texts: list[str]) -> list[list[float]]:
         for text, vector in zip(batch, got):
             vectors[text] = vector
             _write(names[text], {"embedding": vector})
+            _log(names[text], {"embedding": vector}, "live", text)
     return [vectors[t] for t in texts]

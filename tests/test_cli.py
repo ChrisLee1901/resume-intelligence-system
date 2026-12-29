@@ -57,7 +57,11 @@ def test_key_is_never_printed(cli):
 
 
 def test_eval_needs_no_key(cli):
-    assert "not implemented" in one_line_error(cli("eval", "--labels", ".", "--output", "m.json"))
+    assert "config.json" in one_line_error(cli("eval", "--labels", ".", "--output", "m.json"))
+
+
+def test_eval_live_needs_key(cli):
+    assert "GEMINI_API_KEY" in one_line_error(cli("eval", "--labels", ".", "--output", "m.json", "--live"))
 
 
 def test_bad_number_is_one_line(cli):
