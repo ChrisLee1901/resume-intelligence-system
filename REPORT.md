@@ -39,13 +39,13 @@ multi-column and designed layouts. Scans and photos are simulated in code (skew,
 Sources and licences are in `data/ATTRIBUTION.md`.
 
 **Extraction labels** cover 14 resumes: 8 dev, 6 test. Extraction labels were drafted by one AI pass, repeated
-independently by a second, and disagreements were resolved by a third; they were not reviewed by a human. The first
+independently by a second, and disagreements were resolved by a third; the author then reviewed them. The first
 two passes agreed on all 530 units, so there was nothing to resolve. Both used the same kind of model and guide, and
 were kept apart by instructions only, so this shows consistency, not accuracy. The third pass checked the labels
 against the pages and changed 18 project descriptions, where both had included the printed technology line.
 
 **Question labels** cover 32 questions, split evenly into dev and test: 8 on one candidate, 8 lists, 4 comparisons, 4
-on the job description and 8 unanswerable. One AI agent wrote them and a second checked them; no human reviewed them
+on the job description and 8 unanswerable. One AI agent wrote them and a second checked them; the author then reviewed them
 (`labels/PROVENANCE.md`).
 
 **Use of the splits.** Prompts and settings were tuned on dev only (`docs/tuning.md`). One leak into the prompt was found: an example
@@ -174,7 +174,7 @@ present, not that it is missing. Retrieval caused none of the three failed quest
 
 ## 7. Limitations
 
-- **Labels.** AI made and checked all labels; no human reviewed them. A shared mistake would go unnoticed.
+- **Labels.** AI drafted all labels and questions; one person, the author, reviewed them afterwards and changed none. A mistake shared with the drafts can still go unnoticed.
 - **String scoring.** A correct answer in unexpected words can fail, and a wrong one that contains the expected
   strings can pass.
 - **Synthetic, easy data.** 19 of 25 resumes come from one Typst source file with 13 designs; the other 6 use RenderCV

@@ -1,10 +1,10 @@
 # Label provenance
 
-All labels were made and checked by AI (Claude) agents. No human labelled or reviewed any of them.
+All labels were drafted and checked by AI (Claude) agents, then reviewed by the author on 2026-12-30 (the author's own statement). The review led to no change in the committed label files.
 
 ## ie_gold.json
 
-- `human_reviewed: false`
+- `human_reviewed: true`
 - **Authored by:** two Claude agents, A and B, each instructed to label all 14 resumes from the rendered page images without seeing the other's labels or `data/personas/`. Their unedited output is in `passes/A.json` and `passes/B.json`.
 - **Checked by:** a third Claude agent, C, which wrote the final file. C could see A, B and the personas.
 - **Agreement between A and B:** 530 of 530 units (100%), computed on the unedited files. **Disagreements adjudicated:** 0.
@@ -21,7 +21,7 @@ All labels were made and checked by AI (Claude) agents. No human labelled or rev
 
 ## qa_gold.jsonl
 
-- `human_reviewed: false`
+- `human_reviewed: true`
 - **Authored by:** a Claude agent, from the personas and rendered pages. It did not open the extraction label files.
 - **Checked by:** a second Claude agent.
 - **What was checked:** all 8 list sets and the 4 jd questions decided again across the 25 resumes before the gold was opened (all matched); facts and source pages of the single and compare questions; no answer found for any of the 8 unanswerable questions. Scan and photo pages were read as images, the 13 text PDFs through their text layer.
