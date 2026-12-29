@@ -1,0 +1,26 @@
+# Sources of the resume files
+
+All 25 resumes are synthetic. The people and their text come from `data/personas/` (written by an AI model, Claude). No downloaded third-party template, theme, sample CV or portrait is used. The silhouettes and icons are drawn shapes.
+
+## Layouts
+
+| Files (persona id) | Layout | Source and licence |
+|---|---|---|
+| p01, p03, p12, p13, p21, p24 | RenderCV themes engineeringclassic, classic, sb2nov, moderncv, harvard, ink | [RenderCV](https://github.com/rendercv/rendercv) 2.8 from PyPI, MIT (package metadata `License-Expression: MIT`), including its bundled `rendercv` Typst package 0.3.0 (MIT) |
+| all others | 13 own designs in `templates/resume.typ` | written for this project |
+
+RenderCV's Typst package imports one function from the `fontawesome` Typst package. `templates/stub/` replaces it with our own function that draws a dot, so nothing is downloaded from Typst Universe. PDFs are compiled with the `typst` Python package 0.15.2.
+
+## Fonts embedded in the PDFs
+
+| Font | Files | Licence |
+|---|---|---|
+| Libertinus Serif (ships with `typst`) | p02, p24 | SIL Open Font License 1.1 |
+| New Computer Modern (ships with `typst`) | p05, p12 | GUST Font License |
+| Arial, Calibri, Cambria, Consolas, Segoe UI, Times New Roman, Trebuchet MS, Verdana (installed with Windows) | the rest | Proprietary Microsoft fonts, embedded as subsets in documents made on a licensed Windows machine; the font files are not in this repository |
+
+Because of the Windows fonts, `make_resumes.py` has to run on Windows to reproduce the same layouts.
+
+## Scans and photos
+
+p02, p09, p14, p15, p18, p19 (image-only PDFs) and p06, p07, p08, p10, p16, p17 (JPG or PNG) are **simulated** by `degrade.py` from the rendered pages. None of them was scanned or photographed with a real device. `to_photograph/` holds four clean PDFs (p07, p08, p14, p17) to be photographed later.
