@@ -3430,6 +3430,37 @@
       }
     }
   },
+  "retrieval_facts": {
+    "passages_total": 173,
+    "shipped_passages_sent": {
+      "min": 150,
+      "max": 156
+    },
+    "shipped_context_recall": 1.0,
+    "baseline": {
+      "all": {
+        "recall@5": 0.8333333333333334,
+        "list_recall@5": 0.4473214285714286,
+        "list_recall@5_ceiling": 0.8783482142857143,
+        "context_recall": 0.9583333333333334,
+        "list_context_recall": 0.5683035714285715
+      },
+      "dev": {
+        "recall@5": 0.6666666666666666,
+        "list_recall@5": 0.4375,
+        "list_recall@5_ceiling": 0.828125,
+        "context_recall": 0.9166666666666666,
+        "list_context_recall": 0.59375
+      },
+      "test": {
+        "recall@5": 1.0,
+        "list_recall@5": 0.45714285714285713,
+        "list_recall@5_ceiling": 0.9285714285714286,
+        "context_recall": 1.0,
+        "list_context_recall": 0.5428571428571428
+      }
+    }
+  },
   "definitions": {
     "precision": "Share of predicted field values that match a label value.",
     "recall": "Share of label field values that were predicted.",
