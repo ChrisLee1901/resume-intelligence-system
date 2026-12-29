@@ -3436,16 +3436,16 @@
     "f1": "Harmonic mean of precision and recall.",
     "micro": "Precision, recall and F1 over the counts of all fields pooled together.",
     "macro": "Unweighted mean of the per-field precision, recall and F1, over fields that have any value.",
-    "strict": "Values are equal after Unicode, case, whitespace, dash and curly-quote normalization; in education degree the separators ' · ', ' in ', ',' and ' - ' are equivalent. List entries are paired by their number of equal fields, in any order; a missing value on both sides scores nothing.",
+    "strict": "Values are equal after Unicode NFKC, case, whitespace, dash, soft-hyphen and curly-quote normalization, with bullet characters counting as spaces; in education degree the separators ' · ', ' in ', ',' and ' - ' are equivalent. List entries are paired by their number of equal fields, in any order; a missing value on both sides scores nothing.",
     "relaxed": "As strict, but text values also match at character similarity 0.8 or more; dates, email and phone stay strict.",
     "recall@k": "Share of a question's source (resume, page) pairs among the first k distinct pairs retrieved, averaged over answerable questions; list questions are reported separately.",
     "mrr@10": "1 / rank of the first source (resume, page) among the top 10 distinct pairs, 0 if none, averaged.",
-    "answer_accuracy": "Share of answerable non-list questions whose answer contains a string from every accept group and no reject string (case-insensitive); a refusal counts as wrong. Other people mentioned or cited do not by themselves fail it: a correct comparison may name the loser.",
+    "answer_accuracy": "Share of answerable non-list questions whose answer contains a string from every accept group and no reject string (case-insensitive); a refusal counts as wrong. Other people mentioned or cited do not by themselves fail it: a correct comparison may name the loser, and on job questions that list candidates extra named people are not penalised.",
     "list_precision": "Share of predicted resumes that are expected candidates, averaged over list questions; predicted = resumes cited plus those whose full candidate name is in the answer (ignoring case, diacritics and hyphens); 0 if the answer contains a reject string.",
     "list_recall": "Share of expected candidates that are predicted, averaged over list questions.",
     "list_f1": "F1 of list precision and recall per question, then averaged.",
-    "citation_precision": "Share of cited (resume, page) pairs that are labelled sources, averaged over answerable questions; 0 when the answer cites nothing.",
-    "citation_recall": "Share of source resumes with at least one of their listed pages cited, averaged over answerable questions.",
+    "citation_precision": "Share of cited (resume, page) pairs that are labelled sources, averaged over answerable questions; 0 when the answer cites nothing. Page-level: it does not check that the quote supports the answer.",
+    "citation_recall": "Counted per person: share of source resumes with at least one of their listed pages cited, averaged over answerable questions.",
     "correct_refusal": "Share of unanswerable questions the system declined to answer.",
     "false_refusal": "Share of answerable questions the system declined to answer.",
     "ci": "95% percentile bootstrap, 1000 resamples with a fixed seed, over resumes (extraction) or questions (retrieval, QA).",
@@ -3525,19 +3525,21 @@
       "image": 6,
       "scanned_pdf": 6,
       "text_pdf": 13
-    }
+    },
+    "failed": {}
   },
   "run": {
-    "date": "2026-12-29",
+    "scored_on": "2026-12-29",
+    "recorded_on": "2026-12-29",
     "responses": {
       "generate": {
-        "recordings": 0,
-        "cache": 57,
+        "recordings": 57,
+        "cache": 0,
         "live": 0
       },
       "embed": {
-        "recordings": 0,
-        "cache": 205,
+        "recordings": 205,
+        "cache": 0,
         "live": 0
       }
     }
