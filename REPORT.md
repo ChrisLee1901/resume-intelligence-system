@@ -48,8 +48,8 @@ against the pages and changed 18 project descriptions, where both had included t
 on the job description and 8 unanswerable. One AI agent wrote them and a second checked them; no human reviewed them
 (`labels/PROVENANCE.md`).
 
-**Use of the splits.** Prompts and settings were tuned on dev only (`docs/tuning.md`). One leak was found: an example
-in the extraction prompt was a label value from a test resume. It was replaced before the final evaluation.
+**Use of the splits.** Prompts and settings were tuned on dev only (`docs/tuning.md`). One leak into the prompt was found: an example
+in the extraction prompt was a label value from a test resume. It was replaced before the final evaluation. A second test value was in the label guide only, never in the prompt.
 
 ## 3. How the metrics are computed
 
@@ -66,7 +66,8 @@ rule in `ris/metrics.py`. Full definitions are in `metrics.json`.
 - **Answer accuracy** (non-list questions). The answer must contain a string from every accepted group and no rejected
   string. A refusal is wrong.
 - **List precision, recall, F1.** Predicted people are those cited or named in full, compared with the expected set.
-- **Citation precision** is the share of cited pages that are labelled sources, whatever the quote says (error 7). **Citation recall** is the share of source resumes with at least one correct page
+- **Citation precision** is the share of cited pages that are labelled sources, whatever the quote says (error 7).
+- **Citation recall** is the share of source resumes with at least one correct page
   cited.
 - **Correct refusal** is the share of unanswerable questions declined; **false refusal** is the same for answerable
   ones.
@@ -138,19 +139,19 @@ evidence. Latency is noisy: the same shipped requests took 2.5 s and 4.4 s on av
 the rows.
 
 - **Hybrid helped lists.** Four became complete because passages that BM25 left out reached the prompt. The limit of
-  10 stays: a list of 12 people did not improve.
+  10 stays: a list of 12 people did not improve. It lost one person on q13 and one correct refusal (q25).
 - **Per resume found more people but added wrong ones.** The 12-person list became complete, but three others gained
   one wrong person each. Two refusals were lost, for example a TOEIC score made up from an IELTS line. It costs three
   times the baseline.
 - **Verdict first fixed two comparisons** (q18, q19). Answering first, the model quoted the right figures and drew the
   wrong conclusion; all three answer-first rows fail both, all four verdict-first rows pass both. It cannot add
-  missing passages, so lists did not improve, and it lost one refusal.
+  missing passages, so list F1 fell from 0.65 to 0.58 (one question, q16, wrongly refused), and it lost one correct refusal.
 - **Shipped has the best lists of the retrieval configurations, at 4.5 times the baseline's cost.** All source pages
   are in the prompt, mostly because nearly everything is sent. All passages has the same list F1 and accuracy and one
   more correct refusal for 3% more, so there is **no evidence that selection helps at 25 resumes**.
 
 We kept shipped. On dev, verdict first ties with it on the sum of question outcomes (14.0 of 16, computed), and we
-preferred complete lists. That criterion was chosen after seeing the results, and the prompt had been tuned with
+preferred complete lists. All passages scored 15.0, one question more; it stays a reference only, because the task asks for retrieval and its prompt grows with every resume. That criterion was chosen after seeing the results, and the prompt had been tuned with
 shipped's settings, which favours it. Per-question changes are in `docs/experiments.md`.
 
 ## 6. Error analysis

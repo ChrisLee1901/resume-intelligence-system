@@ -44,6 +44,7 @@ PowerShell), `python run.py ...` is the same.
 - `ask` reads one JSON object per line with `id` and `question`, and writes
   `{"id", "answer", "citations": [{"resume_id", "page", "quote"}], "answerable"}`. It needs `index` first.
   Questions about "the job" or "the role" are judged against `job_description.md`.
+  In Docker, to use another one, add `-v "${PWD}/job_description.md:/app/job_description.md:ro"` to `ask`.
 - `eval` scores the system on `labels/` and needs no key for the committed dataset (see below).
 
 `extract`, `index` and `ask` stop with an error if no key is set.
