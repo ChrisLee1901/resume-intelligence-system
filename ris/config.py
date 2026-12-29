@@ -24,7 +24,7 @@ def load(env_file: Path = ENV_FILE) -> dict:
                 values[key.strip()] = value.strip().strip("\"'")
     cfg = {}
     for name, default in {"GEMINI_API_KEY": "", **DEFAULTS}.items():
-        value = os.environ.get(name) or values.get(name) or default
+        value = os.environ.get(name, "").strip().strip("\"'") or values.get(name) or default
         try:
             cfg[name] = type(default)(value)
         except ValueError:

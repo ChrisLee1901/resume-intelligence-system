@@ -31,6 +31,11 @@ _sleep = time.sleep
 _windows = {}  # "generate" / "embed" -> deque of [time, tokens] sent in the last 60 s
 
 
+def _clean(text):
+    """Replace lone surrogates, which cannot be sent as UTF-8."""
+    return text.encode("utf-8", "replace").decode()
+
+
 class ApiError(RuntimeError):
     pass
 
@@ -63,7 +68,7 @@ def _post(url, body, kind, tokens, cfg, tpm):
         delay = 0
         try:
             r = _client.post(url, headers={"x-goog-api-key": key}, json=body)
-        except httpx.TransportError as e:  # includes timeouts
+        except httpx.RequestError as e:  # transport, timeout, decoding
             problem = type(e).__name__
         else:
             if r.status_code == 200:
@@ -72,11 +77,16 @@ def _post(url, body, kind, tokens, cfg, tpm):
             if r.status_code == 429 and "PerDay" in r.text:
                 raise DailyQuota(f"daily quota used up ({problem})")
             if r.status_code in (401, 403) or (r.status_code == 400 and "API_KEY_INVALID" in r.text):
-                raise ApiError(f"HTTP {r.status_code}: the API key was rejected, check GEMINI_API_KEY in .env")
+                hint = f"HTTP {r.status_code}: the API key was rejected, check GEMINI_API_KEY in .env"
+                if r.status_code == 403:  # may also be a permission or region problem
+                    hint += " (" + " ".join(problem.split()) + ")"
+                raise ApiError(hint)
             if r.status_code not in RETRY_STATUS:
                 raise ApiError(" ".join(problem.split()))
             if asked := re.search(r'"retryDelay":\s*"([\d.]+)s"', r.text):
                 delay = float(asked[1])
+                if delay > 120:
+                    raise ApiError(f"server asks to wait {delay:.0f} s, try again later (HTTP {r.status_code})")
         if attempt < 5:
             _sleep(max(delay, 2 ** attempt * random.uniform(0.5, 1.5)))
     raise ApiError(" ".join(f"gave up after 5 retries: {problem}".split()))
@@ -107,6 +117,7 @@ def _write(name, value):
 def generate(prompt: str, schema: dict, *, files: list[Path] = (), model: str | None = None,
              run: int = 0) -> dict:
     """Return {"data", "usage", "secs", "model", "cached"}; data matches schema."""
+    prompt = _clean(prompt)
     cfg = config.load()
     model = model or cfg["RIS_MODEL"]
     generation = {"responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": schema}}}
@@ -124,6 +135,7 @@ def generate(prompt: str, schema: dict, *, files: list[Path] = (), model: str | 
     tokens = (len(prompt) + len(json.dumps(schema))) // 4 + 1000 * len(parts)
     for _ in range(3):
         r, secs, entry = _post(f"{BASE}/{model}:generateContent", body, "generate", tokens, cfg, cfg["RIS_TPM"])
+        reply = None
         try:
             reply = r.json()
             usage = reply.get("usageMetadata", {})
@@ -133,6 +145,12 @@ def generate(prompt: str, schema: dict, *, files: list[Path] = (), model: str | 
             jsonschema.validate(data, schema)
         except (ValueError, LookupError, TypeError, AttributeError, jsonschema.ValidationError) as e:
             problem = type(e).__name__
+            if isinstance(e, jsonschema.ValidationError):
+                problem += f" at {e.json_path}"
+            try:
+                problem += f", finishReason {reply['candidates'][0]['finishReason']}"
+            except (LookupError, TypeError):
+                pass
             continue
         result = {"data": data, "usage": usage, "secs": secs, "model": model}
         _write(name, result)
@@ -146,6 +164,7 @@ def _estimate(text):
 
 def embed(texts: list[str]) -> list[list[float]]:
     """One 768-number vector per text, cached per text."""
+    texts = [_clean(t) for t in texts]
     cfg = config.load()
     model = cfg["RIS_EMBED_MODEL"]
     names = {t: _cache_name({"model": model, "dimensions": DIMENSIONS, "text": t}) for t in texts}

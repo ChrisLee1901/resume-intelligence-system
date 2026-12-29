@@ -210,3 +210,42 @@ def test_numbers_must_be_positive(tmp_path, monkeypatch, name, value):
     monkeypatch.setenv(name, value)
     with pytest.raises(ValueError, match=name):
         config.load(tmp_path / ".env")
+
+
+def test_env_values_are_stripped(tmp_path, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", ' "abc"\r')
+    assert config.load(tmp_path / ".env")["GEMINI_API_KEY"] == "abc"
+
+
+def test_lone_surrogate_is_replaced(api):
+    assert gemini.generate("a\ud800", SCHEMA)["data"] == {"a": 1}
+    api.replies = [embeddings]
+    vectors = gemini.embed(["\udfff", "xx"])
+    assert [v[0] for v in vectors] == [1.0, 2.0]
+
+
+def test_long_retry_delay_fails_fast(api):
+    api.replies = [httpx.Response(429, json={"error": {"details": [{"retryDelay": "121s"}]}})]
+    with pytest.raises(gemini.ApiError, match="121"):
+        gemini.generate("hi", SCHEMA)
+    assert len(api.requests) == 1 and api.now == 0
+
+
+def test_403_shows_google_message(api):
+    api.replies = [error(403, f"region not supported {KEY}")]
+    with pytest.raises(gemini.ApiError, match="region not supported") as caught:
+        gemini.generate("hi", SCHEMA)
+    assert KEY not in str(caught.value)
+
+
+def test_give_up_names_path_and_finish_reason(api):
+    api.replies = [httpx.Response(200, json={"candidates": [
+        {"finishReason": "MAX_TOKENS", "content": {"parts": [{"text": '{"a": "x"}'}]}}]})]
+    with pytest.raises(gemini.ApiError, match=r"at \$\.a, finishReason MAX_TOKENS"):
+        gemini.generate("hi", SCHEMA)
+
+
+def test_decoding_error_is_retried(api):
+    api.replies = [httpx.DecodingError("bad gzip"), ok()]
+    assert gemini.generate("hi", SCHEMA)["data"] == {"a": 1}
+    assert len(api.requests) == 2
