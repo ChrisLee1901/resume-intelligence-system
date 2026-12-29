@@ -1,0 +1,259 @@
+{
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Full name of the candidate; null if not stated."
+    },
+    "email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Email address of the candidate; null if not stated."
+    },
+    "phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Phone number as written in the resume; null if not stated."
+    },
+    "education": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "institution": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "School or university name."
+          },
+          "degree": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Degree and field of study."
+          },
+          "start_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(present|[0-9]{4}(-(0[1-9]|1[0-2]))?)$",
+            "description": "Start date as YYYY-MM, YYYY or 'present'; null if not stated."
+          },
+          "end_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(present|[0-9]{4}(-(0[1-9]|1[0-2]))?)$",
+            "description": "End or graduation date as YYYY-MM, YYYY or 'present'; null if not stated."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based page number where this entry appears."
+          },
+          "quote": {
+            "type": "string",
+            "description": "Short verbatim text from that page supporting this entry."
+          }
+        },
+        "required": [
+          "institution",
+          "degree",
+          "start_date",
+          "end_date",
+          "page",
+          "quote"
+        ],
+        "additionalProperties": false,
+        "description": "One education entry."
+      },
+      "description": "Education history; empty if none."
+    },
+    "experience": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Employer or organization name."
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Job title or role."
+          },
+          "start_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(present|[0-9]{4}(-(0[1-9]|1[0-2]))?)$",
+            "description": "Start date as YYYY-MM, YYYY or 'present'; null if not stated."
+          },
+          "end_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(present|[0-9]{4}(-(0[1-9]|1[0-2]))?)$",
+            "description": "End date as YYYY-MM, YYYY or 'present'; null if not stated."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Responsibilities and achievements in this role."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based page number where this entry appears."
+          },
+          "quote": {
+            "type": "string",
+            "description": "Short verbatim text from that page supporting this entry."
+          }
+        },
+        "required": [
+          "company",
+          "title",
+          "start_date",
+          "end_date",
+          "description",
+          "page",
+          "quote"
+        ],
+        "additionalProperties": false,
+        "description": "One work experience entry."
+      },
+      "description": "Work experience; empty if none."
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "One skill."
+      },
+      "description": "Skills listed in the resume; empty if none."
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Project name."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the project does and the candidate's part in it."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based page number where this entry appears."
+          },
+          "quote": {
+            "type": "string",
+            "description": "Short verbatim text from that page supporting this entry."
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "page",
+          "quote"
+        ],
+        "additionalProperties": false,
+        "description": "One project."
+      },
+      "description": "Projects; empty if none."
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Certification name."
+          },
+          "issuer": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Issuing organization."
+          },
+          "date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^(present|[0-9]{4}(-(0[1-9]|1[0-2]))?)$",
+            "description": "Issue date as YYYY-MM, YYYY or 'present'; null if not stated."
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "1-based page number where this entry appears."
+          },
+          "quote": {
+            "type": "string",
+            "description": "Short verbatim text from that page supporting this entry."
+          }
+        },
+        "required": [
+          "name",
+          "issuer",
+          "date",
+          "page",
+          "quote"
+        ],
+        "additionalProperties": false,
+        "description": "One certification."
+      },
+      "description": "Certifications; empty if none."
+    }
+  },
+  "required": [
+    "name",
+    "email",
+    "phone",
+    "education",
+    "experience",
+    "skills",
+    "projects",
+    "certifications"
+  ],
+  "additionalProperties": false,
+  "description": "Structured data extracted from one resume."
+}
