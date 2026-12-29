@@ -51,6 +51,7 @@ PowerShell), `python run.py ...` is the same.
 ### In Docker
 
 These work as written in PowerShell and in bash (in Git Bash on Windows, run `export MSYS_NO_PATHCONV=1` first).
+After the image name, leave out `python run.py` and start with the command (`extract`, `index`, `ask` or `eval`).
 `.ris/` must be mounted: it holds the index and the response cache, which are otherwise lost with the container.
 
 ```

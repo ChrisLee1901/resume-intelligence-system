@@ -23,4 +23,4 @@ Because of the Windows fonts, `make_resumes.py` has to run on Windows to reprodu
 
 ## Scans and photos
 
-p02, p09, p14, p15, p18, p19 (image-only PDFs) and p06, p07, p08, p10, p16, p17 (JPG or PNG) are **simulated** by `degrade.py` from the rendered pages. None of them was scanned or photographed with a real device. `to_photograph/` holds four clean PDFs (p07, p08, p14, p17) to be photographed later.
+p02, p09, p14, p15, p18, p19 (image-only PDFs) and p06, p07, p08, p10, p16, p17 (JPG or PNG) are **simulated** by `degrade.py` from the rendered pages. None of them was scanned or photographed with a real device. `to_photograph/` holds clean PDFs of p07, p08, p14 and p17; they were not photographed.

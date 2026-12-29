@@ -1,15 +1,16 @@
 # Resume Intelligence System: report
 
-Scores and costs come from `metrics.json`, which `python run.py eval --labels labels/ --output metrics.json` rebuilds
-from recorded API responses without a key. The few numbers computed another way are marked. Brackets are 95% bootstrap
-intervals.
+Scores, token costs and latency come from `metrics.json`, which `python run.py eval --labels labels/ --output metrics.json`
+rebuilds from recorded API responses without a key. Counts of resumes, layouts, labels and label changes come from
+`data/`, `labels/` and `labels/PROVENANCE.md`. Other computed numbers are marked. Brackets are 95% bootstrap intervals.
 
 ## 1. Architecture and choices
 
 ```
 file -> page text (PyMuPDF) -> one Gemini call -> JSON + transcription of scanned pages
      -> passages (section titles, max 250 words) -> BM25 + embeddings, rank fusion
-     -> up to 8 passages per resume -> one Gemini call: verdict per resume, then answer -> code checks quotes, cites
+     -> opening passage + best others, up to 8 per resume -> one Gemini call: verdict per resume, then answer
+     -> code checks quotes, cites
 ```
 
 Extraction and answers use `gemini-3.5-flash-lite`; embeddings use `gemini-embedding-2`.
@@ -27,8 +28,8 @@ We have not yet measured what each retrieval and answering choice contributes (s
 per-resume rule sends at least 150 of the 173 passages with every answerable question (computed from the index). The
 ranker therefore decides little at this size; it matters more with longer resumes or a larger pool.
 
-**Cost and latency.** Extracting 25 resumes used 25 calls and would cost USD 0.102 at paid prices, embeddings about
-USD 0.005 and 32 questions USD 0.218. Scaled to 30 resumes, extraction and indexing cost about USD 0.13. Median model
+**Cost and latency.** All API calls were made on the Gemini free tier, so nothing was paid. At paid list prices, 25
+resumes (25 calls) would cost USD 0.102, embeddings about USD 0.005 and 32 questions USD 0.218. Scaled to 30 resumes, extraction and indexing cost about USD 0.13. Median model
 time was 3.6 s per resume (maximum 15.1 s) and 2.3 s per question (maximum 8.1 s), without failed attempts and waiting
 for rate limits.
 
@@ -41,8 +42,9 @@ shadow and JPEG compression. Sources and licences are in `data/ATTRIBUTION.md`.
 
 **Extraction labels** cover 14 resumes: 8 dev, 6 test. Extraction labels were drafted by one AI pass, repeated
 independently by a second, and disagreements were resolved by a third; they were not reviewed by a human. The first two
-passes agreed on all 530 units, so there was nothing to resolve. Both used the same kind of model and the same guide,
-so this shows consistency, not accuracy. The third pass checked the labels against the pages and changed 18 project
+passes agreed on all 530 units, so there was nothing to resolve. Their separation rests on the instructions given to the
+agents, not on a sandbox, and both used the same kind of model and the same guide, so this shows consistency, not
+accuracy. The third pass checked the labels against the pages and changed 18 project
 descriptions, where both had included the printed technology line.
 
 **Question labels** cover 32 questions, split evenly into dev and test: 8 on one candidate, 8 lists, 4 comparisons, 4
@@ -57,7 +59,9 @@ in the extraction prompt was a label value from a test resume. It was replaced b
 No LLM is used as a judge; every score is a rule in `ris/metrics.py`. Full definitions are in `metrics.json`.
 
 - **Extraction precision, recall, F1.** Each field value counts once; list entries are paired by their number of equal
-  fields. *Strict* needs equal text after normalising case, spaces, dashes and quotes. *Relaxed* also accepts text with
+  fields. *Strict* needs equal text after normalising case, spaces, dashes and quotes; bullets count as spaces, and
+  in degrees the separators " · ", " in ", "," and " - " count as equal (one test value, in p10, is correct only because
+  of this). *Relaxed* also accepts text with
   character similarity of at least 0.8, but dates, e-mail and phone stay strict. *Micro* pools all values; *macro*
   averages the 18 fields.
 - **Recall@K, MRR@10.** The unit is a (resume, page) pair. Recall@K is the share of a question's source pages among the
@@ -112,7 +116,7 @@ experience description (0.943), school (0.944), certification issuer (0.957) and
 ## 5. Task 2: improvement experiments
 
 **Weakest point of the baseline.** The baseline ranks with BM25, sends the 10 best passages overall and lets the model
-write the answer before the verdicts. Its Recall@5 is 0.45 for list questions and 0.83 for the others (computed from the
+write the answer before the verdicts. Every configuration also sends all passages of a candidate named in the question. Its Recall@5 is 0.45 for list questions and 0.83 for the others (computed from the
 committed code and labels, not yet in `metrics.json`). Ten passages cannot cover a list whose evidence spans 16 pages.
 
 > **TODO: results pending.** The live run stopped when the daily API quota ran out. No experiment has been scored, so no
@@ -122,9 +126,9 @@ committed code and labels, not yet in `metrics.json`). Ten passages cannot cover
 |---|---|---|---|---|---|---|---|
 | Baseline | none | TODO | TODO | TODO | TODO | TODO | TODO |
 | Hybrid | adds embeddings to the ranking | TODO | TODO | TODO | TODO | TODO | TODO |
-| Per resume | 3 best passages of every resume | TODO | TODO | TODO | TODO | TODO | TODO |
+| Per resume | opening passage + 2 best others of every resume | TODO | TODO | TODO | TODO | TODO | TODO |
 | Verdict first | verdicts before the answer | TODO | TODO | TODO | TODO | TODO | TODO |
-| *Shipped* | *all three, up to 8 per resume* | TODO | TODO | TODO | TODO | TODO | TODO |
+| *Shipped* | *all three, with up to 7 best others* | TODO | TODO | TODO | TODO | TODO | TODO |
 | *All passages* | *shipped, without selection* | TODO | TODO | TODO | TODO | TODO | TODO |
 | *Shipped, repeated* | *none; shows run-to-run noise* | TODO | TODO | TODO | TODO | TODO | TODO |
 
@@ -132,17 +136,17 @@ committed code and labels, not yet in `metrics.json`). Ten passages cannot cover
 
 ## 6. Error analysis
 
-Test errors were read after the system was frozen and led to no change. The fixes are proposals and were not tested.
+Selected errors; `docs/errors.md` has more detail. Test errors were read after the system was frozen and led to no change. The fixes are proposals and were not tested.
 
 | # | Where | What happened | Cause | Possible fix |
 |---|---|---|---|---|
 | 1 | q12, list, test | "Who gives no phone number?" returned 8 people instead of 4. | The four numbers were in the prompt, but the model still marked those people as matching. Its quotes were e-mail addresses, which exist but prove nothing about a phone. | Answer from the extracted `phone` field, which is empty for exactly the right four. |
 | 2 | q23, job, dev | "Who meets every must-have except AWS?" named Adrian Velmore and missed Nguyễn Minh Khôi. | The needed evidence was in the prompt; the model rejected the resume without giving a reason. | One verdict per requirement, combined in code. |
 | 3 | q31, unanswerable, dev | The text says the resume does not state the fact, but `answerable` is true. | The model contradicts itself and the code trusts the flag. | A second check when the text says the fact is not stated. |
-| 4 | p19 scan, dev | Job end date 2012-12 instead of 2014-12. | A copying error: the model's transcription and quote have the right date. This is the only error left under relaxed matching. | Compare dates with the entry's own quote. |
-| 5 | p19 scan, dev | School "Duyên Hải" read as "Duy Hải", in two fields. | Misread image. The quote check cannot see it, because it compares with the same transcription. | Read scans twice and flag differences. |
-| 6 | p07 photo, test | Technology line kept in two project descriptions. | The model did not follow the prompt rule. | A separate field for technologies. |
-| 7 | p09 scan, unlabelled | Nine skills returned as three, one per table row. No score shows it. | Table rows were taken as items. | Split at commas in code; label this layout. |
+| 4 | p19 simulated scan, dev | Job end date 2012-12 instead of 2014-12. | A copying error: the model's transcription and quote have the right date. This is the only error left under relaxed matching. | Compare dates with the entry's own quote. |
+| 5 | p19 simulated scan, dev | School "Duyên Hải" read as "Duy Hải", in two fields. | Misread image. The quote check cannot see it, because it compares with the same transcription. | Read scans twice and flag differences. |
+| 6 | p07 simulated photo, test | Technology line kept in two project descriptions. | The model did not follow the prompt rule. | A separate field for technologies. |
+| 7 | p09 simulated scan, unlabelled | Nine skills returned as three, one per table row. No score shows it. | Table rows were taken as items. | Split at commas in code; label this layout. |
 | 8 | q24, job, test | Correct answer (PostgreSQL is missing), but the citations do not support it. Citation precision is still 1.00. | The model altered the one useful quote, so code dropped it. | Retry the match without the added title. |
 
 **Pattern.** Errors 1, 2, 3 and 8 are about something a resume does *not* say. A quote can prove that a fact is present,
