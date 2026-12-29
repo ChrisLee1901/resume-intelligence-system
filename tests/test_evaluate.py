@@ -83,8 +83,8 @@ def test_recorded_run_replays_without_key_or_cache(world, capsys):
     capsys.readouterr()
     again = world.run()
     assert not world.requests
-    # 1 extraction, 1 answer, 1 passage and 1 question embedding
-    assert "4 replayed from recorded API responses, 0 live" in capsys.readouterr().out
+    # 1 extraction, 3 answers (verdicts first, answer first, run=1), 1 passage and 1 question embedding
+    assert "6 replayed from recorded API responses, 0 live" in capsys.readouterr().out
     assert again["scores"] == first["scores"] and again["usage"] == first["usage"]
 
     scores = again["scores"]
@@ -129,5 +129,5 @@ def test_live_ignores_recordings(world, capsys):
     world.requests.clear()
     capsys.readouterr()
     world.run(live=True)
-    assert len(world.requests) == 4
-    assert "0 replayed from recorded API responses, 4 live" in capsys.readouterr().out
+    assert len(world.requests) == 6
+    assert "0 replayed from recorded API responses, 6 live" in capsys.readouterr().out

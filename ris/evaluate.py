@@ -7,7 +7,7 @@ import statistics
 from datetime import date
 from pathlib import Path
 
-from ris import answer, config, docs, extract, gemini, metrics, retrieve
+from ris import answer, config, docs, experiments, extract, gemini, metrics, retrieve
 
 WORK = gemini.ROOT / ".ris" / "eval"  # its own index, so the user's is left alone
 
@@ -129,19 +129,26 @@ def _evaluate(labels: Path) -> dict:
     _stop_if(missing)
 
     pages_of = {data["resume_id"]: pages for data, pages in items}
-    answers, ranked, raw, qa_calls = {}, {}, [], []
-    for q in qa:
-        def ask():
-            line = answer.answer({"id": q["id"], "question": q["question"]}, index,
-                                 fallback=False, strict=True, quotes=raw)
-            order = retrieve.rank(answer.query_of(q["question"]), index, strict=True)
-            return line, [(c.resume_id, c.page) for c in order]
+    raw, results = [], {}
+    for name, options in experiments.CONFIGS.items():
+        got, calls = {"answers": {}, "ranked": {}, "sent": {}}, []
+        for q in qa:
+            def ask():
+                sent = []
+                line = answer.answer({"id": q["id"], "question": q["question"]}, index, **options, fallback=False,
+                                     strict=True, sent=sent, quotes=raw if name == "shipped" else None)
+                order = retrieve.rank(answer.query_of(q["question"]), index, hybrid=options["hybrid"], strict=True)
+                return line, [(c.resume_id, c.page) for c in order], sent
 
-        start = len(gemini.LOG)
-        if result := _try(missing, f"question {q['id']}", ask):
-            answers[q["id"]], ranked[q["id"]] = result
-            qa_calls.append(_replies(start))
+            start = len(gemini.LOG)
+            if result := _try(missing, f"question {q['id']} ({name})", ask):
+                got["answers"][q["id"]], got["ranked"][q["id"]], got["sent"][q["id"]] = result
+                calls.append(_replies(start))
+        results[name] = got | {"calls": calls}
     _stop_if(missing)
+    answers, ranked, qa_calls = (results["shipped"][k] for k in ("answers", "ranked", "calls"))
+    for got in results.values():
+        got["usage"] = _usage(got.pop("calls"))
 
     names = {i: d.get("name") or i for i, d in predicted.items()}
     splits = ("dev", "test")
@@ -172,6 +179,7 @@ def _evaluate(labels: Path) -> dict:
             "quote_match": {"extraction": _rate(quotes),
                             "qa": _rate([_found(quote, page, pages_of[i]) for i, page, quote in raw])},
         },
+        "experiments": experiments.report(qa, results, names),
         "definitions": DEFINITIONS,
         "usage": {
             "extraction": _usage(extraction_calls),

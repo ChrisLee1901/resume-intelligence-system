@@ -43,30 +43,30 @@ The job description of the target role. Use it only if the question is about the
 
 _obj = lambda **p: {"type": "object", "properties": p, "required": list(p), "additionalProperties": False}
 _list = lambda item: {"type": "array", "items": item}
+_TYPE = {"type": "string", "enum": ["single", "list", "compare"]}
+_VERDICTS = _list(_obj(resume_id={"type": "string"},
+                       evidence=_list(_obj(page={"type": "integer"}, quote={"type": "string"})),
+                       match={"type": "boolean"}))
 # property order matters: the model writes the verdicts before the answer
-SCHEMA = _obj(
-    type={"type": "string", "enum": ["single", "list", "compare"]},
-    verdicts=_list(_obj(resume_id={"type": "string"},
-                        evidence=_list(_obj(page={"type": "integer"}, quote={"type": "string"})),
-                        match={"type": "boolean"})),
-    answerable={"type": "boolean"},
-    answer={"type": "string"})
+SCHEMA = _obj(type=_TYPE, verdicts=_VERDICTS, answerable={"type": "boolean"}, answer={"type": "string"})
+# for the Task 2 experiments only: the same fields, answer written first
+ANSWER_FIRST = _obj(type=_TYPE, answerable={"type": "boolean"}, answer={"type": "string"}, verdicts=_VERDICTS)
 
 _model = None  # set to the fallback model once the daily quota is used up
 
 
-def _generate(prompt: str, fallback: bool) -> dict:
+def _generate(prompt: str, fallback: bool, schema: dict, run: int) -> dict:
     global _model
     cfg = config.load()
     model = (fallback and _model) or cfg["RIS_MODEL"]
     try:
-        return gemini.generate(prompt, SCHEMA, model=model)["data"]
+        return gemini.generate(prompt, schema, model=model, run=run)["data"]
     except gemini.DailyQuota as e:
         if not fallback or _model:
             raise
         _model = cfg["RIS_FALLBACK_MODEL"]
         print(f"warning: {e}; switching to {_model} for the rest of the run", file=sys.stderr)
-        return _generate(prompt, fallback)
+        return _generate(prompt, fallback, schema, run)
 
 
 def _fold(text: str) -> str:
@@ -113,11 +113,13 @@ def query_of(text: str) -> str:
 
 
 def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "per_resume", k: int = 8,
-           fallback: bool = True, strict: bool = False, quotes: list | None = None) -> dict:
+           verdicts_first: bool = True, run: int = 0, fallback: bool = True, strict: bool = False,
+           quotes: list | None = None, sent: list | None = None) -> dict:
     """One answer line. Only the question's "id" and "question" are used.
 
     fallback=False raises DailyQuota instead of switching models; strict=True raises if embedding or
-    the second request fails. quotes collects (resume_id, page, quote) as the model wrote them.
+    the second request fails. quotes collects (resume_id, page, quote) as the model wrote them, sent the
+    (resume_id, page) of every passage in the prompt. run asks an identical request anew.
     """
     text = question["question"]
     index = retrieve.load(folder)
@@ -127,6 +129,9 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
     ranked = retrieve.rank(query_of(text), folder, hybrid=hybrid, strict=strict)
     chunks = retrieve.select(ranked, mode=mode, k=k)
     chunks += [c for c in ranked if c.resume_id in named and c not in chunks]
+    if sent is not None:
+        sent += [(c.resume_id, c.page) for c in chunks]
+    schema = SCHEMA if verdicts_first else ANSWER_FIRST
     ids = list(dict.fromkeys(c.resume_id for c in chunks))  # best resume first
     aliases = {i: f"R{n}" for n, i in enumerate(ids, 1)}
     real = {alias: i for i, alias in aliases.items()}
@@ -137,7 +142,7 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
     def verdicts_of(data: dict) -> dict:
         return {real[v["resume_id"]]: v for v in data["verdicts"] if v["resume_id"] in real}
 
-    data = _generate(prompt, fallback)
+    data = _generate(prompt, fallback, schema, run)
     verdicts = verdicts_of(data)
     missing = [aliases[i] for i in ids if i not in verdicts]
     # outside lists the model often returns only the verdicts that matter; asking again would double the calls
@@ -145,7 +150,8 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
                     or (data["answerable"] and not any(v["match"] for v in verdicts.values()))):
         try:
             data = _generate(prompt + f"Your previous reply had no verdict for: {', '.join(missing)}. "
-                             "Write a complete new reply with a verdict for every resume id.\n", fallback)
+                             "Write a complete new reply with a verdict for every resume id.\n",
+                             fallback, schema, run)
             verdicts |= verdicts_of(data)
         except gemini.ApiError as e:
             if strict or (isinstance(e, gemini.DailyQuota) and not fallback):
