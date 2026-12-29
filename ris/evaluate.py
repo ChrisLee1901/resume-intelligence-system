@@ -125,7 +125,7 @@ def _evaluate(labels: Path) -> dict:
                        if isinstance(value, list) for item in value if isinstance(item, dict) and "quote" in item]
     _stop_if(missing)
     index = WORK / "index"
-    _try(missing, "embeddings of the resume passages", lambda: retrieve.build_index(items, index))
+    _try(missing, "embeddings of the resume passages", lambda: retrieve.build_index(items, index, strict=True))
     _stop_if(missing)
 
     pages_of = {data["resume_id"]: pages for data, pages in items}

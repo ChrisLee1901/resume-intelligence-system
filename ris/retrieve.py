@@ -109,7 +109,7 @@ def _cosine(a: list[float], b: list[float]) -> float:
     return sum(x * y for x, y in zip(a, b)) / norms if norms else 0.0
 
 
-def build_index(items: list[tuple[dict, list[docs.Page]]], folder: Path) -> None:
+def build_index(items: list[tuple[dict, list[docs.Page]]], folder: Path, *, strict: bool = False) -> None:
     """Replace the index in `folder`. Each dict is the extracted resume plus its "resume_id"."""
     resumes, chunks = {}, []
     for data, pages in items:
@@ -119,7 +119,13 @@ def build_index(items: list[tuple[dict, list[docs.Page]]], folder: Path) -> None
         resumes[resume_id] = {"candidate": candidate, "data": data, "pages": [asdict(p) for p in pages]}
         chunks += chunk(resume_id, candidate, pages)
     model = config.load()["RIS_EMBED_MODEL"]
-    vectors = gemini.embed([c.search_text() for c in chunks])
+    try:
+        vectors = gemini.embed([c.search_text() for c in chunks])
+    except gemini.ApiError as e:  # BM25 still works without vectors
+        if strict:  # eval must not score a BM25-only index as the shipped system
+            raise
+        print(f"warning: embedding failed, index is BM25 only: {e}", file=sys.stderr)
+        model, vectors = None, []
     folder.mkdir(parents=True, exist_ok=True)
     extract._write(folder / FILE, {"embed_model": model, "resumes": resumes,
                                    "chunks": [asdict(c) for c in chunks], "vectors": vectors})
@@ -141,7 +147,7 @@ def rank(question: str, folder: Path, *, hybrid: bool = True, strict: bool = Fal
     rankings = [bm25(tokens(question), [tokens(c.search_text()) for c in chunks])]
     model = config.load()["RIS_EMBED_MODEL"]
     if hybrid and index.get("embed_model") != model:
-        problem = f"the index was embedded with {index.get('embed_model')}, not {model}: run index again"
+        problem = f"the index was embedded with {index.get('embed_model') or 'nothing'}, not {model}: run index again"
         if strict:
             raise gemini.ApiError(problem)
         print(f"warning: {problem}; ranking with BM25 only", file=sys.stderr)
@@ -168,7 +174,7 @@ def select(ranked: list[Chunk], *, mode: str = "per_resume", k: int = 3) -> list
     """Chunks to show the model, in ranked order.
 
     per_resume: up to k per resume, always including its first chunk. global: top k. all: everything.
-    Over RIS_MAX_CONTEXT_TOKENS, k is lowered, but never below 1 (so no resume is dropped).
+    Over RIS_MAX_CONTEXT_TOKENS or 3/4 of RIS_TPM, k is lowered, but never below 1 (so no resume is dropped).
     """
     if mode == "all":
         return list(ranked)
@@ -177,7 +183,8 @@ def select(ranked: list[Chunk], *, mode: str = "per_resume", k: int = 3) -> list
     groups = {}
     for c in ranked:
         groups.setdefault(c.resume_id, []).append(c)
-    budget = config.load()["RIS_MAX_CONTEXT_TOKENS"]
+    cfg = config.load()
+    budget = min(cfg["RIS_MAX_CONTEXT_TOKENS"], cfg["RIS_TPM"] * 3 // 4)  # one prompt must fit a minute's quota
     for n in range(max(k, 1), 0, -1):
         if mode == "global":
             chosen = ranked[:n]
