@@ -1,0 +1,128 @@
+{
+  "id": "p17",
+  "render": {
+    "language": "en",
+    "target_pages": 1,
+    "date_style": "YYYY-MM"
+  },
+  "name": "Adriana Velmore",
+  "headline": "Marketing Manager",
+  "email": "adriana.velmore@example.com",
+  "phone": "(720) 555-0162",
+  "location": "Boulder, CO",
+  "website": "adriana-velmore.example.com",
+  "summary": "Marketing manager with nine years of experience in outdoor and food brands. I plan campaigns around a small number of clear goals and report honestly on what did not work.",
+  "experience": [
+    {
+      "company": "Ridgeline Outfitters",
+      "title": "Marketing Manager",
+      "location": "Boulder, CO",
+      "start": "2021-02",
+      "end": "present",
+      "highlights": [
+        "Manage a yearly budget of $1.8 million and a team of four.",
+        "Grew online sales by 42% in two years while keeping advertising spend flat.",
+        "Built an email programme with 210,000 subscribers that produces 23% of online revenue.",
+        "Brought product photography in-house, saving $95,000 a year."
+      ]
+    },
+    {
+      "company": "Honeycomb Pantry",
+      "title": "Digital Marketing Specialist",
+      "location": "Denver, CO",
+      "start": "2017-08",
+      "end": "2021-01",
+      "highlights": [
+        "Ran search and social advertising with a monthly budget of $45,000.",
+        "Raised organic traffic from 30,000 to 140,000 visits per month in 18 months.",
+        "Launched a recipe newsletter that reached 60,000 readers."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Calder Ridge University",
+      "degree": "BA",
+      "field": "Communications",
+      "location": "San Marcos, TX",
+      "start": "2013-08",
+      "end": "2017-05",
+      "grade": "GPA 3.6/4.0",
+      "highlights": [
+        "Editor of the student magazine, 2016"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Marketing",
+      "items": [
+        "Campaign planning",
+        "SEO",
+        "Email marketing",
+        "Paid social",
+        "Brand strategy"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "Google Analytics",
+        "HubSpot",
+        "Canva",
+        "Excel"
+      ]
+    },
+    {
+      "group": "Leadership",
+      "items": [
+        "Budget management",
+        "Team leadership"
+      ]
+    }
+  ],
+  "projects": [],
+  "certifications": [
+    {
+      "name": "HubSpot Inbound Marketing Certification",
+      "issuer": "HubSpot Academy",
+      "date": "2022-03"
+    },
+    {
+      "name": "Google Analytics Certification",
+      "issuer": "Google",
+      "date": "2023-07"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    },
+    {
+      "name": "Italian",
+      "level": "Conversational"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Awards",
+      "items": [
+        "Best Email Campaign, Front Range Marketing Awards, 2023"
+      ]
+    },
+    {
+      "title": "Volunteering",
+      "items": [
+        "Communications lead, Boulder Trail Keepers, 2019 to present"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "Near-duplicate name of p06 Adrian Velmore, a different person.",
+      "No projects."
+    ]
+  }
+}

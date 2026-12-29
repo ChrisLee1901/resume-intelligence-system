@@ -1,0 +1,101 @@
+{
+  "id": "p16",
+  "render": {
+    "language": "en",
+    "target_pages": 1,
+    "date_style": "MMM YYYY"
+  },
+  "name": "Mateo Rivaldine",
+  "headline": "Sous Chef",
+  "email": "mateo.rivaldine@example.com",
+  "phone": null,
+  "location": "New Orleans, LA",
+  "website": null,
+  "summary": "Chef with ten years in professional kitchens, from hotel banquets to a 60-seat seafood restaurant.",
+  "experience": [
+    {
+      "company": "The Gilded Pelican",
+      "title": "Sous Chef",
+      "location": "New Orleans, LA",
+      "start": "2021-10",
+      "end": "present",
+      "highlights": [
+        "Run a kitchen team of nine and cover for the executive chef two days a week.",
+        "Lowered food cost from 34% to 28% through weekly menu costing and better stock rotation.",
+        "Developed a Gulf seafood tasting menu that now brings in a fifth of dinner revenue."
+      ]
+    },
+    {
+      "company": "Hotel Marisol",
+      "title": "Line Cook",
+      "location": "New Orleans, LA",
+      "start": "2018-04",
+      "end": "2020-03",
+      "highlights": [
+        "Worked grill and sauce stations for banquets of up to 450 guests.",
+        "Trained six kitchen assistants in knife work and food safety."
+      ]
+    },
+    {
+      "company": "Abuela Ines Kitchen",
+      "title": "Prep Cook",
+      "location": "Houston, TX",
+      "start": "2015-06",
+      "end": "2018-03",
+      "highlights": [
+        "Prepared sauces, doughs and stocks for a family restaurant serving 200 meals a day."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Bayou Culinary Institute",
+      "degree": "Diploma",
+      "field": "Culinary Arts",
+      "location": "Houston, TX",
+      "start": "2017-01",
+      "end": "2018-02",
+      "grade": null,
+      "highlights": []
+    }
+  ],
+  "skills": [],
+  "projects": [],
+  "certifications": [
+    {
+      "name": "ServSafe Manager Certification",
+      "issuer": "National Restaurant Association",
+      "date": "2024-01"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Fluent"
+    },
+    {
+      "name": "Spanish",
+      "level": "Native"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Awards",
+      "items": [
+        "Second place, Crescent City Gumbo Contest, 2022"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [
+      "Menu costing",
+      "Stock rotation",
+      "Food safety",
+      "Knife work"
+    ],
+    "notes": [
+      "No phone number, no projects and no skills section at all.",
+      "Employment gap 2020-04 to 2021-09."
+    ]
+  }
+}

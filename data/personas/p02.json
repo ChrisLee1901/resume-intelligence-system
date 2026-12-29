@@ -1,0 +1,113 @@
+{
+  "id": "p02",
+  "render": {
+    "language": "en",
+    "target_pages": 1,
+    "date_style": "MM/YYYY"
+  },
+  "name": "Daniel Reyes-Hart",
+  "headline": "Backend Developer",
+  "email": "daniel.reyeshart@example.com",
+  "phone": "(512) 555-0134",
+  "location": "Austin, TX",
+  "website": null,
+  "summary": "Backend developer with five years of experience in Python and Django, mostly on healthcare booking products.",
+  "experience": [
+    {
+      "company": "Clearbrook Health Systems",
+      "title": "Backend Developer",
+      "location": "Austin, TX",
+      "start": "2023-02",
+      "end": "present",
+      "highlights": [
+        "Develop appointment and billing APIs in Django and PostgreSQL for 85 clinics.",
+        "Cut average booking response time from 780 ms to 240 ms by removing repeated queries and adding Redis caching.",
+        "Package services with Docker and deploy them to AWS ECS."
+      ]
+    },
+    {
+      "company": "Pinegate Digital",
+      "title": "Python Developer",
+      "location": "San Antonio, TX",
+      "start": "2020-07",
+      "end": "2021-11",
+      "highlights": [
+        "Built web back ends for nine agency clients using Django and Celery.",
+        "Wrote a reusable invoicing module that saved about 30 hours per client project."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Calder Ridge University",
+      "degree": "BSc",
+      "field": "Software Engineering",
+      "location": "San Marcos, TX",
+      "start": "2016-08",
+      "end": "2020-05",
+      "grade": "GPA 3.4/4.0",
+      "highlights": []
+    }
+  ],
+  "skills": [
+    {
+      "group": "Programming",
+      "items": [
+        "Python",
+        "SQL",
+        "JavaScript"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "Django",
+        "PostgreSQL",
+        "Redis",
+        "Celery",
+        "Docker",
+        "AWS",
+        "Git"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Open Clinic Finder",
+      "start": "2022-03",
+      "end": "2022-10",
+      "technologies": [
+        "Django",
+        "PostgreSQL"
+      ],
+      "highlights": [
+        "Built a searchable map of free clinics in Central Texas while between jobs; 1,100 monthly visitors."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Developer - Associate",
+      "issuer": "Amazon Web Services",
+      "date": "2023-09"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    },
+    {
+      "name": "Spanish",
+      "level": "Fluent"
+    }
+  ],
+  "extra_sections": [],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "Employment gap 2021-12 to 2023-01.",
+      "Matches the Python backend role but has no Kubernetes or Kafka."
+    ]
+  }
+}

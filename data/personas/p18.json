@@ -1,0 +1,182 @@
+{
+  "id": "p18",
+  "render": {
+    "language": "en",
+    "target_pages": 2,
+    "date_style": "MMMM YYYY"
+  },
+  "name": "Hannah Oyelaran-Pike",
+  "headline": "High School Mathematics Teacher",
+  "email": "hannah.oyelaranpike@example.com",
+  "phone": "(614) 555-0108",
+  "location": "Columbus, OH",
+  "website": null,
+  "summary": "Mathematics teacher with eleven years of classroom experience in public schools. I teach algebra, statistics and calculus, and run clubs that bring in students who think maths is not for them.",
+  "experience": [
+    {
+      "company": "Marigold Park High School",
+      "title": "Mathematics Department Head",
+      "location": "Columbus, OH",
+      "start": "2020-08",
+      "end": "present",
+      "highlights": [
+        "Lead a department of eight teachers and teach two sections of AP Calculus and two of Statistics.",
+        "Raised the AP Calculus pass rate from 58% to 79% in four years.",
+        "Started a coding club where 35 students a year learn Python by analysing sports data.",
+        "Introduced shared lesson planning, which teachers rated the most useful change of 2022.",
+        "Manage a yearly department budget of $18,000 and choose textbooks with teachers and parents.",
+        "Observe each teacher twice a term and agree one practical goal after every visit.",
+        "Set up a lunch-hour help room run by older students, visited about 60 times a week.",
+        "Call or meet the family of every student whose grade drops by two levels."
+      ]
+    },
+    {
+      "company": "Old Mill Middle School",
+      "title": "Mathematics Teacher",
+      "location": "Dayton, OH",
+      "start": "2015-08",
+      "end": "2020-06",
+      "highlights": [
+        "Taught mathematics to about 140 students a year in grades six to eight.",
+        "Ran after-school tutoring for 25 students; 21 moved up at least one grade level.",
+        "Coached the school team to the regional mathematics final in 2018 and 2019.",
+        "Adapted lessons for 20 students with individual education plans, together with two special education teachers.",
+        "Organised a yearly family maths evening attended by around 150 people.",
+        "Replaced unit tests with shorter fortnightly checks, which showed problems earlier.",
+        "Moved all sixth-grade lessons online within one week in spring 2020."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Olentangy State University",
+      "degree": "MEd",
+      "field": "Curriculum and Instruction",
+      "location": "Columbus, OH",
+      "start": "2017-08",
+      "end": "2019-05",
+      "grade": "GPA 3.9/4.0",
+      "highlights": [
+        "Research project on homework feedback in ninth-grade algebra"
+      ]
+    },
+    {
+      "institution": "Miamisburg College",
+      "degree": "BS",
+      "field": "Mathematics Education",
+      "location": "Miamisburg, OH",
+      "start": "2011-08",
+      "end": "2015-05",
+      "grade": "GPA 3.7/4.0",
+      "highlights": [
+        "Student teaching placement at a rural high school, 16 weeks",
+        "Peer tutor in calculus and statistics, 2012 to 2015"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Teaching",
+      "items": [
+        "Curriculum design",
+        "Classroom management",
+        "Differentiated instruction",
+        "Assessment design"
+      ]
+    },
+    {
+      "group": "Subjects",
+      "items": [
+        "Algebra",
+        "Statistics",
+        "AP Calculus"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "Google Classroom",
+        "GeoGebra",
+        "Excel"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Statistics in Our Street",
+      "start": "2022-01",
+      "end": "2022-05",
+      "technologies": [],
+      "highlights": [
+        "Unit in which 90 students surveyed local traffic and presented results to the city council.",
+        "Lesson materials are now used by six other schools.",
+        "Students collected 3,400 vehicle counts at eight junctions.",
+        "The council added two crossings near the school the following year."
+      ]
+    },
+    {
+      "name": "Summer Maths Bridge",
+      "start": "2021-06",
+      "end": "2021-08",
+      "technologies": [],
+      "highlights": [
+        "Four-week programme for 60 students entering ninth grade.",
+        "Secured a $12,000 grant to cover meals and transport.",
+        "Of the 60 students, 54 passed ninth-grade algebra at the first attempt."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Ohio Professional Educator License, Mathematics 7-12",
+      "issuer": "Ohio Department of Education",
+      "date": "2019-07"
+    },
+    {
+      "name": "Basic Life Support (BLS)",
+      "issuer": "American Heart Association",
+      "date": "2024-08"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    },
+    {
+      "name": "Yoruba",
+      "level": "Conversational"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Awards",
+      "items": [
+        "Teacher of the Year, Marigold Park High School, 2023"
+      ]
+    },
+    {
+      "title": "Presentations",
+      "items": [
+        "Statistics outside the classroom, Ohio Valley Teachers' Conference, 2023",
+        "Making peer help rooms work, Franklin County mathematics workshop, 2024"
+      ]
+    },
+    {
+      "title": "Volunteering",
+      "items": [
+        "Marks practice papers for adults preparing for a high school equivalency test, 2017 to present",
+        "Coaches a neighbourhood girls' football team"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [
+      "Python"
+    ],
+    "notes": [
+      "Non-IT person whose experience mentions Python; useful for list questions.",
+      "Python is not in the skills section."
+    ]
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "id": "p03",
+  "render": {
+    "language": "vi",
+    "target_pages": 2,
+    "date_style": "MM/YYYY"
+  },
+  "name": "Nguyễn Minh Khôi",
+  "headline": "Kỹ sư phần mềm Backend",
+  "email": "khoi.nguyenminh@example.com",
+  "phone": "0900 000 103",
+  "location": "Quận Bình Thạnh, TP. Hồ Chí Minh",
+  "website": null,
+  "summary": "Kỹ sư backend với hơn 6 năm kinh nghiệm phát triển hệ thống thương mại điện tử và ví điện tử. Thành thạo Java, đã làm Python từ năm 2023. Mong muốn tham gia các hệ thống có lưu lượng lớn và đảm nhận vai trò trưởng nhóm kỹ thuật.",
+  "experience": [
+    {
+      "company": "Công ty Cổ phần Công nghệ Sao Khuê Pay",
+      "title": "Kỹ sư Backend cao cấp",
+      "location": "TP. Hồ Chí Minh",
+      "start": "2023-03",
+      "end": "present",
+      "highlights": [
+        "Phát triển dịch vụ đối soát giao dịch bằng Python, FastAPI và PostgreSQL, xử lý 1,2 triệu giao dịch mỗi ngày.",
+        "Rút ngắn thời gian đối soát từ 3 giờ xuống còn 35 phút nhờ xử lý song song và tối ưu chỉ mục.",
+        "Triển khai các dịch vụ lên Kubernetes trên Google Cloud, thiết lập giám sát bằng Prometheus và Grafana.",
+        "Hướng dẫn 3 kỹ sư mới và chủ trì buổi đánh giá mã nguồn hằng tuần.",
+        "Thiết kế cơ chế chống ghi trùng giao dịch, giúp số khiếu nại do trừ tiền hai lần giảm từ 40 xuống 2 vụ mỗi tháng.",
+        "Phối hợp với bộ phận kế toán và vận hành để thống nhất quy tắc xử lý giao dịch treo."
+      ]
+    },
+    {
+      "company": "Công ty TNHH Thương mại điện tử Chợ Phiên",
+      "title": "Kỹ sư phần mềm",
+      "location": "TP. Hồ Chí Minh",
+      "start": "2020-08",
+      "end": "2023-02",
+      "highlights": [
+        "Xây dựng dịch vụ giỏ hàng và khuyến mãi bằng Java, Spring Boot và MySQL cho hơn 500.000 người dùng.",
+        "Tách hệ thống nguyên khối thành 9 dịch vụ nhỏ, trao đổi dữ liệu qua Kafka.",
+        "Giảm 60% số lỗi thanh toán trong các đợt khuyến mãi lớn bằng cơ chế thử lại và khóa phân tán.",
+        "Bổ sung bộ nhớ đệm Redis cho trang sản phẩm, giảm thời gian phản hồi trung bình từ 650 ms xuống 180 ms.",
+        "Tham gia trực hệ thống trong 6 đợt khuyến mãi lớn mỗi năm."
+      ]
+    },
+    {
+      "company": "Công ty TNHH Phần mềm Lá Phong",
+      "title": "Thực tập sinh lập trình",
+      "location": "TP. Hồ Chí Minh",
+      "start": "2020-02",
+      "end": "2020-07",
+      "highlights": [
+        "Viết API quản lý kho bằng Java và Spring Boot cho khách hàng bán lẻ.",
+        "Viết kiểm thử tự động bằng JUnit cho 45 chức năng."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Trường Đại học Công nghệ Nam Hải",
+      "degree": "Kỹ sư",
+      "field": "Khoa học Máy tính",
+      "location": "TP. Hồ Chí Minh",
+      "start": "2016-09",
+      "end": "2020-07",
+      "grade": "GPA 3,42/4,0",
+      "highlights": [
+        "Đồ án tốt nghiệp: hệ thống gợi ý sản phẩm theo lịch sử mua hàng, đạt 9,2/10"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Ngôn ngữ lập trình",
+      "items": [
+        "Java",
+        "Python",
+        "SQL"
+      ]
+    },
+    {
+      "group": "Framework",
+      "items": [
+        "Spring Boot",
+        "FastAPI"
+      ]
+    },
+    {
+      "group": "Cơ sở dữ liệu",
+      "items": [
+        "PostgreSQL",
+        "MySQL",
+        "Redis"
+      ]
+    },
+    {
+      "group": "Hạ tầng",
+      "items": [
+        "Docker",
+        "Kubernetes",
+        "Kafka",
+        "Google Cloud"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Sổ Chi Tiêu",
+      "start": "2022-05",
+      "end": "2022-12",
+      "technologies": [
+        "Java",
+        "MySQL"
+      ],
+      "highlights": [
+        "Ứng dụng web cá nhân giúp gia đình ghi chép chi tiêu, có khoảng 300 người dùng.",
+        "Tự thiết kế cơ sở dữ liệu và viết toàn bộ phần backend."
+      ]
+    },
+    {
+      "name": "Bản đồ trạm xe buýt",
+      "start": "2024-06",
+      "end": "2024-10",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "PostgreSQL"
+      ],
+      "highlights": [
+        "API tra cứu trạm xe buýt gần nhất, phát triển cùng 2 người bạn.",
+        "Phụ trách phần tìm kiếm theo tọa độ và triển khai bằng Docker."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "TOEIC 850",
+      "issuer": "IIG Việt Nam",
+      "date": "2022-11"
+    },
+    {
+      "name": "Certified Kubernetes Administrator",
+      "issuer": "Cloud Native Computing Foundation",
+      "date": "2024-04"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Tiếng Việt",
+      "level": "Bản ngữ"
+    },
+    {
+      "name": "Tiếng Anh",
+      "level": "Đọc viết tốt, giao tiếp khá"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Giải thưởng",
+      "items": [
+        "Nhân viên xuất sắc năm 2024, Công ty Cổ phần Công nghệ Sao Khuê Pay",
+        "Giải Nhì cuộc thi lập trình sinh viên Nam Hải, 2018"
+      ]
+    },
+    {
+      "title": "Hoạt động",
+      "items": [
+        "Diễn giả khách mời tại câu lạc bộ lập trình Trường Đại học Công nghệ Nam Hải, 2023 và 2025",
+        "Tình nguyện viên dạy tin học cho học sinh cấp 2 tại Bình Thạnh, 2021 đến 2022"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "Uses Google Cloud, not AWS."
+    ]
+  }
+}

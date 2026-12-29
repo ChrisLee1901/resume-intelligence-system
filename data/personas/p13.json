@@ -1,0 +1,139 @@
+{
+  "id": "p13",
+  "render": {
+    "language": "en",
+    "target_pages": 1,
+    "date_style": "MMM YYYY"
+  },
+  "name": "Beatriz Santamora",
+  "headline": "Product Manager",
+  "email": "beatriz.santamora@example.com",
+  "phone": "(305) 555-0183",
+  "location": "Miami, FL",
+  "website": "santamora.example.com",
+  "summary": "Product manager with eight years of experience in consumer banking and travel apps. Background in customer support, so I start with what people are actually asking for.",
+  "experience": [
+    {
+      "company": "Coralway Bank",
+      "title": "Senior Product Manager",
+      "location": "Miami, FL",
+      "start": "2022-03",
+      "end": "present",
+      "highlights": [
+        "Own the mobile onboarding product, used by 90,000 new customers a year.",
+        "Raised completed sign-ups from 54% to 71% by removing nine form fields and adding document capture.",
+        "Set the roadmap with two engineering teams, design, legal and fraud prevention.",
+        "Use SQL to answer my own questions about customer behaviour before asking for engineering time."
+      ]
+    },
+    {
+      "company": "Skylark Travel Systems",
+      "title": "Product Manager",
+      "location": "Atlanta, GA",
+      "start": "2018-10",
+      "end": "2022-02",
+      "highlights": [
+        "Launched flexible date search, which increased bookings by 8%.",
+        "Ran 60 customer interviews and 25 A/B tests.",
+        "Managed the switch to a new payment provider across 11 countries."
+      ]
+    },
+    {
+      "company": "Palmetto Card Services",
+      "title": "Customer Support Team Lead",
+      "location": "Miami, FL",
+      "start": "2015-06",
+      "end": "2018-08",
+      "highlights": [
+        "Managed 16 support agents and a monthly volume of 14,000 contacts.",
+        "Introduced a feedback log that led to 22 product fixes."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Biscayne Coastal University",
+      "degree": "BBA",
+      "field": "Business Administration",
+      "location": "Miami, FL",
+      "start": "2011-08",
+      "end": "2015-05",
+      "grade": "GPA 3.5/4.0",
+      "highlights": []
+    }
+  ],
+  "skills": [
+    {
+      "group": "Product",
+      "items": [
+        "Roadmapping",
+        "A/B testing",
+        "User research",
+        "Agile"
+      ]
+    },
+    {
+      "group": "Tools",
+      "items": [
+        "Jira",
+        "Figma",
+        "Amplitude"
+      ]
+    },
+    {
+      "group": "Leadership",
+      "items": [
+        "Stakeholder management",
+        "Coaching"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Document Capture Onboarding",
+      "start": "2023-01",
+      "end": "2023-09",
+      "technologies": [],
+      "highlights": [
+        "Product lead for identity checks by phone camera at Coralway Bank.",
+        "Reduced average account opening time from two days to 11 minutes."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Project Management Professional (PMP)",
+      "issuer": "Project Management Institute",
+      "date": "2020-06"
+    },
+    {
+      "name": "Certified Scrum Product Owner",
+      "issuer": "Scrum Alliance",
+      "date": "2019-02"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Fluent"
+    },
+    {
+      "name": "Spanish",
+      "level": "Native"
+    },
+    {
+      "name": "Portuguese",
+      "level": "Conversational"
+    }
+  ],
+  "extra_sections": [],
+  "design": {
+    "skills_only_in_experience": [
+      "SQL"
+    ],
+    "notes": [
+      "Shares employer Skylark Travel Systems with p09; their dates overlap.",
+      "SQL appears only in the experience text."
+    ]
+  }
+}

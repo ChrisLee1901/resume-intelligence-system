@@ -1,0 +1,287 @@
+{
+  "p01": {
+    "name": "Maren Holloway",
+    "email": "maren.holloway@example.com",
+    "phone": "+1 206-555-0112",
+    "education": [
+      {"institution": "Northlake State University", "degree": "BSc in Computer Science", "start_date": "2013-09", "end_date": "2017-06"}
+    ],
+    "experience": [
+      {"company": "Quillstone Payments", "title": "Senior Backend Engineer", "start_date": "2021-04", "end_date": "present", "description": "Lead a team of five engineers that owns the settlement and refund services, written in Python with FastAPI and PostgreSQL. Cut the nightly settlement run from 94 minutes to 21 minutes by partitioning ledger tables and batching writes. Moved 14 services from virtual machines to Kubernetes on AWS EKS with no customer-facing downtime. Introduced contract tests between payment services, which reduced integration incidents from eleven to three per quarter. Run the backend interview loop and have mentored four junior engineers, two of whom were promoted. Agreed data retention rules with the compliance team and automated deletion of 1.6 billion expired records. Replaced a paid job scheduler with a small internal service, saving $70,000 a year in licence fees. Take part in a one-week-in-six on-call rotation for all money movement services."},
+      {"company": "Fernway Logistics", "title": "Backend Engineer", "start_date": "2018-06", "end_date": "2021-03", "description": "Built the shipment tracking API in Python and Django REST Framework, serving 2.3 million requests per day. Designed a Kafka event pipeline that replaced hourly polling of 40 carrier systems. Reduced PostgreSQL storage costs by 35% through table partitioning and archival to Amazon S3. Wrote the on-call runbook that was later adopted by three other teams. Added idempotency keys to the label printing API after duplicate labels cost a customer two days of shipments. Worked with the mobile team to design an offline mode for 3,200 drivers in areas with poor coverage. Planned and ran load tests before the winter peak, when traffic was four times the yearly average."},
+      {"company": "Tidewell Software", "title": "Junior Software Engineer", "start_date": "2017-07", "end_date": "2018-05", "description": "Maintained a Flask application used by 60 marine supply stores to manage stock. Added automated tests that raised coverage from 22% to 71%. Fixed a race condition in stock reservations that had caused weekly manual corrections. Answered second-line support questions and turned the most common ones into 18 help articles."}
+    ],
+    "skills": ["Python", "Go", "SQL", "FastAPI", "Django", "Flask", "PostgreSQL", "Redis", "Kafka", "Docker", "Kubernetes", "AWS", "Terraform"],
+    "projects": [
+      {"name": "Ledgerlint", "description": "Python, PostgreSQL Command-line tool that checks double-entry ledgers for unbalanced postings. Used internally at two companies and downloaded about 900 times a month. Reads exports from three common accounting packages and explains each problem in plain language."},
+      {"name": "Tidecast", "description": "Python, Redis, Docker Side project that sends tide and wind alerts to a group of 200 kayakers. Collects readings every ten minutes from public buoys. Runs on a single small server and has needed two manual restarts in seven years."}
+    ],
+    "certifications": [
+      {"name": "AWS Certified Solutions Architect - Associate", "issuer": "Amazon Web Services", "date": "2022-08"},
+      {"name": "Certified Kubernetes Application Developer", "issuer": "Cloud Native Computing Foundation", "date": "2023-05"}
+    ]
+  },
+  "p03": {
+    "name": "Nguyễn Minh Khôi",
+    "email": "khoi.nguyenminh@example.com",
+    "phone": "0900 000 103",
+    "education": [
+      {"institution": "Trường Đại học Công nghệ Nam Hải", "degree": "Kỹ sư Khoa học Máy tính", "start_date": "2016-09", "end_date": "2020-07"}
+    ],
+    "experience": [
+      {"company": "Công ty Cổ phần Công nghệ Sao Khuê Pay", "title": "Kỹ sư Backend cao cấp", "start_date": "2023-03", "end_date": "present", "description": "Phát triển dịch vụ đối soát giao dịch bằng Python, FastAPI và PostgreSQL, xử lý 1,2 triệu giao dịch mỗi ngày. Rút ngắn thời gian đối soát từ 3 giờ xuống còn 35 phút nhờ xử lý song song và tối ưu chỉ mục. Triển khai các dịch vụ lên Kubernetes trên Google Cloud, thiết lập giám sát bằng Prometheus và Grafana. Hướng dẫn 3 kỹ sư mới và chủ trì buổi đánh giá mã nguồn hằng tuần. Thiết kế cơ chế chống ghi trùng giao dịch, giúp số khiếu nại do trừ tiền hai lần giảm từ 40 xuống 2 vụ mỗi tháng. Phối hợp với bộ phận kế toán và vận hành để thống nhất quy tắc xử lý giao dịch treo."},
+      {"company": "Công ty TNHH Thương mại điện tử Chợ Phiên", "title": "Kỹ sư phần mềm", "start_date": "2020-08", "end_date": "2023-02", "description": "Xây dựng dịch vụ giỏ hàng và khuyến mãi bằng Java, Spring Boot và MySQL cho hơn 500.000 người dùng. Tách hệ thống nguyên khối thành 9 dịch vụ nhỏ, trao đổi dữ liệu qua Kafka. Giảm 60% số lỗi thanh toán trong các đợt khuyến mãi lớn bằng cơ chế thử lại và khóa phân tán. Bổ sung bộ nhớ đệm Redis cho trang sản phẩm, giảm thời gian phản hồi trung bình từ 650 ms xuống 180 ms. Tham gia trực hệ thống trong 6 đợt khuyến mãi lớn mỗi năm."},
+      {"company": "Công ty TNHH Phần mềm Lá Phong", "title": "Thực tập sinh lập trình", "start_date": "2020-02", "end_date": "2020-07", "description": "Viết API quản lý kho bằng Java và Spring Boot cho khách hàng bán lẻ. Viết kiểm thử tự động bằng JUnit cho 45 chức năng."}
+    ],
+    "skills": ["Java", "Python", "SQL", "Spring Boot", "FastAPI", "PostgreSQL", "MySQL", "Redis", "Docker", "Kubernetes", "Kafka", "Google Cloud"],
+    "projects": [
+      {"name": "Sổ Chi Tiêu", "description": "Java, MySQL Ứng dụng web cá nhân giúp gia đình ghi chép chi tiêu, có khoảng 300 người dùng. Tự thiết kế cơ sở dữ liệu và viết toàn bộ phần backend."},
+      {"name": "Bản đồ trạm xe buýt", "description": "Python, FastAPI, PostgreSQL API tra cứu trạm xe buýt gần nhất, phát triển cùng 2 người bạn. Phụ trách phần tìm kiếm theo tọa độ và triển khai bằng Docker."}
+    ],
+    "certifications": [
+      {"name": "TOEIC 850", "issuer": "IIG Việt Nam", "date": "2022-11"},
+      {"name": "Certified Kubernetes Administrator", "issuer": "Cloud Native Computing Foundation", "date": "2024-04"}
+    ]
+  },
+  "p05": {
+    "name": "Tomasz Wierzbanek",
+    "email": "tomasz.wierzbanek@example.com",
+    "phone": "+1 312-555-0158",
+    "education": [
+      {"institution": "Milwaukee Lakeshore Technical College", "degree": "Associate Degree · Network Administration", "start_date": "2011-09", "end_date": "2013-12"}
+    ],
+    "experience": [
+      {"company": "Larkfield Financial Technologies", "title": "Principal Site Reliability Engineer", "start_date": "2022-01", "end_date": "present", "description": "Set reliability targets with 11 product teams and report on them to the chief technology officer each month. Run 38 Kubernetes clusters across three AWS regions, carrying around 9,000 pods at peak. Raised yearly availability of the trading gateway from 99.90% to 99.98%. Wrote Python tooling that drains and patches cluster nodes without manual steps, saving 25 engineer hours a week. Reduced paging alerts by 64% in a year by deleting alerts nobody acted on. Lead the incident review programme and train incident commanders; 42 people have completed the course. Agreed a change calendar with trading operations, so that risky changes no longer happen near market open. Run two disaster recovery exercises a year and publish the results to all engineering staff. Reduced the time to restore the main trading database from 95 to 18 minutes. Introduced cost reports by team, which led to $1.1 million in yearly savings. Hired six of the nine engineers on the current team. Negotiate support contracts with four infrastructure suppliers."},
+      {"company": "Mosaic Lantern Media", "title": "Senior DevOps Engineer", "start_date": "2018-05", "end_date": "2021-12", "description": "Moved the video publishing platform from two data centres to AWS over 14 months. Built delivery pipelines in Jenkins and later GitLab CI, taking release time from two days to 40 minutes. Managed all infrastructure as Terraform code, 600 modules in total. Introduced Prometheus and Grafana to replace three separate monitoring products. Cut the monthly cloud bill from $310,000 to $205,000 through reserved capacity and storage lifecycle rules. Set up central logging for 130 services and wrote search guides for developers. Kept live video running during two national election nights with six times normal traffic. Created a container image standard that removed 80% of known security findings. Ran weekly office hours where product teams could ask for help with deployments. Mentored three engineers, including one who moved from customer support. Wrote runbooks for the 25 most common incidents and tested each one with a colleague."},
+      {"company": "Greywater Hosting", "title": "Systems Engineer", "start_date": "2015-03", "end_date": "2018-04", "description": "Administered 1,400 Linux servers for 230 hosting customers. Automated server builds with Ansible, reducing provisioning from one day to 20 minutes. Led the migration of customer backups to a new storage system without data loss. Took part in a one-week-in-four on-call rotation. Planned maintenance windows with customers in five time zones. Traced a repeated storage failure to faulty controller firmware and coordinated the replacement of 96 units. Improved patching so that critical updates reached all servers within 72 hours. Wrote customer notices during outages in language that non-technical readers could follow."},
+      {"company": "Kettle Moraine Community Bank", "title": "IT Support Technician", "start_date": "2014-01", "end_date": "2015-02", "description": "Supported 160 staff at nine branches with hardware, network and account issues. Replaced ageing branch routers and documented the network for the first time. Set up a ticket queue that cut the average wait for help from two days to four hours. Trained branch managers to spot phishing messages and report them. Kept an inventory of 420 devices and planned their replacement over three years."}
+    ],
+    "skills": ["Kubernetes", "Docker", "Linux", "AWS", "Terraform", "Ansible", "Bash", "GitLab CI", "Jenkins", "Prometheus", "Grafana", "OpenTelemetry", "Incident management", "Capacity planning", "Disaster recovery"],
+    "projects": [
+      {"name": "Nodewright", "description": "Kubernetes, AWS Cluster maintenance controller used across all Larkfield production clusters. Handles version upgrades in waves and stops by itself when error rates rise. Reduced a full upgrade cycle from six weeks to eight days. Written with two colleagues; I designed the safety checks and the rollback process. Every upgrade is first rehearsed on a copy of the smallest production cluster."},
+      {"name": "Data Centre Exit", "description": "AWS, Terraform Technical lead for closing two Mosaic Lantern Media data centres. Planned the move of 480 workloads and 1.1 PB of video in 17 waves. Finished three weeks early with one short rollback. Agreed the order of the waves with 22 team leads and kept a public progress board. Sold or recycled 1,150 pieces of hardware when the buildings were handed back."},
+      {"name": "Pagerdiet", "description": "Prometheus, Grafana Report that shows which alerts led to action and which were ignored. Shared as open source and adopted by two other companies in Chicago. Groups alerts by owner and suggests which ones to delete, merge or keep."}
+    ],
+    "certifications": [
+      {"name": "Certified Kubernetes Administrator", "issuer": "Cloud Native Computing Foundation", "date": "2020-02"},
+      {"name": "Certified Kubernetes Security Specialist", "issuer": "Cloud Native Computing Foundation", "date": "2022-07"},
+      {"name": "AWS Certified Solutions Architect - Associate", "issuer": "Amazon Web Services", "date": "2019-04"},
+      {"name": "HashiCorp Certified: Terraform Associate", "issuer": "HashiCorp", "date": "2021-10"}
+    ]
+  },
+  "p06": {
+    "name": "Adrian Velmore",
+    "email": "adrian.velmore@example.com",
+    "phone": "(303) 555-0161",
+    "education": [
+      {"institution": "Northlake State University", "degree": "BSc · Computer Science", "start_date": "2019-09", "end_date": "2023-06"}
+    ],
+    "experience": [
+      {"company": "Summit Parcel Co-op", "title": "Full-Stack Developer", "start_date": "2023-08", "end_date": "present", "description": "Build the driver and warehouse web apps in React and TypeScript with a Python FastAPI back end. Designed the PostgreSQL schema for route planning, now used for 6,500 deliveries a day. Set up Docker builds and automatic deployment to Google Cloud Run."},
+      {"company": "Northlake State University", "title": "Web Developer (part-time)", "start_date": "2021-10", "end_date": "2023-05", "description": "Rebuilt the student housing application site in React, cutting support tickets by 45%. Kept 12 department sites patched and accessible."}
+    ],
+    "skills": ["TypeScript", "JavaScript", "React", "Node.js", "Python", "FastAPI", "PostgreSQL", "Docker", "Google Cloud"],
+    "projects": [
+      {"name": "Trailhead Parking", "description": "React, FastAPI Web app that predicts when trailhead car parks fill up; 3,000 users in summer 2024."},
+      {"name": "Chorus Scheduler", "description": "Node.js, PostgreSQL Rehearsal planner for a 70-person choir."}
+    ],
+    "certifications": []
+  },
+  "p08": {
+    "name": "Lucas Brandvold",
+    "email": "lucas.brandvold@example.com",
+    "phone": null,
+    "education": [
+      {"institution": "Prairie Bluff Code Academy", "degree": "Certificate · Web Development", "start_date": "2020-09", "end_date": "2021-03"},
+      {"institution": "St. Aldhelm College", "degree": "BA · Music", "start_date": "2013-09", "end_date": "2017-05"}
+    ],
+    "experience": [
+      {"company": "Copperleaf Learning", "title": "Senior Frontend Developer", "start_date": "2023-06", "end_date": "present", "description": "Lead front-end work on a course player used by 420 school districts. Brought the product to WCAG 2.1 AA, closing 230 accessibility issues in eight months. Maintain a shared library of 64 React components with Storybook."},
+      {"company": "Juniper & Slate Studio", "title": "Frontend Developer", "start_date": "2021-05", "end_date": "2023-05", "description": "Delivered 17 marketing and e-commerce sites with Next.js and TypeScript. Improved median mobile load time from 5.2 s to 1.9 s across client sites."}
+    ],
+    "skills": ["TypeScript", "JavaScript", "React", "Next.js", "HTML", "CSS", "Playwright", "Storybook", "Web accessibility", "Figma"],
+    "projects": [
+      {"name": "Fretboard Atlas", "description": "React, TypeScript Interactive guitar chord explorer with 8,000 monthly visitors; fully usable by keyboard."}
+    ],
+    "certifications": []
+  },
+  "p14": {
+    "name": "Grace Whitcombe-Lam",
+    "email": "grace.whitcombelam@example.com",
+    "phone": "(503) 555-0142",
+    "education": [
+      {"institution": "Cascade Foothills University", "degree": "BSN · Nursing", "start_date": "2010-09", "end_date": "2014-06"}
+    ],
+    "experience": [
+      {"company": "Willamette Crossing Hospital", "title": "Emergency Department Charge Nurse", "start_date": "2021-05", "end_date": "present", "description": "Coordinate a team of 12 nurses per shift in a 34-bed emergency department. Helped reduce the median wait for triage from 19 to 8 minutes by adding a second triage station. Train new nurses on sepsis screening; 48 have completed the programme. Represent nursing staff on the hospital medication safety committee. Schedule breaks and patient assignments so that no nurse carries more than four emergency patients. Lead short debriefs after resuscitations and pass equipment problems to the supply team the same day. Worked with the county crisis team on a calmer intake process for patients in mental distress. Audit 20 patient charts a month for complete pain and allergy records."},
+      {"company": "Lakemont Regional Hospital", "title": "Registered Nurse, Medical-Surgical Unit", "start_date": "2019-07", "end_date": "2021-04", "description": "Cared for five to six patients per shift on a 28-bed unit, including patients recovering from surgery. Served as super user during the change to a new electronic health record system. Precepted seven newly graduated nurses. Educated patients and families on wound care and medication before discharge. Took part in daily rounds with physicians, pharmacists and social workers. Kept the unit's emergency cart checks at 100% completion for two years."},
+      {"company": "Lakemont Regional Hospital", "title": "Registered Nurse, Orthopedic Unit", "start_date": "2014-08", "end_date": "2018-03", "description": "Provided care before and after surgery for joint replacement patients. Helped write a fall prevention checklist that lowered patient falls by 30% in one year. Taught a weekly class for patients preparing for hip and knee surgery, with about 15 people in each session. Managed pain plans with physicians and recorded results every four hours. Served on the unit's scheduling committee for two years."}
+    ],
+    "skills": ["Triage", "Wound care", "IV therapy", "Medication administration", "Sepsis screening", "Preceptorship", "Shift coordination", "Electronic health records", "Patient education", "New nurse orientation", "Case-based training"],
+    "projects": [],
+    "certifications": [
+      {"name": "Registered Nurse License", "issuer": "Oregon State Board of Nursing", "date": "2014-07"},
+      {"name": "Basic Life Support (BLS)", "issuer": "American Heart Association", "date": "2025-02"},
+      {"name": "Advanced Cardiovascular Life Support (ACLS)", "issuer": "American Heart Association", "date": "2025-02"},
+      {"name": "Certified Emergency Nurse (CEN)", "issuer": "Board of Certification for Emergency Nursing", "date": "2022-10"}
+    ]
+  },
+  "p16": {
+    "name": "Mateo Rivaldine",
+    "email": "mateo.rivaldine@example.com",
+    "phone": null,
+    "education": [
+      {"institution": "Bayou Culinary Institute", "degree": "Diploma · Culinary Arts", "start_date": "2017-01", "end_date": "2018-02"}
+    ],
+    "experience": [
+      {"company": "The Gilded Pelican", "title": "Sous Chef", "start_date": "2021-10", "end_date": "present", "description": "Run a kitchen team of nine and cover for the executive chef two days a week. Lowered food cost from 34% to 28% through weekly menu costing and better stock rotation. Developed a Gulf seafood tasting menu that now brings in a fifth of dinner revenue."},
+      {"company": "Hotel Marisol", "title": "Line Cook", "start_date": "2018-04", "end_date": "2020-03", "description": "Worked grill and sauce stations for banquets of up to 450 guests. Trained six kitchen assistants in knife work and food safety."},
+      {"company": "Abuela Ines Kitchen", "title": "Prep Cook", "start_date": "2015-06", "end_date": "2018-03", "description": "Prepared sauces, doughs and stocks for a family restaurant serving 200 meals a day."}
+    ],
+    "skills": [],
+    "projects": [],
+    "certifications": [
+      {"name": "ServSafe Manager Certification", "issuer": "National Restaurant Association", "date": "2024-01"}
+    ]
+  },
+  "p19": {
+    "name": "Lê Thị Hồng Nhạn",
+    "email": "hongnhan.le@example.com",
+    "phone": "0900 000 119",
+    "education": [
+      {"institution": "Trường Đại học Kinh tế Duyên Hải", "degree": "Cử nhân · Kế toán", "start_date": "2008-09", "end_date": "2012-06"}
+    ],
+    "experience": [
+      {"company": "Công ty TNHH Dệt may Sông Trà Xanh", "title": "Kế toán trưởng", "start_date": "2019-04", "end_date": "present", "description": "Quản lý phòng kế toán 7 người, phụ trách báo cáo tài chính của 2 nhà máy với doanh thu 320 tỷ đồng mỗi năm. Rút ngắn thời gian khóa sổ hằng tháng từ 12 ngày xuống 6 ngày. Trực tiếp làm việc với cơ quan thuế và kiểm toán độc lập, không phát sinh truy thu trong 5 năm liên tiếp. Chủ trì chuyển đổi từ sổ sách Excel sang phần mềm MISA trong năm 2021. Lập kế hoạch dòng tiền theo tuần, giúp công ty giảm 1,8 tỷ đồng chi phí lãi vay trong năm 2023. Xây dựng định mức nguyên liệu cùng phòng sản xuất và theo dõi chênh lệch giá thành từng đơn hàng. Đào tạo 4 nhân viên mới, trong đó 1 người đã trở thành kế toán tổng hợp."},
+      {"company": "Công ty Cổ phần Thương mại Ngũ Hành Phát", "title": "Kế toán tổng hợp", "start_date": "2015-01", "end_date": "2019-03", "description": "Lập báo cáo thuế, báo cáo tài chính quý và năm cho công ty có 85 nhân viên. Xây dựng quy trình đối chiếu công nợ, giảm nợ quá hạn từ 9 tỷ xuống 3,5 tỷ đồng. Tính lương và bảo hiểm xã hội cho toàn bộ nhân viên. Làm việc với 3 ngân hàng để hoàn thiện hồ sơ vay vốn lưu động. Kiểm kê hàng hóa định kỳ tại 2 kho và xử lý chênh lệch."},
+      {"company": "Công ty TNHH Nội thất Gỗ Lim Việt", "title": "Nhân viên kế toán", "start_date": "2012-08", "end_date": "2014-12", "description": "Theo dõi kho, công nợ phải thu và phải trả. Nhập và lưu trữ khoảng 600 chứng từ mỗi tháng. Đối chiếu số dư ngân hàng hằng tuần và lập phiếu thu, phiếu chi. Hỗ trợ kế toán trưởng chuẩn bị hồ sơ quyết toán thuế năm."}
+    ],
+    "skills": ["Báo cáo tài chính", "Quyết toán thuế", "Kế toán giá thành", "Quản lý dòng tiền", "Tính lương", "MISA", "Excel", "HTKK"],
+    "projects": [],
+    "certifications": [
+      {"name": "Chứng chỉ Bồi dưỡng Kế toán trưởng", "issuer": "Trường Đại học Kinh tế Duyên Hải", "date": "2017-05"},
+      {"name": "TOEIC 610", "issuer": "IIG Việt Nam", "date": "2018-10"}
+    ]
+  },
+  "p07": {
+    "name": "Keiko Tanabe-Ross",
+    "email": "keiko.tanabeross@example.com",
+    "phone": "+1 617-555-0170",
+    "education": [
+      {"institution": "Bramhall Institute of Science", "degree": "MSc · Artificial Intelligence", "start_date": "2018-09", "end_date": "2020-05"},
+      {"institution": "Calder Ridge University", "degree": "BSc · Mathematics", "start_date": "2014-08", "end_date": "2018-05"}
+    ],
+    "experience": [
+      {"company": "Alderpoint Robotics", "title": "Machine Learning Engineer", "start_date": "2022-10", "end_date": "present", "description": "Train and deploy PyTorch vision models that detect damaged parcels on 26 sorting lines. Raised damage recall from 81% to 93% at the same false alarm rate by relabelling 40,000 images. Serve models through FastAPI services in Docker on AWS, with a median response time of 38 ms. Built the evaluation suite that must pass before any model is released."},
+      {"company": "Wexcombe Legal Tech", "title": "Natural Language Processing Engineer", "start_date": "2020-07", "end_date": "2022-09", "description": "Built a clause extraction system for contracts that reached an F1 score of 0.89 on a held-out set of 1,200 documents. Added retrieval over 3 million paragraphs using Elasticsearch and sentence embeddings. Worked with six lawyers to write labelling guidelines and measure agreement."}
+    ],
+    "skills": ["Python", "C++", "SQL", "PyTorch", "scikit-learn", "Hugging Face Transformers", "OpenCV", "FastAPI", "Docker", "AWS", "ONNX Runtime", "Elasticsearch"],
+    "projects": [
+      {"name": "Tiny Receipts", "description": "Python, PyTorch, OpenCV Receipt reader that runs on a small single-board computer. Correct total on 94% of 500 test receipts."},
+      {"name": "Kana Coach", "description": "Python, FastAPI Handwriting practice site for learners of Japanese. Gives stroke-level feedback; about 1,500 learners each month."}
+    ],
+    "certifications": []
+  },
+  "p10": {
+    "name": "Phạm Quỳnh Anh",
+    "email": "quynhanh.pham@example.com",
+    "phone": "0900 000 110",
+    "education": [
+      {"institution": "Trường Đại học Kinh tế Bắc Sông Hồng", "degree": "Cử nhân · Hệ thống thông tin quản lý", "start_date": "2022-09", "end_date": "2026-06"}
+    ],
+    "experience": [
+      {"company": "Công ty Cổ phần Bán lẻ Hoa Sữa", "title": "Thực tập sinh Phân tích dữ liệu", "start_date": "2026-02", "end_date": "2026-07", "description": "Làm sạch dữ liệu bán hàng của 32 cửa hàng bằng Python và SQL. Xây dựng 4 báo cáo Power BI theo dõi doanh thu và tồn kho hằng tuần. Phát hiện 120 mã hàng nhập trùng, giúp giảm sai lệch tồn kho."}
+    ],
+    "skills": ["Python", "SQL", "Power BI", "Excel", "Thống kê cơ bản"],
+    "projects": [
+      {"name": "Phân tích giá thuê trọ sinh viên", "description": "Python, Excel Thu thập 2.400 tin đăng và tìm các yếu tố ảnh hưởng đến giá thuê tại 5 quận."},
+      {"name": "Dự báo doanh thu quán cà phê", "description": "Python Trưởng nhóm 4 người, sai số dự báo theo tuần là 11%."}
+    ],
+    "certifications": [
+      {"name": "TOEIC 780", "issuer": "IIG Việt Nam", "date": "2025-08"}
+    ]
+  },
+  "p11": {
+    "name": "Samuel Thornbury-Vance",
+    "email": "samuel.thornburyvance@example.com",
+    "phone": null,
+    "education": [
+      {"institution": "Gatineau Hills University", "degree": "BSc · Statistics", "start_date": "2017-09", "end_date": "2021-04"}
+    ],
+    "experience": [
+      {"company": "Harborview Analytics", "title": "Data Analyst", "start_date": "2023-01", "end_date": "present", "description": "Build Tableau dashboards used every week by 19 retail clients. Found pricing errors worth $640,000 a year for a grocery client using SQL and Python. Rewrote 70 shared reports as tested dbt models."},
+      {"company": "Rideau Valley Transit", "title": "Junior Data Analyst", "start_date": "2021-06", "end_date": "2022-12", "description": "Forecast weekly ridership in R to within 4% of actual figures. Prepared the open data release for 85 bus routes."}
+    ],
+    "skills": ["SQL", "Python", "R", "Excel", "Tableau", "Power BI"],
+    "projects": [
+      {"name": "Snowplough Tracker", "description": "Python, Tableau Map of how long each city street waits for a snowplough, quoted in a local newsletter."}
+    ],
+    "certifications": [
+      {"name": "Tableau Certified Data Analyst", "issuer": "Tableau", "date": "2023-09"}
+    ]
+  },
+  "p15": {
+    "name": "Victor Halstrand",
+    "email": "victor.halstrand@example.com",
+    "phone": "(253) 555-0177",
+    "education": [
+      {"institution": "Northlake State University", "degree": "BS · Accounting", "start_date": "2010-09", "end_date": "2014-06"}
+    ],
+    "experience": [
+      {"company": "Ironwood Fabrication Company", "title": "Senior Accountant", "start_date": "2019-02", "end_date": "present", "description": "Manage the month-end close for four plants with combined revenue of $86 million. Shortened the close from eleven working days to five. Prepare schedules for the yearly external audit, with no material adjustments since 2020. Supervise two staff accountants and one accounts payable clerk. Led finance testing during the change to SAP in 2022."},
+      {"company": "Penrose & Alder LLP", "title": "Staff Auditor", "start_date": "2014-09", "end_date": "2019-01", "description": "Worked on audits of 25 manufacturing, retail and nonprofit clients. Led inventory counts at sites holding up to $14 million in stock. Trained first-year auditors in sampling and documentation."}
+    ],
+    "skills": ["Month-end close", "Cost accounting", "US GAAP", "Financial reporting", "Audit preparation", "Payroll", "SAP", "QuickBooks", "Excel"],
+    "projects": [],
+    "certifications": [
+      {"name": "Certified Public Accountant (CPA)", "issuer": "Washington State Board of Accountancy", "date": "2016-03"},
+      {"name": "Certified Management Accountant (CMA)", "issuer": "Institute of Management Accountants", "date": "2020-11"}
+    ]
+  },
+  "p18": {
+    "name": "Hannah Oyelaran-Pike",
+    "email": "hannah.oyelaranpike@example.com",
+    "phone": "(614) 555-0108",
+    "education": [
+      {"institution": "Olentangy State University", "degree": "MEd · Curriculum and Instruction", "start_date": "2017-08", "end_date": "2019-05"},
+      {"institution": "Miamisburg College", "degree": "BS · Mathematics Education", "start_date": "2011-08", "end_date": "2015-05"}
+    ],
+    "experience": [
+      {"company": "Marigold Park High School", "title": "Mathematics Department Head", "start_date": "2020-08", "end_date": "present", "description": "Lead a department of eight teachers and teach two sections of AP Calculus and two of Statistics. Raised the AP Calculus pass rate from 58% to 79% in four years. Started a coding club where 35 students a year learn Python by analysing sports data. Introduced shared lesson planning, which teachers rated the most useful change of 2022. Manage a yearly department budget of $18,000 and choose textbooks with teachers and parents. Observe each teacher twice a term and agree one practical goal after every visit. Set up a lunch-hour help room run by older students, visited about 60 times a week. Call or meet the family of every student whose grade drops by two levels."},
+      {"company": "Old Mill Middle School", "title": "Mathematics Teacher", "start_date": "2015-08", "end_date": "2020-06", "description": "Taught mathematics to about 140 students a year in grades six to eight. Ran after-school tutoring for 25 students; 21 moved up at least one grade level. Coached the school team to the regional mathematics final in 2018 and 2019. Adapted lessons for 20 students with individual education plans, together with two special education teachers. Organised a yearly family maths evening attended by around 150 people. Replaced unit tests with shorter fortnightly checks, which showed problems earlier. Moved all sixth-grade lessons online within one week in spring 2020."}
+    ],
+    "skills": ["Curriculum design", "Classroom management", "Differentiated instruction", "Assessment design", "Algebra", "Statistics", "AP Calculus", "Google Classroom", "GeoGebra", "Excel"],
+    "projects": [
+      {"name": "Statistics in Our Street", "description": "Unit in which 90 students surveyed local traffic and presented results to the city council. Lesson materials are now used by six other schools. Students collected 3,400 vehicle counts at eight junctions. The council added two crossings near the school the following year."},
+      {"name": "Summer Maths Bridge", "description": "Four-week programme for 60 students entering ninth grade. Secured a $12,000 grant to cover meals and transport. Of the 60 students, 54 passed ninth-grade algebra at the first attempt."}
+    ],
+    "certifications": [
+      {"name": "Ohio Professional Educator License, Mathematics 7-12", "issuer": "Ohio Department of Education", "date": "2019-07"},
+      {"name": "Basic Life Support (BLS)", "issuer": "American Heart Association", "date": "2024-08"}
+    ]
+  },
+  "p24": {
+    "name": "Ingrid Solvemoen",
+    "email": "ingrid.solvemoen@example.com",
+    "phone": "+1 907-555-0136",
+    "education": [
+      {"institution": "Bramhall Institute of Science", "degree": "PhD in Environmental Science", "start_date": "2011-09", "end_date": "2016-08"},
+      {"institution": "Chugach Coast University", "degree": "BSc in Chemistry", "start_date": "2006-09", "end_date": "2010-05"}
+    ],
+    "experience": [
+      {"company": "Tanana Institute for Northern Research", "title": "Senior Research Scientist", "start_date": "2019-09", "end_date": "present", "description": "Lead a group of seven studying water quality in 23 thawing river basins. Principal investigator on three grants with a combined value of $4.1 million. Built a sensor network of 64 stations that reports water temperature and turbidity every 15 minutes. Process sensor data in Python and R and publish it as an open dataset each year. Agree research plans with nine village councils and return results in plain language. Manage a yearly budget of about $800,000, including field transport, laboratory time and staff. Write the field safety plan and train every team member before the season starts. Supervise two doctoral students and one laboratory technician. Advise the state drinking water programme on seasonal sampling in small communities. Cut sensor losses during spring ice break-up from 30% to 8% by redesigning the mounts. Host a yearly open day where 200 school pupils test water samples."},
+      {"company": "University of West Assiniboine", "title": "Postdoctoral Fellow", "start_date": "2016-10", "end_date": "2019-08", "description": "Measured dissolved carbon in 31 lakes over three summers. Developed a sampling method that halved laboratory cost per sample. Supervised two master’s students and four undergraduate field assistants. Taught a graduate course in environmental statistics to 28 students. Organised field camps for up to nine people in areas reached only by float plane. Compared laboratory results with two partner universities to check measurement quality. Built the sample archive that now holds 5,200 labelled bottles and filters. Won a $45,000 equipment award for a portable carbon analyser."},
+      {"company": "Kittiwake Environmental Services", "title": "Environmental Consultant", "start_date": "2010-06", "end_date": "2011-08", "description": "Collected soil and groundwater samples at 45 former fuel storage sites. Wrote site assessment reports for state regulators. Planned sampling trips with local pilots and boat operators. Explained results to landowners in person and answered their questions about well safety. Kept chain-of-custody records for 1,800 samples without a rejected batch."}
+    ],
+    "skills": ["Water sampling", "Mass spectrometry", "Sensor networks", "Remote field safety", "R", "Python", "QGIS", "Bayesian statistics", "Time series analysis", "Grant writing", "Student supervision", "Community engagement"],
+    "projects": [
+      {"name": "Rivers in Transition", "description": "R, Python Five-year study of 23 river basins, funded with $2.6 million. Leads a team from four institutions and nine villages. First two years of data show turbidity rising in 17 of the 23 basins. Village residents are paid to maintain stations and collect winter samples. Results are discussed at a yearly meeting before they are published."},
+      {"name": "Safe Wells North", "description": "QGIS Tested 410 household wells for mercury and arsenic. Found 37 wells above health limits and arranged filters for every affected home. Trained 12 local residents to collect repeat samples each season. Prepared a short illustrated guide to well testing in two languages."},
+      {"name": "Lake Carbon Census", "description": "R Three-summer survey of dissolved carbon in 31 lakes. The dataset has been reused in 14 later studies. Showed that shallow lakes release most of their carbon within three weeks of ice melt."}
+    ],
+    "certifications": [
+      {"name": "Wilderness First Responder", "issuer": "Northern Outdoor Medicine School", "date": "2024-04"},
+      {"name": "Hazardous Waste Operations (HAZWOPER 40-Hour)", "issuer": "Kittiwake Environmental Services", "date": "2010-06"}
+    ]
+  }
+}

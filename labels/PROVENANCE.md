@@ -1,0 +1,33 @@
+# Label provenance
+
+All labels were made and checked by AI (Claude) agents. No human labelled or reviewed any of them.
+
+## ie_gold.json
+
+- `human_reviewed: false`
+- **Authored by:** two Claude agents, A and B, each instructed to label all 14 resumes from the rendered page images without seeing the other's labels or `data/personas/`. Their unedited output is in `passes/A.json` and `passes/B.json`.
+- **Checked by:** a third Claude agent, C, which wrote the final file. C could see A, B and the personas.
+- **Agreement between A and B:** 530 of 530 units (100%), computed on the unedited files. **Disagreements adjudicated:** 0.
+  - One unit is: each of `name`, `email`, `phone` per resume; each skill in the union of both skill sets; each field of each list item. Items are paired by name similarity (education: degree and school; experience: title and company; projects and certifications: name). An unpaired item would count every field as a disagreement.
+  - Units agree only when the strings are exactly equal, or both are `null`.
+  - The separation rests on the instructions given to the agents, not on a sandbox. A and B are the same kind of model with the same guide, so they can share mistakes. This number shows consistency; it does not measure accuracy.
+- **What C checked:**
+  - All pages of all 14 resumes against the labels, p10 and p19 at higher resolution for Vietnamese diacritics.
+  - Text fields of p01, p03, p05, p11 and p24 also by code against the PDF text layer. The other nine have no text layer.
+  - The labels against `data/personas/`: 34 of 530 units differed, and each was looked up on the page.
+- **What C changed:** 18 project descriptions. A and B had both put the printed technology line at the start; the guide did not cover this, so a rule was added and the line removed.
+- **Kept although the persona differs (the page wins):** 15 `degree` values (printed separator, for example "BSc · Statistics") and one curly apostrophe in p24.
+- **Split:** dev = p01 p03 p05 p06 p08 p14 p16 p19; test = p07 p10 p11 p15 p18 p24.
+
+## qa_gold.jsonl
+
+- `human_reviewed: false`
+- **Authored by:** a Claude agent, from the personas and rendered pages. It did not open the extraction label files.
+- **Checked by:** a second Claude agent.
+- **What was checked:** all 8 list sets and the 4 jd questions decided again across the 25 resumes before the gold was opened (all matched); facts and source pages of the single and compare questions; no answer found for any of the 8 unanswerable questions. Scan and photo pages were read as images, the 13 text PDFs through their text layer.
+- **Changed by the second check:** q02 lost one reject string, q08 wording loosened, wrong-winner rejects added to q18-q20, q23 reworded, duplicate accept strings removed from q04 and q19.
+- **Known limits:** scoring is by string rules, so q17 still passes if the two jobs are swapped and the q18-q20 rejects cover only common phrasings.
+
+## Resume files
+
+The scans and photos are simulated by `data/degrade.py`; none was made with a camera or scanner.
