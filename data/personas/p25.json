@@ -1,0 +1,92 @@
+{
+  "id": "p25",
+  "render": {
+    "language": "en",
+    "target_pages": 1,
+    "date_style": "YYYY"
+  },
+  "name": "Walter Penhalurick",
+  "headline": "Retail Store Manager",
+  "email": "walter.penhalurick@example.com",
+  "phone": "(802) 555-0155",
+  "location": "Burlington, VT",
+  "website": null,
+  "summary": "Store manager with over 25 years in hardware and grocery retail.",
+  "experience": [
+    {
+      "company": "Maple Notch Hardware",
+      "title": "Store Manager",
+      "location": "Burlington, VT",
+      "start": "2013",
+      "end": "present",
+      "highlights": [
+        "Manage 24 staff and yearly sales of $6.2 million.",
+        "Reduced stock losses from 2.9% to 1.1% of sales.",
+        "Started weekend repair classes attended by 400 customers a year."
+      ]
+    },
+    {
+      "company": "Greenfield Family Grocers",
+      "title": "Assistant Manager",
+      "location": "Montpelier, VT",
+      "start": "2001",
+      "end": "2009",
+      "highlights": [
+        "Supervised 15 employees and managed ordering for fresh produce.",
+        "Opened a second store on time in 2006."
+      ]
+    },
+    {
+      "company": "Greenfield Family Grocers",
+      "title": "Sales Assistant",
+      "location": "Montpelier, VT",
+      "start": "1996",
+      "end": "2001",
+      "highlights": [
+        "Served customers, stocked shelves and handled cash."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Winooski Falls High School",
+      "degree": "High School Diploma",
+      "field": null,
+      "location": "Winooski, VT",
+      "start": "1992",
+      "end": "1996",
+      "grade": null,
+      "highlights": []
+    }
+  ],
+  "skills": [
+    {
+      "group": "Skills",
+      "items": [
+        "Staff scheduling",
+        "Inventory control",
+        "Customer service",
+        "Merchandising",
+        "Cash handling",
+        "Excel"
+      ]
+    }
+  ],
+  "projects": [],
+  "certifications": [],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    }
+  ],
+  "extra_sections": [],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "Employment gap 2009 to 2013.",
+      "No projects, no certifications and no university degree.",
+      "Year-only dates."
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "p20",
+  "render": {
+    "language": "vi",
+    "target_pages": 1,
+    "date_style": "MM/YYYY"
+  },
+  "name": "Đỗ Gia Bách",
+  "headline": "Chuyên viên Logistics",
+  "email": "giabach.do@example.com",
+  "phone": "0900 000 120",
+  "location": "Quận Hồng Bàng, Hải Phòng",
+  "website": null,
+  "summary": "Chuyên viên logistics với 5 năm kinh nghiệm về xuất nhập khẩu đường biển và quản lý kho.",
+  "experience": [
+    {
+      "company": "Công ty Cổ phần Vận tải biển Hải Âu Xanh",
+      "title": "Chuyên viên Logistics",
+      "location": "Hải Phòng",
+      "start": "2023-06",
+      "end": "present",
+      "highlights": [
+        "Điều phối trung bình 180 container mỗi tháng đi Nhật Bản và Hàn Quốc.",
+        "Giảm 22% chi phí lưu bãi nhờ sắp xếp lại lịch lấy hàng với 6 nhà xe.",
+        "Đàm phán hợp đồng cước hằng năm với 4 hãng tàu."
+      ]
+    },
+    {
+      "company": "Công ty TNHH Kho vận Bến Đá",
+      "title": "Nhân viên chứng từ xuất nhập khẩu",
+      "location": "Hải Phòng",
+      "start": "2020-07",
+      "end": "2022-09",
+      "highlights": [
+        "Khai báo hải quan điện tử khoảng 70 tờ khai mỗi tháng.",
+        "Kiểm tra vận đơn và chứng từ xuất xứ, giảm sai sót từ 5% xuống 1%."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Trường Đại học Giao thương Biển Đông",
+      "degree": "Cử nhân",
+      "field": "Quản lý chuỗi cung ứng",
+      "location": "Hải Phòng",
+      "start": "2016-09",
+      "end": "2020-06",
+      "grade": "GPA 3,2/4,0",
+      "highlights": []
+    }
+  ],
+  "skills": [
+    {
+      "group": "Kỹ năng",
+      "items": [
+        "Khai báo hải quan",
+        "Quản lý kho",
+        "Đàm phán cước",
+        "Incoterms",
+        "Excel",
+        "SAP"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Sắp xếp lại kho Bến Đá",
+      "start": "2021-09",
+      "end": "2022-02",
+      "technologies": [
+        "Excel"
+      ],
+      "highlights": [
+        "Tham gia nhóm 5 người bố trí lại kho 4.000 m², tăng 30% sức chứa."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "IELTS 6.5",
+      "issuer": "IDP Việt Nam",
+      "date": "2023-02"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Tiếng Việt",
+      "level": "Bản ngữ"
+    },
+    {
+      "name": "Tiếng Anh",
+      "level": "Khá"
+    },
+    {
+      "name": "Tiếng Nhật",
+      "level": "Sơ cấp"
+    }
+  ],
+  "extra_sections": [],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "Employment gap 2022-10 to 2023-05."
+    ]
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "id": "p12",
+  "render": {
+    "language": "en",
+    "target_pages": 2,
+    "date_style": "MMMM YYYY"
+  },
+  "name": "Rohan Kulvanti",
+  "headline": "Java Backend Engineer",
+  "email": "rohan.kulvanti@example.com",
+  "phone": "+1 425-555-0126",
+  "location": "Bellevue, WA",
+  "website": null,
+  "summary": "Backend engineer with eight years of experience in Java and Spring Boot, focused on card payments and high-volume transaction systems.",
+  "experience": [
+    {
+      "company": "Quillstone Payments",
+      "title": "Senior Software Engineer",
+      "location": "Seattle, WA",
+      "start": "2020-11",
+      "end": "present",
+      "highlights": [
+        "Own the card authorization service, written in Java and Spring Boot, handling 1,800 transactions per second at peak.",
+        "Reduced 99th percentile latency from 420 ms to 130 ms by removing blocking calls and tuning garbage collection.",
+        "Led the technical work for the company's yearly PCI DSS assessment, passed four times without major findings.",
+        "Store transactions in PostgreSQL and publish events through Kafka to nine other services.",
+        "Designed a fallback path that keeps approving low-risk payments when the fraud scoring service is unavailable.",
+        "Reviewed the design of every service that touches card data and wrote the team's threat modelling checklist.",
+        "Halved the time needed to add a new card network, from eight weeks to four, by separating message formats from business rules.",
+        "Coach two mid-level engineers and lead the Java study group, which meets every second week.",
+        "Share on-call duty for authorization and settlement with the platform team."
+      ]
+    },
+    {
+      "company": "Bluecrane Commerce",
+      "title": "Software Engineer",
+      "location": "Bellevue, WA",
+      "start": "2018-08",
+      "end": "2020-10",
+      "highlights": [
+        "Built order and tax calculation services in Java for 1,100 online stores.",
+        "Moved services into Docker containers and onto AWS.",
+        "Added a fallback for tax provider outages that prevented an estimated $200,000 in lost orders.",
+        "Introduced code review rules and a shared style guide for a team of 11 engineers.",
+        "Wrote a tax rule importer that replaced 20 hours of manual entry every quarter.",
+        "Reduced nightly invoice generation from three hours to 25 minutes with batching in Hibernate.",
+        "Helped support staff diagnose order problems by adding searchable audit records."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Puget Heights University",
+      "degree": "MSc",
+      "field": "Computer Science",
+      "location": "Seattle, WA",
+      "start": "2016-09",
+      "end": "2018-06",
+      "grade": "GPA 3.8/4.0",
+      "highlights": [
+        "Teaching assistant for Distributed Systems, 2017",
+        "Final project: comparing consensus protocols under network delay"
+      ]
+    },
+    {
+      "institution": "Narmada Valley Engineering College",
+      "degree": "BEng",
+      "field": "Computer Engineering",
+      "location": "Vadodara, India",
+      "start": "2012-07",
+      "end": "2016-05",
+      "grade": "First class with distinction",
+      "highlights": [
+        "Captain of the college cricket team, 2015"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "Java",
+        "Kotlin",
+        "SQL"
+      ]
+    },
+    {
+      "group": "Frameworks",
+      "items": [
+        "Spring Boot",
+        "Hibernate",
+        "JUnit"
+      ]
+    },
+    {
+      "group": "Data and Messaging",
+      "items": [
+        "PostgreSQL",
+        "Kafka",
+        "Redis"
+      ]
+    },
+    {
+      "group": "Infrastructure",
+      "items": [
+        "Docker",
+        "Kubernetes",
+        "AWS",
+        "Jenkins"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Card Vault Migration",
+      "start": "2021-08",
+      "end": "2022-04",
+      "technologies": [
+        "Java",
+        "PostgreSQL",
+        "AWS"
+      ],
+      "highlights": [
+        "Moved 12 million stored card tokens to a new encryption service at Quillstone Payments.",
+        "Planned a dual-write period that allowed the switch without downtime.",
+        "Wrote the comparison job that checked every migrated record and found 212 mismatches before launch."
+      ]
+    },
+    {
+      "name": "Cricket Scorebook",
+      "start": "2019-05",
+      "end": "2019-09",
+      "technologies": [
+        "Kotlin"
+      ],
+      "highlights": [
+        "Android scoring app used by a 14-team amateur league.",
+        "Works without a connection and shares scorecards as images."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Solutions Architect - Associate",
+      "issuer": "Amazon Web Services",
+      "date": "2020-03"
+    },
+    {
+      "name": "Oracle Certified Professional: Java SE 11 Developer",
+      "issuer": "Oracle",
+      "date": "2021-01"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Fluent"
+    },
+    {
+      "name": "Gujarati",
+      "level": "Native"
+    },
+    {
+      "name": "Hindi",
+      "level": "Fluent"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Talks",
+      "items": [
+        "Garbage collection for people with deadlines, Eastside Java Group, 2022",
+        "Moving secrets without stopping the shop, Eastside Java Group, 2023"
+      ]
+    },
+    {
+      "title": "Volunteering",
+      "items": [
+        "Treasurer of an amateur cricket league with 14 teams, 2020 to present",
+        "Judge at a regional school science fair, 2023 and 2024"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "Near miss for the Python backend role: comparable to p01 but no Python.",
+      "Shares employer Quillstone Payments with p01."
+    ]
+  }
+}

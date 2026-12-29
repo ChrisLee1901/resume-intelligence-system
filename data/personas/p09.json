@@ -1,0 +1,146 @@
+{
+  "id": "p09",
+  "render": {
+    "language": "en",
+    "target_pages": 1,
+    "date_style": "MMM YYYY"
+  },
+  "name": "Ifeoma Adeyinka-Cole",
+  "headline": "QA Automation Engineer",
+  "email": "ifeoma.adeyinkacole@example.com",
+  "phone": "(404) 555-0119",
+  "location": "Atlanta, GA",
+  "website": null,
+  "summary": "Quality engineer with eleven years of testing experience across insurance and travel software, including five years focused on automation. Returned to work in 2021 after a planned family break.",
+  "experience": [
+    {
+      "company": "Peachtree Mutual Insurance",
+      "title": "Lead QA Automation Engineer",
+      "location": "Atlanta, GA",
+      "start": "2021-09",
+      "end": "present",
+      "highlights": [
+        "Lead four testers covering the claims and policy portals.",
+        "Built an automated regression suite of 1,300 tests in Python with pytest and Selenium.",
+        "Reduced the regression cycle from six working days to four hours.",
+        "Brought escaped defects down from 31 to 9 per release by reviewing requirements with product owners before coding starts."
+      ]
+    },
+    {
+      "company": "Skylark Travel Systems",
+      "title": "QA Engineer",
+      "location": "Atlanta, GA",
+      "start": "2016-02",
+      "end": "2020-03",
+      "highlights": [
+        "Tested booking, payment and loyalty features for a site with 3 million accounts.",
+        "Wrote API tests in Postman and load tests in JMeter for holiday peaks.",
+        "Ran user acceptance testing with 14 airline partners."
+      ]
+    },
+    {
+      "company": "Dogwood Data Services",
+      "title": "Test Analyst",
+      "location": "Macon, GA",
+      "start": "2014-06",
+      "end": "2016-01",
+      "highlights": [
+        "Carried out manual testing for payroll software used by 90 employers.",
+        "Wrote the defect reporting guide used to train new testers."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Ocmulgee Valley University",
+      "degree": "BSc",
+      "field": "Information Systems",
+      "location": "Macon, GA",
+      "start": "2010-08",
+      "end": "2014-05",
+      "grade": "GPA 3.3/4.0",
+      "highlights": []
+    }
+  ],
+  "skills": [
+    {
+      "group": "Test Automation",
+      "items": [
+        "Selenium",
+        "Postman",
+        "JMeter",
+        "Cypress"
+      ]
+    },
+    {
+      "group": "Process",
+      "items": [
+        "Test planning",
+        "Agile",
+        "Jira",
+        "Risk-based testing"
+      ]
+    },
+    {
+      "group": "Data",
+      "items": [
+        "SQL"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Claims Portal Rebuild",
+      "start": "2022-03",
+      "end": "2023-02",
+      "technologies": [
+        "Selenium",
+        "SQL"
+      ],
+      "highlights": [
+        "Test lead for replacing a 15-year-old claims portal at Peachtree Mutual Insurance.",
+        "Planned testing of 240 requirements and signed off a release with no critical defects."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "ISTQB Certified Tester Foundation Level",
+      "issuer": "ISTQB",
+      "date": "2015-09"
+    },
+    {
+      "name": "ISTQB Advanced Level Test Automation Engineer",
+      "issuer": "ISTQB",
+      "date": "2022-05"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    },
+    {
+      "name": "Igbo",
+      "level": "Conversational"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Volunteering",
+      "items": [
+        "Runs a monthly testing workshop for women returning to technology work, 2022 to present"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [
+      "Python",
+      "pytest"
+    ],
+    "notes": [
+      "Employment gap 2020-04 to 2021-08.",
+      "Python appears only in the experience text."
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "p06",
+  "render": {
+    "language": "en",
+    "target_pages": 1,
+    "date_style": "YYYY-MM"
+  },
+  "name": "Adrian Velmore",
+  "headline": "Full-Stack Developer",
+  "email": "adrian.velmore@example.com",
+  "phone": "(303) 555-0161",
+  "location": "Denver, CO",
+  "website": null,
+  "summary": "Full-stack developer working mainly with TypeScript, React and Python. Three years of professional experience in small product teams.",
+  "experience": [
+    {
+      "company": "Summit Parcel Co-op",
+      "title": "Full-Stack Developer",
+      "location": "Denver, CO",
+      "start": "2023-08",
+      "end": "present",
+      "highlights": [
+        "Build the driver and warehouse web apps in React and TypeScript with a Python FastAPI back end.",
+        "Designed the PostgreSQL schema for route planning, now used for 6,500 deliveries a day.",
+        "Set up Docker builds and automatic deployment to Google Cloud Run."
+      ]
+    },
+    {
+      "company": "Northlake State University",
+      "title": "Web Developer (part-time)",
+      "location": "Tacoma, WA",
+      "start": "2021-10",
+      "end": "2023-05",
+      "highlights": [
+        "Rebuilt the student housing application site in React, cutting support tickets by 45%.",
+        "Kept 12 department sites patched and accessible."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Northlake State University",
+      "degree": "BSc",
+      "field": "Computer Science",
+      "location": "Tacoma, WA",
+      "start": "2019-09",
+      "end": "2023-06",
+      "grade": "GPA 3.5/4.0",
+      "highlights": []
+    }
+  ],
+  "skills": [
+    {
+      "group": "Skills",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Node.js",
+        "Python",
+        "FastAPI",
+        "PostgreSQL",
+        "Docker",
+        "Google Cloud"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Trailhead Parking",
+      "start": "2024-04",
+      "end": "2024-08",
+      "technologies": [
+        "React",
+        "FastAPI"
+      ],
+      "highlights": [
+        "Web app that predicts when trailhead car parks fill up; 3,000 users in summer 2024."
+      ]
+    },
+    {
+      "name": "Chorus Scheduler",
+      "start": "2022-02",
+      "end": "2022-05",
+      "technologies": [
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "highlights": [
+        "Rehearsal planner for a 70-person choir."
+      ]
+    }
+  ],
+  "certifications": [],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    }
+  ],
+  "extra_sections": [],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "Near-duplicate name of p17 Adriana Velmore, a different person.",
+      "No certifications.",
+      "Uses Google Cloud, not AWS."
+    ]
+  }
+}

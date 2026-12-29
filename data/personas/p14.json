@@ -1,0 +1,177 @@
+{
+  "id": "p14",
+  "render": {
+    "language": "en",
+    "target_pages": 2,
+    "date_style": "MM/YYYY"
+  },
+  "name": "Grace Whitcombe-Lam",
+  "headline": "Registered Nurse",
+  "email": "grace.whitcombelam@example.com",
+  "phone": "(503) 555-0142",
+  "location": "Salem, OR",
+  "website": null,
+  "summary": "Registered nurse with more than ten years of experience in medical-surgical and emergency care. Calm in busy departments and committed to teaching new nurses.",
+  "experience": [
+    {
+      "company": "Willamette Crossing Hospital",
+      "title": "Emergency Department Charge Nurse",
+      "location": "Salem, OR",
+      "start": "2021-05",
+      "end": "present",
+      "highlights": [
+        "Coordinate a team of 12 nurses per shift in a 34-bed emergency department.",
+        "Helped reduce the median wait for triage from 19 to 8 minutes by adding a second triage station.",
+        "Train new nurses on sepsis screening; 48 have completed the programme.",
+        "Represent nursing staff on the hospital medication safety committee.",
+        "Schedule breaks and patient assignments so that no nurse carries more than four emergency patients.",
+        "Lead short debriefs after resuscitations and pass equipment problems to the supply team the same day.",
+        "Worked with the county crisis team on a calmer intake process for patients in mental distress.",
+        "Audit 20 patient charts a month for complete pain and allergy records."
+      ]
+    },
+    {
+      "company": "Lakemont Regional Hospital",
+      "title": "Registered Nurse, Medical-Surgical Unit",
+      "location": "Eugene, OR",
+      "start": "2019-07",
+      "end": "2021-04",
+      "highlights": [
+        "Cared for five to six patients per shift on a 28-bed unit, including patients recovering from surgery.",
+        "Served as super user during the change to a new electronic health record system.",
+        "Precepted seven newly graduated nurses.",
+        "Educated patients and families on wound care and medication before discharge.",
+        "Took part in daily rounds with physicians, pharmacists and social workers.",
+        "Kept the unit's emergency cart checks at 100% completion for two years."
+      ]
+    },
+    {
+      "company": "Lakemont Regional Hospital",
+      "title": "Registered Nurse, Orthopedic Unit",
+      "location": "Eugene, OR",
+      "start": "2014-08",
+      "end": "2018-03",
+      "highlights": [
+        "Provided care before and after surgery for joint replacement patients.",
+        "Helped write a fall prevention checklist that lowered patient falls by 30% in one year.",
+        "Taught a weekly class for patients preparing for hip and knee surgery, with about 15 people in each session.",
+        "Managed pain plans with physicians and recorded results every four hours.",
+        "Served on the unit's scheduling committee for two years."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Cascade Foothills University",
+      "degree": "BSN",
+      "field": "Nursing",
+      "location": "Eugene, OR",
+      "start": "2010-09",
+      "end": "2014-06",
+      "grade": "GPA 3.6/4.0",
+      "highlights": [
+        "Clinical placements in pediatrics, intensive care and community health",
+        "Senior practicum in the emergency department of a rural hospital, 180 hours",
+        "Member of the student nurses' association, 2011 to 2014"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Clinical",
+      "items": [
+        "Triage",
+        "Wound care",
+        "IV therapy",
+        "Medication administration",
+        "Sepsis screening"
+      ]
+    },
+    {
+      "group": "Professional",
+      "items": [
+        "Preceptorship",
+        "Shift coordination",
+        "Electronic health records"
+      ]
+    },
+    {
+      "group": "Teaching",
+      "items": [
+        "Patient education",
+        "New nurse orientation",
+        "Case-based training"
+      ]
+    }
+  ],
+  "projects": [],
+  "certifications": [
+    {
+      "name": "Registered Nurse License",
+      "issuer": "Oregon State Board of Nursing",
+      "date": "2014-07"
+    },
+    {
+      "name": "Basic Life Support (BLS)",
+      "issuer": "American Heart Association",
+      "date": "2025-02"
+    },
+    {
+      "name": "Advanced Cardiovascular Life Support (ACLS)",
+      "issuer": "American Heart Association",
+      "date": "2025-02"
+    },
+    {
+      "name": "Certified Emergency Nurse (CEN)",
+      "issuer": "Board of Certification for Emergency Nursing",
+      "date": "2022-10"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    },
+    {
+      "name": "Cantonese",
+      "level": "Conversational"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Awards",
+      "items": [
+        "Nurse of the Year, Willamette Crossing Hospital, 2023"
+      ]
+    },
+    {
+      "title": "Volunteering",
+      "items": [
+        "First aid volunteer at the Salem Riverside Half Marathon, 2015 to present"
+      ]
+    },
+    {
+      "title": "Continuing Education",
+      "items": [
+        "Trauma Nursing Core Course, 2021",
+        "Pediatric emergency assessment workshop, 2023",
+        "Communication in end-of-life care, two-day course, 2024"
+      ]
+    },
+    {
+      "title": "Presentations",
+      "items": [
+        "A second triage station: what changed in six months, Willamette Nursing Forum, 2022",
+        "Teaching sepsis screening with short cases, hospital education day, 2024"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "Employment gap 2018-04 to 2019-06.",
+      "No projects.",
+      "Two separate roles at the same employer."
+    ]
+  }
+}
