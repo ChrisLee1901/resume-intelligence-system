@@ -34,7 +34,8 @@ uv run --no-dev run.py ask     --questions labels/qa_gold.jsonl --output out/ans
 uv run --no-dev run.py eval    --labels labels/ --output metrics.json
 ```
 
-(With the virtual environment activated, `python run.py ...` is the same.)
+With the virtual environment activated (`source .venv/bin/activate` in bash, `.venv\Scripts\activate` in Windows
+PowerShell), `python run.py ...` is the same.
 
 - `extract` writes one `<resume_id>.json` per file, following `resume.schema.json`. The id is the file name without
   its extension (with the extension appended if two files share a name). Subfolders are included.
@@ -62,8 +63,7 @@ docker run --rm --env-file .env -v "${PWD}/labels/qa_gold.jsonl:/app/questions.j
 docker run --rm -v "${PWD}/.ris:/app/.ris" -v "${PWD}/out:/app/out" resume-intelligence eval --labels labels/ --output out/metrics.json
 ```
 
-Replace `data/resumes` and `labels/qa_gold.jsonl` with your own folder and file. Mount the resume folder at the same
-place for `extract` and `index`. The key is passed only at run time (`--env-file`, or `-e GEMINI_API_KEY`); `.env` is
+Replace `data/resumes` and `labels/qa_gold.jsonl` with your own folder and file. The key is passed only at run time (`--env-file`, or `-e GEMINI_API_KEY`); `.env` is
 not copied into the image. The image does contain `labels/`, `data/`, `recordings/` and `job_description.md` as they
 were at build time. On Linux, add `--user "$(id -u):$(id -g)"` and create `.ris/` and `out/` first, so the files
 belong to you.
@@ -76,14 +76,15 @@ belong to you.
 | `RIS_MODEL` | `gemini-3.5-flash-lite` | extraction and answering |
 | `RIS_FALLBACK_MODEL` | `gemini-3.1-flash-lite` | used by `extract`, `index` and `ask` once the daily quota of `RIS_MODEL` is used up (`eval` stops instead) |
 | `RIS_EMBED_MODEL` | `gemini-embedding-2` | embeddings (768 dimensions), combined with BM25 for retrieval |
-| `RIS_RPM` | 12 | generate requests per minute |
+| `RIS_RPM` | 12 | requests per minute, counted separately for generate and for embedding |
 | `RIS_TPM` | 200000 | generate input tokens per minute |
 | `RIS_EMBED_TPM` | 25000 | embedding tokens per minute |
 | `RIS_MAX_CONTEXT_TOKENS` | 60000 | size limit of the resume passages in one question |
 
-On a key with a small quota, lower both `RIS_TPM` and `RIS_MAX_CONTEXT_TOKENS`. The passages sent with a question are
-limited to the smaller of `RIS_MAX_CONTEXT_TOKENS` and 3/4 of `RIS_TPM`, by taking fewer passages per resume (never
-fewer than one, so no resume is dropped).
+On a key with a small quota, lower `RIS_TPM`; the passage limit follows. The target size of the passages sent with a
+question is the smaller of `RIS_MAX_CONTEXT_TOKENS` and 3/4 of `RIS_TPM`, reached by taking fewer passages per resume.
+It is not a hard limit: at least one passage of every resume is kept, and all passages of a candidate named in the
+question are added after it.
 
 ## Cost
 
@@ -98,7 +99,8 @@ Computed from the token counts in `metrics.json` (`usage`) at the paid standard 
 
 So processing 30 resumes costs about **USD 0.13**, and each question about them about USD 0.008 (USD 0.39 for 30
 resumes and 32 questions). These are estimates from 25 synthetic resumes; longer resumes cost more, and failed
-attempts and embedding token counts are not measured exactly.
+attempts and embedding token counts are not measured exactly. The question cost assumes one call per question; a
+second call can be sent when verdicts are missing from the first reply (none of the 32 here).
 
 ## Free tier
 
@@ -112,8 +114,9 @@ products. The dataset here is synthetic.
 
 `recordings/` holds the model replies for the committed dataset. Any request identical to a recorded one is answered
 from there, then from `.ris/cache`, and only otherwise sent to the API. So `eval` reproduces the scores in
-`metrics.json` without a key and ends with `262 replayed from recorded API responses, 0 live`. If you change the
-resumes, the labels' questions, a prompt or a model, the missing replies need a key.
+`metrics.json` without a key and prints `262 replayed from recorded API responses, 0 live`. If you change the
+resumes, the labels' questions, a prompt or a model, the missing replies need a key. Low values of `RIS_TPM` or
+`RIS_MAX_CONTEXT_TOKENS` also change the prompts, so `eval` then needs a key.
 
 - `eval --live` ignores recordings and cache and calls the API again (needs a key; scores can differ, model output
   varies).
@@ -123,8 +126,10 @@ resumes, the labels' questions, a prompt or a model, the missing replies need a 
 
 - A file that cannot be processed does not stop the batch. `extract` writes an empty result for it; `index` leaves
   it out but still writes the index for the rest. Both then exit with code 1.
-- If the daily quota runs out during `index`, the previous index is left unchanged.
-- If embedding fails, `index` and `ask` print a warning and use BM25 only. `eval` stops instead.
+- If the daily quota of both `RIS_MODEL` and `RIS_FALLBACK_MODEL` runs out during `index`, the previous index is left
+  unchanged.
+- If embedding fails, `index` and `ask` print a warning and use BM25 only; `index` then replaces the previous index with
+  a BM25-only one, so run `index` again later. `eval` stops instead.
 - `ask` writes an error line for a question that fails and exits with code 1.
 
 ## More
