@@ -131,3 +131,38 @@ def test_cli_index(monkeypatch, tmp_path):
     with pytest.raises(SystemExit) as e:
         run.main()
     assert e.value.code == 0 and seen == [tmp_path]
+
+
+@pytest.mark.parametrize("error", [gemini.ApiError, gemini.DailyQuota])
+def test_index_api_error_keeps_the_complete_index(embed, monkeypatch, tmp_path, error):
+    cvs, out = tmp_path / "cvs", tmp_path / "index"
+    cvs.mkdir()
+    for name in ("a.pdf", "b.pdf"):
+        (cvs / name).write_bytes(b"x")
+
+    def fake(resume_id, path):
+        if resume_id == "b":
+            raise error("quota")
+        return item(resume_id, None, "text")
+
+    monkeypatch.setattr(extract, "extract", fake)
+    retrieve.build_index([item("old", "Old", "old text")], out)
+    with pytest.raises(error):
+        retrieve.index_folder(cvs, out)
+    assert list(retrieve.load(out)["resumes"]) == ["old"]
+
+
+def test_tokens_split_possessives_and_hyphens():
+    assert retrieve.tokens("Ann's Python-based app") == ["ann", "s", "python", "based", "app"]
+
+
+def test_rank_ignores_vectors_of_another_embed_model(embed, monkeypatch, tmp_path, capsys):
+    monkeypatch.setenv("RIS_EMBED_MODEL", "old-model")
+    retrieve.build_index([item("a", "Ann", "Java developer"), item("b", "Bob", "Python developer")], tmp_path)
+    monkeypatch.setenv("RIS_EMBED_MODEL", "new-model")
+    monkeypatch.setattr(gemini, "embed", lambda texts: pytest.fail("vectors are not comparable"))
+    assert [c.resume_id for c in retrieve.rank("python", tmp_path)] == ["b", "a"]
+    assert "old-model" in capsys.readouterr().err
+    with pytest.raises(gemini.ApiError):
+        retrieve.rank("python", tmp_path, strict=True)
+    assert len(retrieve.rank("python", tmp_path, hybrid=False, strict=True)) == 2

@@ -78,7 +78,7 @@ def chunk(resume_id: str, candidate: str, pages: list[docs.Page]) -> list[Chunk]
 def tokens(text: str) -> list[str]:
     """Lowercase words, keeping C++, C#, .NET and Node.js whole."""
     text = unicodedata.normalize("NFKC", text).casefold()
-    return re.findall(r"(?:(?<!\w)\.)?\w[\w+#]*(?:[.'-]\w[\w+#]*)*", text)
+    return re.findall(r"(?:(?<!\w)\.)?\w[\w+#]*(?:\.\w[\w+#]*)*", text)
 
 
 def bm25(query: list[str], documents: list[list[str]], k1: float = 1.5, b: float = 0.75) -> list[int]:
@@ -118,9 +118,11 @@ def build_index(items: list[tuple[dict, list[docs.Page]]], folder: Path) -> None
         candidate = data.get("name") or resume_id
         resumes[resume_id] = {"candidate": candidate, "data": data, "pages": [asdict(p) for p in pages]}
         chunks += chunk(resume_id, candidate, pages)
+    model = config.load()["RIS_EMBED_MODEL"]
     vectors = gemini.embed([c.search_text() for c in chunks])
     folder.mkdir(parents=True, exist_ok=True)
-    extract._write(folder / FILE, {"resumes": resumes, "chunks": [asdict(c) for c in chunks], "vectors": vectors})
+    extract._write(folder / FILE, {"embed_model": model, "resumes": resumes,
+                                   "chunks": [asdict(c) for c in chunks], "vectors": vectors})
 
 
 def load(folder: Path) -> dict:
@@ -137,7 +139,13 @@ def rank(question: str, folder: Path, *, hybrid: bool = True, strict: bool = Fal
     index = load(folder)
     chunks = index["chunks"]
     rankings = [bm25(tokens(question), [tokens(c.search_text()) for c in chunks])]
-    if hybrid:
+    model = config.load()["RIS_EMBED_MODEL"]
+    if hybrid and index.get("embed_model") != model:
+        problem = f"the index was embedded with {index.get('embed_model')}, not {model}: run index again"
+        if strict:
+            raise gemini.ApiError(problem)
+        print(f"warning: {problem}; ranking with BM25 only", file=sys.stderr)
+    elif hybrid:
         try:
             [query] = gemini.embed([question])
         except gemini.ApiError as e:
@@ -191,6 +199,8 @@ def index_folder(folder: Path, out: Path = INDEX) -> int:
         try:
             data, pages = extract.extract(resume_id, path)
             items.append((data | {"resume_id": resume_id}, pages))
+        except gemini.ApiError:  # quota or outage: a partial index must not replace a complete one
+            raise
         except Exception as e:  # one bad file must not stop the batch
             extract._report(resume_id, e)
     if not items:
