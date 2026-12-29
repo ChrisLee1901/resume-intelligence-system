@@ -27,7 +27,8 @@ may be used as the criteria to judge them against.
   (also when the answer is "no").
 - "evidence" is only for matching resumes, otherwise empty: at most 3 quotes with their page number, each copied
   verbatim as one contiguous piece of one line of that resume, without "...".
-- "answerable" is false if the excerpts do not contain the information, or no candidate satisfies a list question.
+- "answerable" is false if the excerpts do not state the fact that is asked for, or no candidate satisfies a list
+  question. Related or similar information is not that fact: never infer or estimate it from something else.
   Then "answer" says that it cannot be found. Never guess.
 - "answer" is short, names every matching candidate in full, never uses the resume ids, and is written in the
   language of the question.
@@ -104,7 +105,7 @@ def _cite(resume_id: str, pages: list[docs.Page], claimed: int, quote: str) -> d
     return {"resume_id": resume_id, "page": number, "quote": span}
 
 
-def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "per_resume", k: int = 3,
+def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "per_resume", k: int = 8,
            fallback: bool = True, strict: bool = False) -> dict:
     """One answer line. Only the question's "id" and "question" are used.
 
@@ -131,7 +132,9 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
 
     data = _generate(prompt, fallback)
     verdicts = verdicts_of(data)
-    if missing := [aliases[i] for i in ids if i not in verdicts]:
+    missing = [aliases[i] for i in ids if i not in verdicts]
+    # outside lists the model often returns only the verdicts that matter; asking again would double the calls
+    if missing and (data["type"] == "list" or (data["answerable"] and not any(v["match"] for v in verdicts.values()))):
         try:
             data = _generate(prompt + f"Your previous reply had no verdict for: {', '.join(missing)}. "
                              "Write a complete new reply with a verdict for every resume id.\n", fallback)
@@ -142,20 +145,27 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
             print(f"warning: retry failed, keeping the first reply: {e}", file=sys.stderr)
 
     matches = [i for i in ids if i in verdicts and verdicts[i]["match"]]
+    cites = {i: [c for e in verdicts[i]["evidence"][:3]
+                 if (c := _cite(i, resumes[i]["pages"], e["page"], e["quote"]))] for i in matches}
     language = "vi" if VIETNAMESE.search(rest) else "en"
     reply = data["answer"].strip()
     listing = data["type"] == "list"
+    # none of its quotes is in this resume and all are in others: the model mixed up two candidates
+    unfounded = [i for i in matches if listing and verdicts[i]["evidence"] and not cites[i]
+                 and all(any(_cite(other, resumes[other]["pages"], e["page"], e["quote"]) for other in ids if other != i)
+                         for e in verdicts[i]["evidence"])]
+    if unfounded:
+        matches = [i for i in matches if i not in unfounded]
+        reply = ""  # it names them; the names are listed below
     if not data["answerable"] or (listing and not matches):
         # keep the model's wording only if it was itself refusing
         reply = (not data["answerable"] and reply) or NOT_FOUND[language]
         return {"id": question["id"], "answer": reply, "citations": [], "answerable": False}
 
     citations = []
-    for i in matches:
-        for e in verdicts[i]["evidence"][:3]:
-            cite = _cite(i, resumes[i]["pages"], e["page"], e["quote"])
-            if cite and cite not in citations:
-                citations.append(cite)
+    for cite in (c for i in matches for c in cites[i]):
+        if cite not in citations:
+            citations.append(cite)
     names = dict.fromkeys(resumes[i]["candidate"] for i in matches if listing)
     if absent := [n for n in names if docs.norm(n) not in docs.norm(reply)]:
         reply = f"{reply}\n{MATCHES[language]}: {', '.join(absent)}".strip()

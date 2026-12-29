@@ -81,6 +81,11 @@ def test_missing_verdict_is_asked_once_more(model, folder):
     assert ask(folder)["answerable"] and len(model.calls) == 2
 
 
+def test_single_question_with_its_match_is_not_asked_again(model, folder):
+    model.replies = [reply(verdict("jane", True), kind="single")]
+    assert ask(folder, "Does Jane Doe know Python?")["answerable"] and len(model.calls) == 1
+
+
 def test_single_and_compare_trust_answerable(model, folder):
     model.replies = [reply(verdict("jane", False), verdict("bob", False), text="No, she does not.", kind="single")]
     result = ask(folder, "Does Jane Doe know Rust?")
@@ -224,3 +229,13 @@ def test_ask_command(model, folder, tmp_path, monkeypatch, capsys):
     with pytest.raises(SystemExit) as e:
         run.main()
     assert e.value.code == 1 and json.loads(out.read_text(encoding="utf-8"))["id"] == 1
+
+
+def test_list_match_quoting_only_another_resume_is_dropped(model, folder):
+    model.replies = [reply(verdict("jane", True, (1, "Python developer")), verdict("bob", True, (1, "Python developer")),
+                           text="Jane Doe and Bob Roe.")]
+    result = ask(folder)
+    assert result["answer"] == "Matching candidates: Jane Doe"
+    assert [c["resume_id"] for c in result["citations"]] == ["jane"]
+    model.replies = [reply(verdict("jane", False), verdict("bob", True, (1, "Python developer")), text="Bob Roe.")]
+    assert ask(folder) == {"id": 7, "answer": answer.NOT_FOUND["en"], "citations": [], "answerable": False}

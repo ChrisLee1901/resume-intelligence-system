@@ -23,8 +23,14 @@ PROMPT = """Extract structured data from the attached resume.
 - name, email and phone belong to the candidate, never to a referee or reference.
 - Dates: YYYY-MM, YYYY or "present".
 - A certification name keeps its score but drops the year (for example "TOEIC 850").
-- Company names keep the legal suffixes that are printed.
-- skills come only from the skills section, one per item, without group headings or proficiency levels.
+- Company names keep the legal suffixes that are printed. A city, region or country printed next to a company or
+  school is its location, not part of its name.
+- degree is the degree and field of study with the separator as printed (for example "BSc · Statistics"), without
+  grades. If the school is printed between degree and field, join the two with a space.
+- A description is the entry's own text, word for word, joined with spaces. A printed technology line or date
+  line is not part of it.
+- skills come only from the skills section, one per item, without group headings or proficiency levels. Take
+  every item of the section, also the ones that continue in another column or on the next page.
 - Every entry has the page it is on and a short quote copied verbatim from that page.
 """
 TRANSCRIBE = """- Pages {numbers} are scans: in "pages", give each one's page number and full transcription.
