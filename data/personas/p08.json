@@ -1,0 +1,119 @@
+{
+  "id": "p08",
+  "render": {
+    "language": "en",
+    "target_pages": 1,
+    "date_style": "YYYY.MM"
+  },
+  "name": "Lucas Brandvold",
+  "headline": "Frontend Developer",
+  "email": "lucas.brandvold@example.com",
+  "phone": null,
+  "location": "Minneapolis, MN",
+  "website": "brandvold.example.com",
+  "summary": "Frontend developer with five years of experience in React and TypeScript and a strong interest in accessibility.",
+  "experience": [
+    {
+      "company": "Copperleaf Learning",
+      "title": "Senior Frontend Developer",
+      "location": "Minneapolis, MN",
+      "start": "2023-06",
+      "end": "present",
+      "highlights": [
+        "Lead front-end work on a course player used by 420 school districts.",
+        "Brought the product to WCAG 2.1 AA, closing 230 accessibility issues in eight months.",
+        "Maintain a shared library of 64 React components with Storybook."
+      ]
+    },
+    {
+      "company": "Juniper & Slate Studio",
+      "title": "Frontend Developer",
+      "location": "Saint Paul, MN",
+      "start": "2021-05",
+      "end": "2023-05",
+      "highlights": [
+        "Delivered 17 marketing and e-commerce sites with Next.js and TypeScript.",
+        "Improved median mobile load time from 5.2 s to 1.9 s across client sites."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Prairie Bluff Code Academy",
+      "degree": "Certificate",
+      "field": "Web Development",
+      "location": "Minneapolis, MN",
+      "start": "2020-09",
+      "end": "2021-03",
+      "grade": null,
+      "highlights": []
+    },
+    {
+      "institution": "St. Aldhelm College",
+      "degree": "BA",
+      "field": "Music",
+      "location": "Duluth, MN",
+      "start": "2013-09",
+      "end": "2017-05",
+      "grade": null,
+      "highlights": []
+    }
+  ],
+  "skills": [
+    {
+      "group": "Core",
+      "items": [
+        "TypeScript",
+        "JavaScript",
+        "React",
+        "Next.js",
+        "HTML",
+        "CSS"
+      ]
+    },
+    {
+      "group": "Quality",
+      "items": [
+        "Playwright",
+        "Storybook",
+        "Web accessibility"
+      ]
+    },
+    {
+      "group": "Design",
+      "items": [
+        "Figma"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Fretboard Atlas",
+      "start": "2022-08",
+      "end": "2023-01",
+      "technologies": [
+        "React",
+        "TypeScript"
+      ],
+      "highlights": [
+        "Interactive guitar chord explorer with 8,000 monthly visitors; fully usable by keyboard."
+      ]
+    }
+  ],
+  "certifications": [],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    }
+  ],
+  "extra_sections": [],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "No phone number.",
+      "No Python experience.",
+      "Career changer: music degree."
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "p22",
+  "render": {
+    "language": "en",
+    "target_pages": 1,
+    "date_style": "MM/YYYY"
+  },
+  "name": "Miriam Castellbrook",
+  "headline": "Human Resources Business Partner",
+  "email": "miriam.castellbrook@example.com",
+  "phone": "(614) 555-0129",
+  "location": "Columbus, OH",
+  "website": null,
+  "summary": "HR generalist with more than eight years of experience in healthcare and manufacturing employers.",
+  "experience": [
+    {
+      "company": "Buckeye Harvest Foods",
+      "title": "HR Business Partner",
+      "location": "Columbus, OH",
+      "start": "2022-04",
+      "end": "present",
+      "highlights": [
+        "Support 620 employees and 31 managers at three production sites.",
+        "Reduced yearly staff turnover from 38% to 24% through exit interview analysis and new shift patterns.",
+        "Handle employee relations cases, about 50 a year."
+      ]
+    },
+    {
+      "company": "Lantern Hill Care Homes",
+      "title": "HR Generalist",
+      "location": "Dayton, OH",
+      "start": "2016-10",
+      "end": "2020-12",
+      "highlights": [
+        "Hired around 180 care staff a year and cut average time to fill from 47 to 29 days.",
+        "Ran payroll checks and benefits enrolment for 400 employees."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Miamisburg College",
+      "degree": "BA",
+      "field": "Psychology",
+      "location": "Miamisburg, OH",
+      "start": "2012-08",
+      "end": "2016-05",
+      "grade": "GPA 3.4/4.0",
+      "highlights": []
+    }
+  ],
+  "skills": [
+    {
+      "group": "Skills",
+      "items": [
+        "Recruiting",
+        "Employee relations",
+        "Performance management",
+        "Benefits administration",
+        "Workday",
+        "Excel"
+      ]
+    }
+  ],
+  "projects": [],
+  "certifications": [
+    {
+      "name": "SHRM Certified Professional (SHRM-CP)",
+      "issuer": "Society for Human Resource Management",
+      "date": "2019-06"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    },
+    {
+      "name": "Spanish",
+      "level": "Conversational"
+    }
+  ],
+  "extra_sections": [],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "Employment gap 2021-01 to 2022-03.",
+      "No projects.",
+      "Shares school Miamisburg College with p18."
+    ]
+  }
+}

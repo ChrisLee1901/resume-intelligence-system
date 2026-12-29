@@ -1,0 +1,198 @@
+{
+  "id": "p04",
+  "render": {
+    "language": "en",
+    "target_pages": 2,
+    "date_style": "MMM YYYY"
+  },
+  "name": "Priya Venkataraval",
+  "headline": "Data Engineer",
+  "email": "priya.venkataraval@example.com",
+  "phone": "+1 416-555-0147",
+  "location": "Toronto, ON",
+  "website": "priya-v.example.com",
+  "summary": "Data engineer with nearly eight years of experience building batch and streaming pipelines in Python and SQL. Most of my work has been in retail and energy, where late or wrong data costs money the same day.",
+  "experience": [
+    {
+      "company": "Harborview Analytics",
+      "title": "Senior Data Engineer",
+      "location": "Toronto, ON",
+      "start": "2022-02",
+      "end": "present",
+      "highlights": [
+        "Own the ingestion platform that loads 4 TB per day from 120 retail clients, built with Python, Airflow and Spark on AWS.",
+        "Cut late data deliveries from 18 to 2 per month by adding data contracts and automatic backfills.",
+        "Designed the Snowflake warehouse model used by 35 analysts.",
+        "Lowered monthly compute cost by 28% by resizing clusters and removing unused jobs.",
+        "Wrote the onboarding guide for new clients, which cut the average setup from 15 to 6 working days.",
+        "Run a weekly review where analysts and engineers go through failed checks and agree on owners.",
+        "Interview and mentor junior engineers; three people I mentored now lead their own pipelines."
+      ]
+    },
+    {
+      "company": "Brightmere Energy",
+      "title": "Data Engineer",
+      "location": "Calgary, AB",
+      "start": "2019-09",
+      "end": "2022-01",
+      "highlights": [
+        "Built Kafka and Spark streaming jobs that process readings from 310,000 smart meters.",
+        "Migrated 200 legacy stored procedures to tested Python jobs scheduled in Airflow.",
+        "Worked with operations staff to define outage alerts, which shortened detection time from 25 to 6 minutes.",
+        "Created a test dataset with known faults so that changes to the meter jobs could be checked before release.",
+        "Documented 60 source tables whose meaning had been known only to two retiring colleagues.",
+        "Reduced failed nightly jobs from around nine a week to one by adding retries and clearer dependencies.",
+        "Took part in the on-call rota during winter peak demand."
+      ]
+    },
+    {
+      "company": "Ostrava Retail Group",
+      "title": "Junior Data Engineer",
+      "location": "Calgary, AB",
+      "start": "2019-01",
+      "end": "2019-08",
+      "highlights": [
+        "Maintained nightly loads into PostgreSQL for 48 stores.",
+        "Automated a weekly sales report that had taken an analyst six hours to prepare.",
+        "Checked stock figures against store counts and corrected 3,000 product records.",
+        "Moved report delivery from email attachments to a shared, access-controlled folder."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "University of West Assiniboine",
+      "degree": "MSc",
+      "field": "Data Science",
+      "location": "Winnipeg, MB",
+      "start": "2017-09",
+      "end": "2018-12",
+      "grade": null,
+      "highlights": [
+        "Thesis: detecting faulty meters from consumption patterns",
+        "Research assistant on a two-term study of electricity use in rental housing"
+      ]
+    },
+    {
+      "institution": "Deccan Hills Institute of Technology",
+      "degree": "BTech",
+      "field": "Information Technology",
+      "location": "Pune, India",
+      "start": "2013-07",
+      "end": "2017-05",
+      "grade": "8.6/10",
+      "highlights": [
+        "Organised the student programming contest in 2016, with 140 participants"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "Python",
+        "SQL",
+        "Scala"
+      ]
+    },
+    {
+      "group": "Pipelines",
+      "items": [
+        "Airflow",
+        "Spark",
+        "Kafka"
+      ]
+    },
+    {
+      "group": "Storage",
+      "items": [
+        "PostgreSQL",
+        "Snowflake",
+        "Amazon S3"
+      ]
+    },
+    {
+      "group": "Platform",
+      "items": [
+        "AWS",
+        "Docker",
+        "Terraform"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Meterwatch",
+      "start": "2020-10",
+      "end": "2021-04",
+      "technologies": [
+        "Kafka",
+        "Spark",
+        "Python"
+      ],
+      "highlights": [
+        "Internal tool at Brightmere Energy that flags meters reporting impossible values.",
+        "Found 1,900 faulty meters in its first quarter.",
+        "Sends a ranked list to field crews each morning, so the most serious faults are visited first."
+      ]
+    },
+    {
+      "name": "Transit Delay Explorer",
+      "start": "2023-05",
+      "end": "2023-08",
+      "technologies": [
+        "Python",
+        "PostgreSQL"
+      ],
+      "highlights": [
+        "Public dashboard of streetcar delays built from open city data.",
+        "Loads ten years of records and refreshes every night.",
+        "Used by a local transit riders' group in its yearly report."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "AWS Certified Data Engineer - Associate",
+      "issuer": "Amazon Web Services",
+      "date": "2024-06"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Fluent"
+    },
+    {
+      "name": "Marathi",
+      "level": "Native"
+    },
+    {
+      "name": "Hindi",
+      "level": "Fluent"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Talks",
+      "items": [
+        "Data contracts for small teams, Toronto Data Evenings, 2024",
+        "What smart meters get wrong, Prairie Data Day, 2021"
+      ]
+    },
+    {
+      "title": "Volunteering",
+      "items": [
+        "Mentor in a six-month programme for newcomers to Canada who work in technology, 2022 to present",
+        "Keeps the donor database of a Toronto food bank up to date"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "Has Python, PostgreSQL, Docker and AWS but no web framework.",
+      "Shares employer Harborview Analytics with p11."
+    ]
+  }
+}

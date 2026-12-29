@@ -1,0 +1,111 @@
+{
+  "id": "p10",
+  "render": {
+    "language": "vi",
+    "target_pages": 1,
+    "date_style": "MM/YYYY"
+  },
+  "name": "Phạm Quỳnh Anh",
+  "headline": "Thực tập sinh Phân tích dữ liệu",
+  "email": "quynhanh.pham@example.com",
+  "phone": "0900 000 110",
+  "location": "Quận Cầu Giấy, Hà Nội",
+  "website": null,
+  "summary": "Sinh viên mới tốt nghiệp ngành Hệ thống thông tin quản lý, yêu thích phân tích dữ liệu bán hàng. Mong muốn trở thành chuyên viên phân tích dữ liệu trong 1 đến 2 năm tới.",
+  "experience": [
+    {
+      "company": "Công ty Cổ phần Bán lẻ Hoa Sữa",
+      "title": "Thực tập sinh Phân tích dữ liệu",
+      "location": "Hà Nội",
+      "start": "2026-02",
+      "end": "2026-07",
+      "highlights": [
+        "Làm sạch dữ liệu bán hàng của 32 cửa hàng bằng Python và SQL.",
+        "Xây dựng 4 báo cáo Power BI theo dõi doanh thu và tồn kho hằng tuần.",
+        "Phát hiện 120 mã hàng nhập trùng, giúp giảm sai lệch tồn kho."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Trường Đại học Kinh tế Bắc Sông Hồng",
+      "degree": "Cử nhân",
+      "field": "Hệ thống thông tin quản lý",
+      "location": "Hà Nội",
+      "start": "2022-09",
+      "end": "2026-06",
+      "grade": "GPA 3,55/4,0",
+      "highlights": [
+        "Học bổng khuyến khích học tập 5 học kỳ"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Kỹ năng",
+      "items": [
+        "Python",
+        "SQL",
+        "Power BI",
+        "Excel",
+        "Thống kê cơ bản"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Phân tích giá thuê trọ sinh viên",
+      "start": "2025-03",
+      "end": "2025-06",
+      "technologies": [
+        "Python",
+        "Excel"
+      ],
+      "highlights": [
+        "Thu thập 2.400 tin đăng và tìm các yếu tố ảnh hưởng đến giá thuê tại 5 quận."
+      ]
+    },
+    {
+      "name": "Dự báo doanh thu quán cà phê",
+      "start": "2025-09",
+      "end": "2025-12",
+      "technologies": [
+        "Python"
+      ],
+      "highlights": [
+        "Trưởng nhóm 4 người, sai số dự báo theo tuần là 11%."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "TOEIC 780",
+      "issuer": "IIG Việt Nam",
+      "date": "2025-08"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Tiếng Việt",
+      "level": "Bản ngữ"
+    },
+    {
+      "name": "Tiếng Anh",
+      "level": "Khá"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Hoạt động",
+      "items": [
+        "Phó chủ nhiệm Câu lạc bộ Dữ liệu trẻ, 2024 đến 2025"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "Recent graduate; the only role is an internship."
+    ]
+  }
+}

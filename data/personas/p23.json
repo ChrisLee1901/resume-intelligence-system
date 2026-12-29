@@ -1,0 +1,112 @@
+{
+  "id": "p23",
+  "render": {
+    "language": "en",
+    "target_pages": 1,
+    "date_style": "YYYY"
+  },
+  "name": "Theo Lindqvarn",
+  "headline": "Graphic Designer",
+  "email": "theo.lindqvarn@example.com",
+  "phone": null,
+  "location": "Portland, OR",
+  "website": "lindqvarn.example.com",
+  "summary": "Graphic designer specialising in packaging and visual identity for small food and drink producers.",
+  "experience": [
+    {
+      "company": "Self-employed",
+      "title": "Freelance Graphic Designer",
+      "location": "Portland, OR",
+      "start": "2022",
+      "end": "present",
+      "highlights": [
+        "Completed 58 projects for 31 clients, two thirds of them returning customers.",
+        "Designed a cider label range that is sold in 240 shops."
+      ]
+    },
+    {
+      "company": "Moth & Lantern Studio",
+      "title": "Graphic Designer",
+      "location": "Portland, OR",
+      "start": "2018",
+      "end": "2023",
+      "highlights": [
+        "Produced packaging, signs and print work for 40 regional brands.",
+        "Set up a shared template library that shortened proof rounds from four to two."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Hawthorne School of Visual Arts",
+      "degree": "BFA",
+      "field": "Graphic Design",
+      "location": "Portland, OR",
+      "start": "2014",
+      "end": "2018",
+      "grade": null,
+      "highlights": []
+    }
+  ],
+  "skills": [
+    {
+      "group": "Design",
+      "items": [
+        "Packaging design",
+        "Brand identity",
+        "Typography",
+        "Illustration"
+      ]
+    },
+    {
+      "group": "Software",
+      "items": [
+        "Adobe Illustrator",
+        "Adobe Photoshop",
+        "Adobe InDesign",
+        "Figma"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Orchard Row Cider",
+      "start": "2023",
+      "end": "2024",
+      "technologies": [
+        "Adobe Illustrator"
+      ],
+      "highlights": [
+        "Identity and 12 labels; sales rose 18% in the season after the redesign."
+      ]
+    },
+    {
+      "name": "Night Market Type",
+      "start": "2021",
+      "end": "2021",
+      "technologies": [],
+      "highlights": [
+        "Display typeface drawn from hand-painted market signs."
+      ]
+    }
+  ],
+  "certifications": [],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    },
+    {
+      "name": "Swedish",
+      "level": "Fluent"
+    }
+  ],
+  "extra_sections": [],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "No phone number and no certifications.",
+      "Year-only dates; the two jobs overlap in 2022 and 2023."
+    ]
+  }
+}

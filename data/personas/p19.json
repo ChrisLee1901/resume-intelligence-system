@@ -1,0 +1,145 @@
+{
+  "id": "p19",
+  "render": {
+    "language": "vi",
+    "target_pages": 2,
+    "date_style": "MM/YYYY"
+  },
+  "name": "Lê Thị Hồng Nhạn",
+  "headline": "Kế toán trưởng",
+  "email": "hongnhan.le@example.com",
+  "phone": "0900 000 119",
+  "location": "Quận Hải Châu, Đà Nẵng",
+  "website": null,
+  "summary": "Kế toán trưởng với 14 năm kinh nghiệm trong ngành sản xuất và thương mại. Am hiểu chuẩn mực kế toán Việt Nam, quyết toán thuế và quản lý dòng tiền. Cẩn thận, trung thực và có khả năng tổ chức công việc cho phòng kế toán.",
+  "experience": [
+    {
+      "company": "Công ty TNHH Dệt may Sông Trà Xanh",
+      "title": "Kế toán trưởng",
+      "location": "Đà Nẵng",
+      "start": "2019-04",
+      "end": "present",
+      "highlights": [
+        "Quản lý phòng kế toán 7 người, phụ trách báo cáo tài chính của 2 nhà máy với doanh thu 320 tỷ đồng mỗi năm.",
+        "Rút ngắn thời gian khóa sổ hằng tháng từ 12 ngày xuống 6 ngày.",
+        "Trực tiếp làm việc với cơ quan thuế và kiểm toán độc lập, không phát sinh truy thu trong 5 năm liên tiếp.",
+        "Chủ trì chuyển đổi từ sổ sách Excel sang phần mềm MISA trong năm 2021.",
+        "Lập kế hoạch dòng tiền theo tuần, giúp công ty giảm 1,8 tỷ đồng chi phí lãi vay trong năm 2023.",
+        "Xây dựng định mức nguyên liệu cùng phòng sản xuất và theo dõi chênh lệch giá thành từng đơn hàng.",
+        "Đào tạo 4 nhân viên mới, trong đó 1 người đã trở thành kế toán tổng hợp."
+      ]
+    },
+    {
+      "company": "Công ty Cổ phần Thương mại Ngũ Hành Phát",
+      "title": "Kế toán tổng hợp",
+      "location": "Đà Nẵng",
+      "start": "2015-01",
+      "end": "2019-03",
+      "highlights": [
+        "Lập báo cáo thuế, báo cáo tài chính quý và năm cho công ty có 85 nhân viên.",
+        "Xây dựng quy trình đối chiếu công nợ, giảm nợ quá hạn từ 9 tỷ xuống 3,5 tỷ đồng.",
+        "Tính lương và bảo hiểm xã hội cho toàn bộ nhân viên.",
+        "Làm việc với 3 ngân hàng để hoàn thiện hồ sơ vay vốn lưu động.",
+        "Kiểm kê hàng hóa định kỳ tại 2 kho và xử lý chênh lệch."
+      ]
+    },
+    {
+      "company": "Công ty TNHH Nội thất Gỗ Lim Việt",
+      "title": "Nhân viên kế toán",
+      "location": "Quảng Nam",
+      "start": "2012-08",
+      "end": "2014-12",
+      "highlights": [
+        "Theo dõi kho, công nợ phải thu và phải trả.",
+        "Nhập và lưu trữ khoảng 600 chứng từ mỗi tháng.",
+        "Đối chiếu số dư ngân hàng hằng tuần và lập phiếu thu, phiếu chi.",
+        "Hỗ trợ kế toán trưởng chuẩn bị hồ sơ quyết toán thuế năm."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Trường Đại học Kinh tế Duyên Hải",
+      "degree": "Cử nhân",
+      "field": "Kế toán",
+      "location": "Đà Nẵng",
+      "start": "2008-09",
+      "end": "2012-06",
+      "grade": "Loại Giỏi",
+      "highlights": [
+        "Học bổng sinh viên giỏi 3 năm liên tiếp"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Nghiệp vụ",
+      "items": [
+        "Báo cáo tài chính",
+        "Quyết toán thuế",
+        "Kế toán giá thành",
+        "Quản lý dòng tiền",
+        "Tính lương"
+      ]
+    },
+    {
+      "group": "Phần mềm",
+      "items": [
+        "MISA",
+        "Excel",
+        "HTKK"
+      ]
+    }
+  ],
+  "projects": [],
+  "certifications": [
+    {
+      "name": "Chứng chỉ Bồi dưỡng Kế toán trưởng",
+      "issuer": "Trường Đại học Kinh tế Duyên Hải",
+      "date": "2017-05"
+    },
+    {
+      "name": "TOEIC 610",
+      "issuer": "IIG Việt Nam",
+      "date": "2018-10"
+    }
+  ],
+  "languages": [
+    {
+      "name": "Tiếng Việt",
+      "level": "Bản ngữ"
+    },
+    {
+      "name": "Tiếng Anh",
+      "level": "Trung bình"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Khen thưởng",
+      "items": [
+        "Trưởng phòng tiêu biểu, Công ty TNHH Dệt may Sông Trà Xanh, 2022"
+      ]
+    },
+    {
+      "title": "Hoạt động xã hội",
+      "items": [
+        "Giảng viên tình nguyện lớp kế toán cho hộ kinh doanh nhỏ tại Đà Nẵng, 2020 đến nay"
+      ]
+    },
+    {
+      "title": "Khóa học",
+      "items": [
+        "Cập nhật chính sách thuế, khóa ngắn hạn hằng năm, 2019 đến 2025",
+        "Kỹ năng quản lý đội nhóm, 2020"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "No projects.",
+      "Comparable to p15 (senior accountant)."
+    ]
+  }
+}

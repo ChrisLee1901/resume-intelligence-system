@@ -1,0 +1,277 @@
+{
+  "id": "p05",
+  "render": {
+    "language": "en",
+    "target_pages": 3,
+    "date_style": "MM/YYYY"
+  },
+  "name": "Tomasz Wierzbanek",
+  "headline": "Site Reliability Engineer",
+  "email": "tomasz.wierzbanek@example.com",
+  "phone": "+1 312-555-0158",
+  "location": "Chicago, IL",
+  "website": "wierzbanek.example.com",
+  "summary": "Site reliability engineer with nearly 13 years in IT, most of it in infrastructure and operations. I have run Kubernetes platforms for banking and media companies, managed data centre moves and built on-call practices that people can live with. I prefer boring, well-documented systems.",
+  "experience": [
+    {
+      "company": "Larkfield Financial Technologies",
+      "title": "Principal Site Reliability Engineer",
+      "location": "Chicago, IL",
+      "start": "2022-01",
+      "end": "present",
+      "highlights": [
+        "Set reliability targets with 11 product teams and report on them to the chief technology officer each month.",
+        "Run 38 Kubernetes clusters across three AWS regions, carrying around 9,000 pods at peak.",
+        "Raised yearly availability of the trading gateway from 99.90% to 99.98%.",
+        "Wrote Python tooling that drains and patches cluster nodes without manual steps, saving 25 engineer hours a week.",
+        "Reduced paging alerts by 64% in a year by deleting alerts nobody acted on.",
+        "Lead the incident review programme and train incident commanders; 42 people have completed the course.",
+        "Agreed a change calendar with trading operations, so that risky changes no longer happen near market open.",
+        "Run two disaster recovery exercises a year and publish the results to all engineering staff.",
+        "Reduced the time to restore the main trading database from 95 to 18 minutes.",
+        "Introduced cost reports by team, which led to $1.1 million in yearly savings.",
+        "Hired six of the nine engineers on the current team.",
+        "Negotiate support contracts with four infrastructure suppliers."
+      ]
+    },
+    {
+      "company": "Mosaic Lantern Media",
+      "title": "Senior DevOps Engineer",
+      "location": "Chicago, IL",
+      "start": "2018-05",
+      "end": "2021-12",
+      "highlights": [
+        "Moved the video publishing platform from two data centres to AWS over 14 months.",
+        "Built delivery pipelines in Jenkins and later GitLab CI, taking release time from two days to 40 minutes.",
+        "Managed all infrastructure as Terraform code, 600 modules in total.",
+        "Introduced Prometheus and Grafana to replace three separate monitoring products.",
+        "Cut the monthly cloud bill from $310,000 to $205,000 through reserved capacity and storage lifecycle rules.",
+        "Set up central logging for 130 services and wrote search guides for developers.",
+        "Kept live video running during two national election nights with six times normal traffic.",
+        "Created a container image standard that removed 80% of known security findings.",
+        "Ran weekly office hours where product teams could ask for help with deployments.",
+        "Mentored three engineers, including one who moved from customer support.",
+        "Wrote runbooks for the 25 most common incidents and tested each one with a colleague."
+      ]
+    },
+    {
+      "company": "Greywater Hosting",
+      "title": "Systems Engineer",
+      "location": "Milwaukee, WI",
+      "start": "2015-03",
+      "end": "2018-04",
+      "highlights": [
+        "Administered 1,400 Linux servers for 230 hosting customers.",
+        "Automated server builds with Ansible, reducing provisioning from one day to 20 minutes.",
+        "Led the migration of customer backups to a new storage system without data loss.",
+        "Took part in a one-week-in-four on-call rotation.",
+        "Planned maintenance windows with customers in five time zones.",
+        "Traced a repeated storage failure to faulty controller firmware and coordinated the replacement of 96 units.",
+        "Improved patching so that critical updates reached all servers within 72 hours.",
+        "Wrote customer notices during outages in language that non-technical readers could follow."
+      ]
+    },
+    {
+      "company": "Kettle Moraine Community Bank",
+      "title": "IT Support Technician",
+      "location": "Waukesha, WI",
+      "start": "2014-01",
+      "end": "2015-02",
+      "highlights": [
+        "Supported 160 staff at nine branches with hardware, network and account issues.",
+        "Replaced ageing branch routers and documented the network for the first time.",
+        "Set up a ticket queue that cut the average wait for help from two days to four hours.",
+        "Trained branch managers to spot phishing messages and report them.",
+        "Kept an inventory of 420 devices and planned their replacement over three years."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Milwaukee Lakeshore Technical College",
+      "degree": "Associate Degree",
+      "field": "Network Administration",
+      "location": "Milwaukee, WI",
+      "start": "2011-09",
+      "end": "2013-12",
+      "grade": "GPA 3.8/4.0",
+      "highlights": [
+        "Student network lab assistant, 2012 to 2013",
+        "Final project: designing a network for a five-site library system",
+        "Member of the college cybersecurity team, second place in the state contest in 2013"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Platforms",
+      "items": [
+        "Kubernetes",
+        "Docker",
+        "Linux",
+        "AWS"
+      ]
+    },
+    {
+      "group": "Automation",
+      "items": [
+        "Terraform",
+        "Ansible",
+        "Bash",
+        "GitLab CI",
+        "Jenkins"
+      ]
+    },
+    {
+      "group": "Observability",
+      "items": [
+        "Prometheus",
+        "Grafana",
+        "OpenTelemetry"
+      ]
+    },
+    {
+      "group": "Practices",
+      "items": [
+        "Incident management",
+        "Capacity planning",
+        "Disaster recovery"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Nodewright",
+      "start": "2022-09",
+      "end": "2023-03",
+      "technologies": [
+        "Kubernetes",
+        "AWS"
+      ],
+      "highlights": [
+        "Cluster maintenance controller used across all Larkfield production clusters.",
+        "Handles version upgrades in waves and stops by itself when error rates rise.",
+        "Reduced a full upgrade cycle from six weeks to eight days.",
+        "Written with two colleagues; I designed the safety checks and the rollback process.",
+        "Every upgrade is first rehearsed on a copy of the smallest production cluster."
+      ]
+    },
+    {
+      "name": "Data Centre Exit",
+      "start": "2018-09",
+      "end": "2019-11",
+      "technologies": [
+        "AWS",
+        "Terraform"
+      ],
+      "highlights": [
+        "Technical lead for closing two Mosaic Lantern Media data centres.",
+        "Planned the move of 480 workloads and 1.1 PB of video in 17 waves.",
+        "Finished three weeks early with one short rollback.",
+        "Agreed the order of the waves with 22 team leads and kept a public progress board.",
+        "Sold or recycled 1,150 pieces of hardware when the buildings were handed back."
+      ]
+    },
+    {
+      "name": "Pagerdiet",
+      "start": "2023-06",
+      "end": "2023-10",
+      "technologies": [
+        "Prometheus",
+        "Grafana"
+      ],
+      "highlights": [
+        "Report that shows which alerts led to action and which were ignored.",
+        "Shared as open source and adopted by two other companies in Chicago.",
+        "Groups alerts by owner and suggests which ones to delete, merge or keep."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Certified Kubernetes Administrator",
+      "issuer": "Cloud Native Computing Foundation",
+      "date": "2020-02"
+    },
+    {
+      "name": "Certified Kubernetes Security Specialist",
+      "issuer": "Cloud Native Computing Foundation",
+      "date": "2022-07"
+    },
+    {
+      "name": "AWS Certified Solutions Architect - Associate",
+      "issuer": "Amazon Web Services",
+      "date": "2019-04"
+    },
+    {
+      "name": "HashiCorp Certified: Terraform Associate",
+      "issuer": "HashiCorp",
+      "date": "2021-10"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Fluent"
+    },
+    {
+      "name": "Polish",
+      "level": "Native"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Talks and Writing",
+      "items": [
+        "Alerts nobody misses, Great Lakes Reliability Day, 2023",
+        "Closing a data centre without heroics, Great Lakes Reliability Day, 2020",
+        "Author of a 12-part internal handbook on incident command, 2022"
+      ]
+    },
+    {
+      "title": "Volunteering",
+      "items": [
+        "Refurbishes donated laptops for a Chicago adult learning centre, 2017 to present",
+        "Mentor for career changers entering IT operations, 2021 to present"
+      ]
+    },
+    {
+      "title": "Training Delivered",
+      "items": [
+        "Incident command for engineers, one-day course, given 14 times since 2022",
+        "Kubernetes basics for product teams, half-day course, given nine times since 2019",
+        "Writing runbooks that work at three in the morning, short workshop, 2023"
+      ]
+    },
+    {
+      "title": "Selected Incident Reviews",
+      "items": [
+        "Regional network failure, 2024: led the response for 11 hours and moved traffic to a second region",
+        "Expired certificate, 2022: wrote the review that led to automatic renewal for 700 certificates",
+        "Storage overload, 2020: found the cause in a report job and added limits for all batch work"
+      ]
+    },
+    {
+      "title": "Awards",
+      "items": [
+        "Engineering Excellence Award, Larkfield Financial Technologies, 2023",
+        "Team of the Year, Mosaic Lantern Media, 2019"
+      ]
+    },
+    {
+      "title": "Interests",
+      "items": [
+        "Restores old radios, bakes rye bread and cycles the lakefront path in all weather"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [
+      "Python"
+    ],
+    "notes": [
+      "Python appears in the experience text but not in the skills section.",
+      "No bachelor's degree."
+    ]
+  }
+}

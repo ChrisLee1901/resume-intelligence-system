@@ -1,0 +1,112 @@
+{
+  "id": "p11",
+  "render": {
+    "language": "en",
+    "target_pages": 1,
+    "date_style": "MMM 'YY"
+  },
+  "name": "Samuel Thornbury-Vance",
+  "headline": "Data Analyst",
+  "email": "samuel.thornburyvance@example.com",
+  "phone": null,
+  "location": "Ottawa, ON",
+  "website": "thornbury-vance.example.com",
+  "summary": "Data analyst with five years of experience turning retail and public transport data into decisions.",
+  "experience": [
+    {
+      "company": "Harborview Analytics",
+      "title": "Data Analyst",
+      "location": "Ottawa, ON (remote)",
+      "start": "2023-01",
+      "end": "present",
+      "highlights": [
+        "Build Tableau dashboards used every week by 19 retail clients.",
+        "Found pricing errors worth $640,000 a year for a grocery client using SQL and Python.",
+        "Rewrote 70 shared reports as tested dbt models."
+      ]
+    },
+    {
+      "company": "Rideau Valley Transit",
+      "title": "Junior Data Analyst",
+      "location": "Ottawa, ON",
+      "start": "2021-06",
+      "end": "2022-12",
+      "highlights": [
+        "Forecast weekly ridership in R to within 4% of actual figures.",
+        "Prepared the open data release for 85 bus routes."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Gatineau Hills University",
+      "degree": "BSc",
+      "field": "Statistics",
+      "location": "Ottawa, ON",
+      "start": "2017-09",
+      "end": "2021-04",
+      "grade": "GPA 3.6/4.0",
+      "highlights": []
+    }
+  ],
+  "skills": [
+    {
+      "group": "Analysis",
+      "items": [
+        "SQL",
+        "Python",
+        "R",
+        "Excel"
+      ]
+    },
+    {
+      "group": "Visualization",
+      "items": [
+        "Tableau",
+        "Power BI"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Snowplough Tracker",
+      "start": "2022-11",
+      "end": "2023-03",
+      "technologies": [
+        "Python",
+        "Tableau"
+      ],
+      "highlights": [
+        "Map of how long each city street waits for a snowplough, quoted in a local newsletter."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Tableau Certified Data Analyst",
+      "issuer": "Tableau",
+      "date": "2023-09"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    },
+    {
+      "name": "French",
+      "level": "Fluent"
+    }
+  ],
+  "extra_sections": [],
+  "design": {
+    "skills_only_in_experience": [
+      "dbt"
+    ],
+    "notes": [
+      "No phone number.",
+      "Shares employer Harborview Analytics with p04.",
+      "dbt appears only in the experience text."
+    ]
+  }
+}
