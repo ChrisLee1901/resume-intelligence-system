@@ -131,3 +131,59 @@ def test_live_ignores_recordings(world, capsys):
     world.run(live=True)
     assert len(world.requests) == 6
     assert "0 replayed from recorded API responses, 6 live" in capsys.readouterr().out
+
+
+def test_record_dates_the_recordings_apart_from_the_scoring(world):
+    world.run(record=True)
+    meta = world.path / "recordings" / "meta.json"
+    meta.write_text('{"recorded_on": "2000-01-01"}', encoding="utf-8")
+    run = world.run(record=True)["run"]  # nothing new: the old date stays
+    assert run["recorded_on"] == "2000-01-01" and run["scored_on"] != "2000-01-01"
+
+
+def test_labels_without_split_or_provenance(world):
+    labels = world.path / "labels"
+    (labels / "PROVENANCE.md").unlink()
+    for name in ("ie_gold.json", "qa_gold.jsonl"):
+        text = (labels / name).read_text(encoding="utf-8")
+        (labels / name).write_text(text.replace('"split": "dev", ', "").replace('"split": "test", ', ""),
+                                   encoding="utf-8")
+    report = world.run()
+    assert report["human_reviewed"] == {}
+    assert report["scores"]["extraction"]["all"]["n"] == 1 and report["scores"]["extraction"]["dev"]["n"] == 0
+
+
+@pytest.mark.parametrize("content", [None, "{}"])
+def test_bad_config_says_what_it_must_contain(world, content):
+    path = world.path / "labels" / "config.json"
+    path.unlink() if content is None else path.write_text(content, encoding="utf-8")
+    with pytest.raises(ValueError, match='must contain .*"resumes"'):
+        world.run()
+
+
+@pytest.mark.parametrize("name", ["bad.pdf", "bad.jpg"])
+def test_broken_resume_is_scored_as_misses_and_listed(world, name):
+    (world.path / "resumes" / name).write_bytes(b"not a resume")
+    gold = world.path / "labels" / "ie_gold.json"
+    ie = json.loads(gold.read_text(encoding="utf-8"))
+    ie["bad"] = {"name": "Nobody", "skills": []}
+    gold.write_text(json.dumps(ie), encoding="utf-8")
+    report = world.run()
+    assert list(report["resumes"]["failed"]) == ["bad"]
+    assert report["scores"]["extraction"]["all"]["strict"]["fields"]["name"]["fn"] == 1
+    assert len(world.requests) == 6  # the broken file is never sent
+
+
+def test_invalid_extraction_is_scored_as_misses_and_listed(world, monkeypatch):
+    from jsonschema import ValidationError
+
+    real = extract.extract
+
+    def extract_one(resume_id, path, **options):
+        if resume_id == "bad":
+            raise ValidationError("does not match")
+        return real(resume_id, path, **options)
+
+    monkeypatch.setattr(extract, "extract", extract_one)
+    (world.path / "resumes" / "bad.pdf").write_bytes((world.path / "resumes" / "jane.pdf").read_bytes())
+    assert "ValidationError" in world.run()["resumes"]["failed"]["bad"]

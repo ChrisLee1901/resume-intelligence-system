@@ -72,7 +72,7 @@ def report(gold: list[dict], results: dict, names: dict) -> dict:
         out[name] = {
             "differs": DIFFERS[name],
             "settings": CONFIGS[name],
-            "scores": {s: _scores([q for q in gold if s in ("all", q["split"])], result, names)
+            "scores": {s: _scores([q for q in gold if s in ("all", q.get("split"))], result, names)
                        for s in ("all", "dev", "test")},
             "usage": result["usage"],
             "changed": changed(rows["baseline"], rows[name]),

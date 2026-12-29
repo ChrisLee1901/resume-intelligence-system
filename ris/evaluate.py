@@ -7,6 +7,8 @@ import statistics
 from datetime import date
 from pathlib import Path
 
+from PIL import Image
+
 from ris import answer, config, docs, experiments, extract, gemini, metrics, retrieve
 
 WORK = gemini.ROOT / ".ris" / "eval"  # its own index, so the user's is left alone
@@ -85,8 +87,18 @@ def _replies(start: int) -> list[dict]:
     return [value for _, value, _, _ in gemini.LOG[start:] if "data" in value]
 
 
+def _resume_folder(labels: Path) -> Path:
+    path = labels / "config.json"
+    try:
+        return labels / json.loads(path.read_text(encoding="utf-8-sig"))["resumes"]
+    except (OSError, ValueError, LookupError, TypeError):
+        raise ValueError(f'{path} is missing or invalid: it must contain {{"resumes": "<folder of resume files, '
+                         'relative to the labels folder>"}') from None
+
+
 def _human_reviewed(labels: Path) -> dict:
-    text = (labels / "PROVENANCE.md").read_text(encoding="utf-8")
+    path = labels / "PROVENANCE.md"
+    text = path.read_text(encoding="utf-8") if path.is_file() else ""
     out = {}
     for section in re.split(r"^## ", text, flags=re.M)[1:]:
         if m := re.search(r"human_reviewed:\s*(true|false)", section):
@@ -95,7 +107,8 @@ def _human_reviewed(labels: Path) -> dict:
 
 
 def _evaluate(labels: Path) -> dict:
-    folder = labels / json.loads((labels / "config.json").read_text(encoding="utf-8"))["resumes"]
+    folder = _resume_folder(labels)
+    human_reviewed = _human_reviewed(labels)
     ie_bytes, qa_bytes = (labels / "ie_gold.json").read_bytes(), (labels / "qa_gold.jsonl").read_bytes()
     ie = json.loads(ie_bytes)
     qa = [json.loads(line) for line in qa_bytes.decode("utf-8-sig").split("\n") if line.strip()]
@@ -110,20 +123,37 @@ def _evaluate(labels: Path) -> dict:
     shutil.rmtree(extract.STORE, ignore_errors=True)
 
     missing, items, predicted, kinds, quotes, extraction_calls = [], [], {}, {}, [], []
+    failed = {}
     for resume_id, path in resumes:
         start = len(gemini.LOG)
-        result = _try(missing, f"extraction of {resume_id}",
-                      lambda: extract.extract(resume_id, path, fallback=False))
+        kinds[resume_id] = "image" if path.suffix.lower() != ".pdf" else "unreadable"
+        try:
+            kinds[resume_id] = _kind(path, docs.load_pages(path))
+            if kinds[resume_id] == "image":
+                with Image.open(path) as image:
+                    image.load()  # a broken file must fail here, not at the API
+            result = _try(missing, f"extraction of {resume_id}",
+                          lambda: extract.extract(resume_id, path, fallback=False))
+        except gemini.ApiError:
+            raise
+        except Exception as e:  # scored as all misses and listed in the report
+            extract._report(resume_id, e)
+            failed[resume_id] = " ".join(f"{type(e).__name__}: {e}".replace(str(path), path.name).split())[:200]
+            result = None
+        replies = _replies(start)
+        if replies:
+            extraction_calls.append(replies)
         if not result:
             continue
         data, pages = result
-        predicted[resume_id], kinds[resume_id] = data, _kind(path, pages)
+        predicted[resume_id] = data
         items.append((data | {"resume_id": resume_id}, pages))
-        extraction_calls.append(_replies(start))
-        for reply in extraction_calls[-1]:
+        for reply in replies:
             quotes += [_found(item["quote"], item["page"], pages) for value in reply["data"].values()
                        if isinstance(value, list) for item in value if isinstance(item, dict) and "quote" in item]
     _stop_if(missing)
+    if not items:
+        raise ValueError(f"no resume in {folder} could be read")
     index = WORK / "index"
     _try(missing, "embeddings of the resume passages", lambda: retrieve.build_index(items, index, strict=True))
     _stop_if(missing)
@@ -159,9 +189,9 @@ def _evaluate(labels: Path) -> dict:
                 "by_file_type": {k: score(of_kind(k)) for k in file_types}}
 
     ie_parts = parts(lambda gold: metrics.score_ie(gold, predicted),
-                     lambda s: {i: g for i, g in ie.items() if s in (None, g["split"])},
+                     lambda s: {i: g for i, g in ie.items() if s in (None, g.get("split"))},
                      lambda k: {i: g for i, g in ie.items() if kinds[i] == k})
-    of_split = lambda s: [q for q in qa if s in (None, q["split"])]
+    of_split = lambda s: [q for q in qa if s in (None, q.get("split"))]
     of_kind = lambda k: [q for q in qa if any(kinds[s["resume_id"]] == k for s in q.get("sources") or [])]
     qa_parts = parts(lambda gold: metrics.score_qa(gold, answers, names), of_split, of_kind)
     for part in [qa_parts["dev"], qa_parts["test"], *qa_parts["by_file_type"].values()]:
@@ -192,8 +222,8 @@ def _evaluate(labels: Path) -> dict:
         "models": {"generate": sorted({r["model"] for r in replies}), "embed": embed_model},
         "labels": {"ie_gold.json": hashlib.sha256(ie_bytes).hexdigest(),
                    "qa_gold.jsonl": hashlib.sha256(qa_bytes).hexdigest()},
-        "human_reviewed": _human_reviewed(labels),
-        "resumes": {"n": len(resumes), "file_types": {k: list(kinds.values()).count(k) for k in file_types}},
+        "human_reviewed": human_reviewed,
+        "resumes": {"n": len(resumes), "file_types": {k: list(kinds.values()).count(k) for k in file_types}, "failed": failed},
     }
 
 
@@ -208,9 +238,15 @@ def run(labels: Path, output: Path, *, live: bool = False, record: bool = False)
         counts = {kind: {s: list(sources.values()).count((kind, s)) for s in ("recordings", "cache", "live")}
                   for kind in ("generate", "embed")}
         made = sum(c["live"] for c in counts.values())
-        report["run"] = {"date": date.today().isoformat(), "responses": counts}
+        today = date.today().isoformat()
+        meta = gemini.RECORDINGS / "meta.json"
         if record:
+            new = any(source != "recordings" for _, source in sources.values())
             gemini.record()
+            if new or not meta.is_file():
+                extract._write(meta, {"recorded_on": today})
+        recorded_on = json.loads(meta.read_text(encoding="utf-8"))["recorded_on"] if meta.is_file() else None
+        report["run"] = {"scored_on": today, "recorded_on": recorded_on, "responses": counts}
         output.parent.mkdir(parents=True, exist_ok=True)
         extract._write(output, report)
     finally:
