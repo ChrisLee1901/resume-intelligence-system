@@ -17,7 +17,7 @@ RenderCV's Typst package imports one function from the `fontawesome` Typst packa
 |---|---|---|
 | Libertinus Serif (ships with `typst`) | p02, p24 | SIL Open Font License 1.1 |
 | New Computer Modern (ships with `typst`) | p05, p12 | GUST Font License |
-| Arial, Calibri, Cambria, Consolas, Segoe UI, Times New Roman, Trebuchet MS, Verdana (installed with Windows) | the rest | Proprietary Microsoft fonts, embedded as subsets in documents made on a licensed Windows machine; the font files are not in this repository |
+| Arial, Calibri, Cambria, Consolas, Segoe UI, Segoe UI Variable, Times New Roman, Trebuchet MS, Verdana (installed with Windows) | the rest | Proprietary Microsoft fonts, embedded as subsets, which the embedding flag of the files checked (fsType 8) permits; the font files are not in this repository |
 
 Because of the Windows fonts, `make_resumes.py` has to run on Windows to reproduce the same layouts.
 
