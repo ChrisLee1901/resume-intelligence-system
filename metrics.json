@@ -4152,8 +4152,8 @@
     "qa_gold.jsonl": "d6ddc4c8dfe3d9c439980269bf2e4155097b97285973af795bcb35265a887e4a"
   },
   "human_reviewed": {
-    "ie_gold.json": false,
-    "qa_gold.jsonl": false
+    "ie_gold.json": true,
+    "qa_gold.jsonl": true
   },
   "resumes": {
     "n": 25,
@@ -4169,9 +4169,9 @@
     "recorded_on": "2026-12-30",
     "responses": {
       "generate": {
-        "recordings": 57,
-        "cache": 124,
-        "live": 67
+        "recordings": 248,
+        "cache": 0,
+        "live": 0
       },
       "embed": {
         "recordings": 205,
