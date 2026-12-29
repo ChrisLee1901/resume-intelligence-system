@@ -1,5 +1,7 @@
 """Task 2: the question set under other retrieval and answering settings, compared with a plain baseline."""
-from ris import metrics
+from ris import answer, metrics, retrieve
+
+REPEAT = "shipped_run1"  # optional: it only measures variance, so it runs last and may be left out
 
 _BASELINE = dict(hybrid=False, mode="global", k=10, verdicts_first=False)
 _SHIPPED = dict(hybrid=True, mode="per_resume", k=8, verdicts_first=True)  # the defaults of answer.answer
@@ -16,7 +18,8 @@ CONFIGS = {
 DIFFERS = {
     "baseline": "BM25 ranking, the 10 best passages of all resumes, answer written before the per-resume verdicts.",
     "hybrid": "Baseline, but the ranking fuses BM25 with embedding similarity.",
-    "per_resume": "Baseline, but the 3 best passages of every resume instead of the 10 best overall.",
+    "per_resume": "Baseline, but from every resume its opening passage and its 2 best others, instead of the 10 "
+                  "best overall.",
     "verdict": "Baseline, but the response schema has the per-resume verdicts before the answer. The prompt is the "
                "same.",
     "shipped": "What `ask` does. Against baseline: hybrid ranking, up to 8 passages of every resume, verdicts "
@@ -30,8 +33,9 @@ DEFINITIONS = {
     "recall@5": "As above, on the ranking before selection; non-list and list questions separately.",
     "outcome": "Per question: list_f1 for list questions, otherwise 1 for a correct answer or a correct refusal and "
                "0 if not. 'changed' lists [baseline outcome, this outcome] where they differ.",
-    "settings": "All settings also send every passage of a resume whose candidate is named in the question, add the "
-                "job description to job questions, and repeat a request that left out needed verdicts.",
+    "settings": "All settings also send every passage of a resume whose candidate is named in the question, put the "
+                "job description in every prompt (only for job questions is it also part of the search query), and "
+                "repeat a request that left out needed verdicts.",
 }
 
 
@@ -53,6 +57,33 @@ def _context_recall(gold: list[dict], sent: dict) -> float | None:
         if q["answerable"] and sources:
             shares.append(len(sources & set(sent[q["id"]])) / len(sources))
     return sum(shares) / len(shares) if shares else None
+
+
+def retrieval_facts(gold: list[dict], folder, shipped_sent: dict) -> dict:
+    """The baseline's retrieval, computed without any model answer. shipped_sent: {question id: passages sent}."""
+    index = retrieve.load(folder)
+    ranked, sent = {}, {}
+    for q in gold:
+        order = retrieve.rank(answer.query_of(q["question"]), folder, hybrid=False)
+        ranked[q["id"]] = [(c.resume_id, c.page) for c in order]
+        sent[q["id"]] = [(c.resume_id, c.page) for c in answer.passages(
+            q["question"], order, index["resumes"], mode=_BASELINE["mode"], k=_BASELINE["k"])]
+    counts = [len(shipped_sent[q["id"]]) for q in gold if q["answerable"]]
+
+    def split(questions):
+        found = metrics.score_retrieval(questions, ranked)
+        lists = [q for q in questions if q.get("type") == "list"]
+        # distinct source pages per list question: the first 5 pages cannot hold more than 5 of them
+        sizes = [len({(s["resume_id"], s["page"]) for s in q["sources"]}) for q in lists
+                 if q["answerable"] and q.get("sources")]
+        return {"recall@5": found["recall@5"]["value"], "list_recall@5": found["list"]["recall@5"]["value"],
+                "list_recall@5_ceiling": sum(min(5, n) / n for n in sizes) / len(sizes) if sizes else None,
+                "context_recall": _context_recall([q for q in questions if q.get("type") != "list"], sent),
+                "list_context_recall": _context_recall(lists, sent)}
+
+    return {"passages_total": len(index["chunks"]),
+            "shipped_passages_sent": {"min": min(counts), "max": max(counts)} if counts else None,
+            "baseline": {s: split([q for q in gold if s in ("all", q.get("split"))]) for s in ("all", "dev", "test")}}
 
 
 def _scores(gold: list[dict], result: dict, names: dict) -> dict:

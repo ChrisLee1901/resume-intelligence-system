@@ -112,6 +112,13 @@ def query_of(text: str) -> str:
     return f"{text}\n{jd}" if jd and JOB.search(docs.norm(text)) else text
 
 
+def passages(text: str, ranked: list[retrieve.Chunk], resumes: dict, *, mode: str, k: int) -> list[retrieve.Chunk]:
+    """What the prompt shows: the selection, plus every passage of a candidate named in the question."""
+    named = _named(text, resumes)[0]
+    chunks = retrieve.select(ranked, mode=mode, k=k)
+    return chunks + [c for c in ranked if c.resume_id in named and c not in chunks]
+
+
 def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "per_resume", k: int = 8,
            verdicts_first: bool = True, run: int = 0, fallback: bool = True, strict: bool = False,
            quotes: list | None = None, sent: list | None = None) -> dict:
@@ -127,8 +134,7 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
     named, rest = _named(text, resumes)
     jd = JD.read_text(encoding="utf-8-sig") if JD.is_file() else ""
     ranked = retrieve.rank(query_of(text), folder, hybrid=hybrid, strict=strict)
-    chunks = retrieve.select(ranked, mode=mode, k=k)
-    chunks += [c for c in ranked if c.resume_id in named and c not in chunks]
+    chunks = passages(text, ranked, resumes, mode=mode, k=k)
     if sent is not None:
         sent += [(c.resume_id, c.page) for c in chunks]
     schema = SCHEMA if verdicts_first else ANSWER_FIRST
