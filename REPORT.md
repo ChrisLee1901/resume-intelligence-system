@@ -23,7 +23,7 @@ Extraction and answers use `gemini-3.5-flash-lite`; embeddings use `gemini-embed
 | A verdict per resume before the answer | The model looks at each candidate before it names any. |
 | Code builds the citations | A quote is kept only if it is found in that resume, and is replaced by the page's own words. On a scan it is compared with the model's transcription. |
 
-Section 5 tests the ranking, selection and verdict choices one at a time. With 25 short resumes, the per-resume rule
+With 25 short resumes, the per-resume rule
 sends 150 to 156 of the 173 passages with every answerable question, so the ranker decides little at this size.
 
 **Cost and latency.** Costs are token counts times the paid list prices, not a bill. 25 resumes (25 calls) cost USD
@@ -38,27 +38,25 @@ English and 4 in Vietnamese. There are 13 text PDFs, 6 image-only PDFs and 6 JPG
 multi-column and designed layouts. Scans and photos are simulated in code (skew, blur, noise, shadow, compression).
 Sources and licences are in `data/ATTRIBUTION.md`.
 
-**Extraction labels** cover 14 resumes: 8 dev, 6 test. Extraction labels were drafted by one AI pass, repeated
-independently by a second, and disagreements were resolved by a third; the author then reviewed them. The first
-two passes agreed on all 530 units, so there was nothing to resolve. Both used the same kind of model and guide, and
+**Extraction labels** cover 14 resumes: 8 dev, 6 test. Two independent AI passes labelled them and a third
+checked them; the author then reviewed them. The first two passes agreed on all 530 units. Both used the same kind of model and guide, and
 were kept apart by instructions only, so this shows consistency, not accuracy. The third pass checked the labels
 against the pages and changed 18 project descriptions, where both had included the printed technology line.
 
-**Extra set.** Four more resumes (p26 to p29) are scored for extraction only, apart from the 14 above. They are simple
-one-page text PDFs; one AI agent wrote both the people and the labels, so they were not labelled blind, and the author
-then reviewed them. No question or retrieval score includes them.
+**Extra set.** Four simple one-page text PDFs (p26 to p29), written and labelled (not blind) by one AI agent and
+reviewed by the author, are scored for extraction only, separately. They are not part of QA.
 
 **Question labels** cover 32 questions, split evenly into dev and test: 8 on one candidate, 8 lists, 4 comparisons, 4
 on the job description and 8 unanswerable. One AI agent wrote them and a second checked them; the author then reviewed them
 (`labels/PROVENANCE.md`).
 
 **Use of the splits.** Prompts and settings were tuned on dev only (`docs/tuning.md`). One leak into the prompt was found: an example
-in the extraction prompt was a label value from a test resume. It was replaced before the final evaluation. A second test value was in the label guide only, never in the prompt.
+in the extraction prompt was a label value from a test resume. It was replaced before the final evaluation. A second one was in the label guide only.
 
 ## 3. How the metrics are computed
 
-No LLM is used as a judge, so there was no judge to validate by hand and no such hand check was done. Every score is a
-rule in `ris/metrics.py`. Full definitions are in `metrics.json`.
+No LLM is used as a judge, so no judge was validated by hand. Every score is a rule in
+`ris/metrics.py`. Definitions are in `metrics.json`.
 
 - **Extraction precision, recall, F1.** Each field value counts once; list entries are paired by their number of equal
   fields. *Strict* needs equal text after normalising case, spaces, dashes, quotes and bullets; separators in degrees
@@ -70,11 +68,9 @@ rule in `ris/metrics.py`. Full definitions are in `metrics.json`.
 - **Answer accuracy** (non-list questions). The answer must contain a string from every accepted group and no rejected
   string. A refusal is wrong.
 - **List precision, recall, F1.** Predicted people are those cited or named in full, compared with the expected set.
-- **Citation precision** is the share of cited pages that are labelled sources, whatever the quote says (error 7).
-- **Citation recall** is the share of source resumes with at least one correct page
-  cited.
-- **Correct refusal** is the share of unanswerable questions declined; **false refusal** is the same for answerable
-  ones.
+- **Citation precision** is the share of cited pages that are labelled sources, whatever the quote says (error 7);
+  **citation recall** is the share of source resumes with at least one correct page cited.
+- **Correct refusal** is the share of unanswerable questions declined; **false refusal**, of answerable ones.
 - **Intervals** are 95% percentile bootstraps (1,000 resamples) over resumes or questions. [1.00, 1.00] only means no
   error in that sample.
 
@@ -94,9 +90,8 @@ rule in `ris/metrics.py`. Full definitions are in `metrics.json`.
 Seven of 527 values are wrong under strict matching. The fields below 1.000 are project description (0.900),
 experience description (0.943), school (0.944), certification issuer (0.957) and job end date (0.971).
 
-On the extra set (4 resumes, 112 values): strict micro F1 0.991 [0.975, 1.000], strict macro 0.986 [0.944, 1.000],
-relaxed micro 1.000 [1.000, 1.000]. One value is wrong: a project description that keeps its tools line. These pages are easy, so
-this adds little evidence.
+**Extra set** (4 resumes, 112 values): strict micro 0.991 [0.975, 1.000], strict macro 0.986 [0.944, 1.000], relaxed micro
+1.000 [1.000, 1.000]. One project description keeps its tools line. These pages are easy, so this adds little evidence.
 
 **Retrieval** (ranking only, before passages are selected; some lists have more than 5 source pages, so list Recall@5
 cannot exceed 0.88)
@@ -143,8 +138,7 @@ of answering all 32 questions and *s* the mean seconds per question.
 | *Shipped, repeated* | *none (run-to-run noise)* | 1.00 | 0.94 | 0.88/0.00 | 1.00/0.98 | 0.221 | 4.4 |
 
 One question moves list F1 or refusal by up to 0.13 and accuracy by 0.06, so a difference of one question is not
-evidence. Latency is noisy: the same shipped requests took 2.5 s and 4.4 s on average in two runs, so it does not rank
-the rows.
+evidence. Latency does not rank the rows: the same shipped requests took 2.5 s and 4.4 s in two runs.
 
 - **Hybrid helped lists.** Four became complete because passages that BM25 left out reached the prompt. The limit of
   10 stays: a list of 12 people did not improve. It lost one person on q13 and one correct refusal (q25).
@@ -160,12 +154,11 @@ the rows.
 
 We kept shipped. On dev, verdict first ties with it on the sum of question outcomes (14.0 of 16, computed), and we
 preferred complete lists. All passages scored 15.0, one question more; it stays a reference only, because the task asks for retrieval and its prompt grows with every resume. That criterion was chosen after seeing the results, and the prompt had been tuned with
-shipped's settings, which favours it. Per-question changes are in `docs/experiments.md`.
+shipped's settings, which favours it. Details: `docs/experiments.md`.
 
 ## 6. Error analysis
 
-Selected errors; more in `docs/errors.md`. Test errors were read after the system was frozen and led to no change. The
-fixes are untested proposals.
+More in `docs/errors.md`. Test errors were read after the system was frozen and changed nothing. Fixes are untested.
 
 | # | Where | What happened | Cause | Possible fix |
 |---|---|---|---|---|
@@ -182,14 +175,13 @@ present, not that it is missing. Retrieval caused none of the three failed quest
 
 ## 7. Limitations
 
-- **Labels.** AI drafted all labels and questions; one person, the author, reviewed them afterwards and changed none. A mistake shared with the drafts can still go unnoticed.
+- **Labels.** AI drafted all labels and questions; one person, the author, reviewed them; none of the original labels changed.
 - **String scoring.** A correct answer in unexpected words can fail, and a wrong one that contains the expected
   strings can pass.
 - **Synthetic, easy data.** 19 of 25 resumes come from one Typst source file with 13 designs; the other 6 use RenderCV
-  themes. Scans and photos are simulated. Real resumes and camera images are messier, so expect lower scores on them.
-- **Small test split.** It has 6 resumes and 16 questions, of which 4 are lists and 4 unanswerable. One error moves a
-  score by several points.
+  themes. Expect lower scores on real resumes, scans and photos.
+- **Small test split** (6 resumes, 16 questions): one error moves a score by several points.
 - **Extra names are not penalised** in answers to job-description questions.
 - **Run-to-run variation.** Shipped was asked twice and q12 changed (F1 0.67, then 1.00); everything else ran once.
-  The intervals cover the choice of questions and resumes, not this variation.
-- **Scale.** Tried on 25 resumes only; prompt size and cost per question grow with the pool.
+  The intervals do not cover this.
+- **Scale.** QA was tried on 25 resumes only; prompt size and cost per question grow with the pool.
