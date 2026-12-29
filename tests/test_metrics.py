@@ -114,3 +114,19 @@ def test_no_citations_and_refusals():
     assert out["correct_refusal"]["value"] == 0.5 and out["correct_refusal"]["n"] == 2
     assert out["false_refusal"]["value"] == 0.5 and out["false_refusal"]["n"] == 2
     assert out["n"] == 4 and METRICS["correct_refusal"]
+
+
+def test_curly_quotes_and_degree_separators_are_equivalent():
+    def degree(value, major="x"):
+        school = {"institution": major, "degree": value, "start_date": None, "end_date": None}
+        return resume(education=[school])
+
+    def f1(gold, pred, field="education.degree"):
+        return ie(gold, pred)["strict"]["fields"][field]["f1"]
+
+    for other in ("BSc in Statistics", "BSc, Statistics", "BSc - Statistics", "BSc \u2013 Statistics"):
+        assert f1(degree("BSc \u00b7 Statistics"), degree(other)) == 1, other
+    assert f1(degree("BSc \u00b7 Statistics"), degree("BSc Statistics")) == 0
+    # other fields keep their separators
+    assert f1(degree("a", "Uni, Hanoi"), degree("a", "Uni in Hanoi"), "education.institution") == 0
+    assert f1(resume(name="O\u2019Brien \u201cBo\u201d"), resume(name="O'Brien \"Bo\""), "name") == 1

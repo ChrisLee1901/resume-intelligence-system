@@ -23,7 +23,8 @@ METRICS = {
     "f1": "Harmonic mean of precision and recall.",
     "micro": "Precision, recall and F1 over the counts of all fields pooled together.",
     "macro": "Unweighted mean of the per-field precision, recall and F1, over fields that have any value.",
-    "strict": "Values are equal after Unicode, case, whitespace and dash normalization. List entries are "
+    "strict": "Values are equal after Unicode, case, whitespace, dash and curly-quote normalization; in "
+              "education degree the separators ' · ', ' in ', ',' and ' - ' are equivalent. List entries are "
               "paired by their number of equal fields, in any order; a missing value on both sides scores nothing.",
     "relaxed": "As strict, but text values also match at character similarity 0.8 or more; "
                "dates, email and phone stay strict.",
@@ -48,8 +49,11 @@ METRICS = {
 }
 
 
-def _norm(value) -> str | None:
-    text = re.sub(r" ?- ?", "-", norm(str(value))) if value is not None else ""
+def _norm(value, *, degree: bool = False) -> str | None:
+    text = norm(str(value)) if value is not None else ""
+    if degree:  # "BSc · Statistics" as printed is "BSc in Statistics" as read
+        text = re.sub(r" · | in | - | ?, ?", ", ", text)
+    text = re.sub(r" ?- ?", "-", text)
     return text or None
 
 
@@ -67,7 +71,7 @@ def _entries(data: dict, section: str) -> list[dict]:
     if section == "skills":
         entries = [{"skills": _norm(s)} for s in items]
     else:
-        entries = [{f"{section}.{f}": _norm(e.get(f)) for f in LISTS[section]} for e in items]
+        entries = [{f"{section}.{f}": _norm(e.get(f), degree=f == "degree") for f in LISTS[section]} for e in items]
     return sorted(entries, key=lambda e: json.dumps(e, sort_keys=True))
 
 
