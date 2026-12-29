@@ -6,8 +6,9 @@ tokens, costs and times are in `metrics.json` under `experiments` and are reprod
 ## Weakest point of the baseline
 
 Baseline: BM25 ranking, the 10 best passages of all resumes (plus every passage of a candidate named in the
-question), answer written before the verdicts. Written before any other configuration was run. These numbers need no
-model answer: they come from the ranking and the passage selection over the 24 answerable questions.
+question), answer written before the verdicts. Written before any other experiment configuration was run; `shipped` had
+already been scored in Phase 4. These numbers need no model answer: they come from the ranking and the passage
+selection over the 24 answerable questions.
 
 List questions are where retrieval fails:
 
@@ -28,7 +29,7 @@ questions 0.81. On dev alone the two are equal (0.75 and 0.75); the gap comes fr
 ## Before and after
 
 `hybrid`, `per_resume` and `verdict` each change one thing in `baseline`: the ranking (BM25 plus embeddings), the
-selection (3 passages from every resume instead of the 10 best), and the reply order (a verdict per resume before the
+selection (from every resume its opening passage and its 2 best others, instead of the 10 best overall), and the reply order (a verdict per resume before the
 answer; same prompt). `shipped` is what `ask` does: hybrid ranking, up to 8 passages per resume, verdicts first.
 `all_pages` is shipped without a retrieval filter, for reference. `shipped_run1` is shipped asked a second time.
 
@@ -46,6 +47,19 @@ Scores are "all / dev". Tokens and USD are for all 32 questions; seconds are per
 
 One question moves list F1 by up to 0.13 on all and 0.25 on dev, accuracy by 0.06 and 0.13, and refusal by 0.13 and
 0.25. USD covers the answer requests at the paid price, not embeddings (205 texts, 0.005 USD in total, estimated).
+The seven rows together are 225 calls and 0.96 USD, of which `shipped` alone is 32 calls and 0.22 USD. Two calls are
+shared by two configurations and counted in both, so 223 were made.
+
+What `run.py eval` costs with nothing recorded (`--live`), extraction included and embeddings not:
+
+| | Generate calls | USD |
+|---|---|---|
+| Task 1 only: 25 extractions and `shipped` | 57 | 0.32 |
+| With all experiments, as `eval` runs | 248 | 1.06 |
+
+`eval` asks `shipped` first. If another configuration then fails with an API error, it warns and writes the Task 1
+scores without the `experiments` section. Replaying the recordings makes no calls and costs nothing.
+
 Do not rank the configurations by latency: the same shipped requests took 2.5 s and 4.4 s on average in two runs.
 
 ## Questions whose result changed against the baseline
@@ -85,7 +99,7 @@ as hypotheses.
   q10, q11 and q15 either.
 - **Cost of the wider prompt (verified):** each of those three gets one wrong person. On q11 the quote is about MISA, not
   SAP; on q15 it is "Igbo: Conversational", for Spanish; on q10 the answer names someone its own verdicts do not match.
-- **3 passages are too few (verified):** on q16 the certification passages of three of the five people are missing.
+- **The opening passage and 2 others are too few (verified):** on q16 the certification passages of three of the five people are missing.
   Context recall does not show this, because it counts pages, not passages.
 - **Refusals got worse (verified):** q29 answers "650 điểm TOEIC" (a TOEIC score of 650) from the line "IELTS 6.5"; q31
   turns "a team of 11 engineers" into eleven direct reports. Hypothesis: answering first, over many resumes, leaves
@@ -115,7 +129,7 @@ as hypotheses.
 - **Cost:** 6.5 times the baseline's input tokens and 4.5 times its cost, 0.0068 USD per question.
 - **Attribution is not possible.** Shipped sends 150 to 156 of the 173 passages on answerable questions, so its context
   recall of 1.00 comes mostly from sending nearly everything, not from ranking well. It is also not the sum of the
-  single changes: `per_resume` sends 3 passages per resume, shipped 8.
+  single changes: `per_resume` sends the opening passage and 2 others per resume, shipped up to 8.
 - **No evidence that retrieval helps at this size.** `all_pages` has the same list F1 and accuracy, gets q31 right as
   well, and costs 3% more. What the filter saves here is 8% of the input tokens.
 
@@ -135,7 +149,9 @@ between two configurations is not evidence. The other configurations were run on
 
 ## Decision: the default stays `shipped`
 
-The rule is to change the default if another retrieval configuration beats shipped on dev. None does overall:
+The rule, set before the runs, is to change the default if another retrieval configuration is better than shipped on
+dev. It named no metric. The sum of outcomes below and the tie-break after it were chosen after seeing the results, so
+this is a judgement, not a test passed. By that sum none is better:
 
 | Dev | List F1 (4 questions) | Accuracy (8) | Correct refusal (4) | Sum of outcomes (of 16) |
 |---|---|---|---|---|

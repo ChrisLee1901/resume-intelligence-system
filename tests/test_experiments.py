@@ -77,15 +77,41 @@ def test_the_repeat_run_may_fail(world, response):  # noqa: F811
     assert not world.requests and again["experiments"] == report["experiments"]
 
 
-def test_a_failed_question_does_not_stop_the_others(world):  # noqa: F811
-    bad = lambda b: is_answer(b) and list(b["generationConfig"]["responseFormat"]["text"]["schema"]["properties"])[1] \
-        == "answerable"  # the answer-first configs
-    fails_on(world, bad, httpx.Response(400, text="bad"))
-    with pytest.raises(gemini.ApiError, match=r"q1 \(baseline\), question q1 \(hybrid\), question q1 \(per_resume\)"):
+def answer_first(body):
+    return is_answer(body) and list(
+        body["generationConfig"]["responseFormat"]["text"]["schema"]["properties"])[1] == "answerable"
+
+
+@pytest.mark.parametrize("response, named", [
+    (httpx.Response(429, text="PerDay"), "daily quota"),
+    (httpx.Response(400, text="bad"), "q1 (baseline), question q1 (hybrid), question q1 (per_resume)")])
+def test_a_failed_experiment_keeps_the_task_1_scores(world, capsys, response, named):  # noqa: F811
+    whole = world.run()
+    for path in (world.path / "cache").iterdir():
+        path.unlink()
+    fails_on(world, answer_first, response)
+    report = world.run(record=True)
+    err = capsys.readouterr().err
+    assert "warning: experiments left out" in err and named in err
+    assert "experiments" not in report
+    for part in set(whole) - {"experiments", "run"}:
+        assert report[part] == whole[part], part
+
+    # and the recordings replay to the same report, still without the experiments
+    for path in (world.path / "cache").iterdir():
+        path.unlink()
+    world.cfg["GEMINI_API_KEY"] = ""
+    world.requests.clear()
+    again = world.run()
+    assert not world.requests and "experiments" not in again and again["scores"] == report["scores"]
+    assert "question q1 (baseline)" in capsys.readouterr().err
+
+
+def test_a_failed_shipped_question_writes_nothing(world):  # noqa: F811
+    fails_on(world, is_answer, httpx.Response(400, text="bad"))
+    with pytest.raises(gemini.ApiError, match=r"q1 \(shipped\)"):
         world.run(record=True)
     assert not (world.path / "metrics.json").exists() and not (world.path / "recordings").exists()
-    answered = [json.loads(r.content) for r in world.requests if r.url.path.endswith("generateContent")]
-    assert any(is_answer(b) and not bad(b) for b in answered)  # verdicts-first configs still ran
 
 
 def test_retrieval_facts(world):  # noqa: F811

@@ -69,8 +69,9 @@ label was found among the failing items; the labels of passing items were not ch
 - **Stage:** refusal.
 - **Cause (verified):** the model contradicts itself: the text refuses, the flag does not. Code trusts the flag.
 - **Hypothesis:** the flag is written after the verdicts, and a matching verdict with a related quote (the team of 11)
-  pulls it to true. The same error appeared in one of the earlier dev rounds and not in others, and again in
-  `shipped_run1`.
+  pulls it to true. The same error appeared in one of the earlier dev rounds and not in others. In
+  `shipped_run1` the flag is wrong again, but the text is not a refusal: it says that he "did not report having direct
+  reports" and "worked with a team of 11 engineers", which the resume does not support as an answer.
 - **Possible fix:** a second, short check when the answer text says the fact is not stated, or a required field that
   holds the exact fact asked for and may be null.
 

@@ -188,23 +188,34 @@ def _evaluate(labels: Path) -> dict:
                 calls.append(_replies(start))
         return got | {"calls": calls}
 
-    def check() -> None:
-        _stop_if(missing)
-        if failed_questions:
-            raise gemini.ApiError(f"no answer for: {', '.join(failed_questions)}. No scores written; "
-                                  "the responses received are cached, so run the same command again.")
+    results["shipped"] = ask_all("shipped", experiments.CONFIGS["shipped"])
+    _stop_if(missing)
+    if failed_questions:
+        raise gemini.ApiError(f"no answer for: {', '.join(failed_questions)}. No scores written; "
+                              "the responses received are cached, so run the same command again.")
 
-    for name, options in experiments.CONFIGS.items():
-        if name != experiments.REPEAT:
-            results[name] = ask_all(name, options)
-    check()
-    if options := experiments.CONFIGS.get(experiments.REPEAT):
+    # the experiments are a bonus: an API problem in them must not cost the scores of the system itself
+    start, problem = len(gemini.LOG), None
+    try:
+        for name, options in experiments.CONFIGS.items():
+            if name not in ("shipped", experiments.REPEAT):
+                results[name] = ask_all(name, options)
+        if missing or failed_questions:
+            problem = f"no answer for: {', '.join(missing + failed_questions)}"
+    except gemini.ApiError as e:
+        problem = e
+    if problem:
+        del gemini.LOG[start:]  # incomplete experiments are neither scored nor recorded
+        results = {"shipped": results["shipped"]}
+        print(f"warning: experiments left out, the other scores are complete: {problem}", file=sys.stderr)
+    elif options := experiments.CONFIGS.get(experiments.REPEAT):
         start = len(gemini.LOG)
         try:
             results[experiments.REPEAT] = ask_all(experiments.REPEAT, options)
         except gemini.ApiError as e:  # DailyQuota too: the other results are complete
             del gemini.LOG[start:]  # half a repeat is neither scored nor recorded
             print(f"warning: {experiments.REPEAT} left out, so no variance is reported: {e}", file=sys.stderr)
+    results = {name: results[name] for name in experiments.CONFIGS if name in results}  # report order
     answers, ranked, qa_calls = (results["shipped"][k] for k in ("answers", "ranked", "calls"))
     for got in results.values():
         got["usage"] = _usage(got.pop("calls"))
@@ -238,7 +249,7 @@ def _evaluate(labels: Path) -> dict:
             "quote_match": {"extraction": _rate(quotes),
                             "qa": _rate([_found(quote, page, pages_of[i]) for i, page, quote in raw])},
         },
-        "experiments": experiments.report(qa, results, names),
+        **({} if problem else {"experiments": experiments.report(qa, results, names)}),
         "retrieval_facts": experiments.retrieval_facts(qa, index, results["shipped"]["sent"]),
         "definitions": DEFINITIONS,
         "usage": {
