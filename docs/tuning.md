@@ -42,6 +42,31 @@ city still appended to one school, one wrong end year and one dropped word on a 
 - One "mentions anywhere" list misses one candidate of twelve.
 - List answers cite one page per candidate even when the evidence is also on a second page.
 
+## After code review (live re-run)
+
+Changes: a location is dropped from a company or school name only if it is not part of the official name; calculating
+from stated dates or numbers and comparing on stated facts is allowed; a person named in the question without a
+verdict triggers the retry; the context budget is also capped at 3/4 of `RIS_TPM`; `index` still writes a BM25-only
+index when embedding fails.
+
+| Run | Strict micro F1 | Strict macro F1 | Relaxed micro F1 |
+|---|---|---|---|
+| after review | 0.984 | 0.983 | 0.997 |
+
+| Run | Answer acc. | List P / R / F1 | Citation P / R | Correct / false refusal |
+|---|---|---|---|---|
+| after review | 0.875 | 1.000 / 1.000 / 1.000 | 1.000 / 0.958 | 0.75 / 0.00 |
+
+- One unanswerable question is answered "true" again, with a text saying the fact is not stated (round 0's error).
+- The job-description question with two expected candidates still names only one (now the other one).
+- Extraction still has 5 strict misses, not all the same: a school name is now misread on one scanned resume.
+- One resume failed the first `extract` run after five HTTP 503 replies; `index` and a second run extracted it.
+- These replace the round 3 numbers; model output varies between runs, so differences of one item mean little.
+
+**Disclosure:** the degree example in the extraction prompt and in `labels/LABEL_GUIDE.md` was a label value of a
+test resume, carried over from the guide into the prompt. It was replaced with a dev value before this re-run and
+before the final evaluation.
+
 ## Index without a prior `extract`
 
 After deleting `.ris/index` and `.ris/extracted`, `python run.py index --input data/resumes` indexed 25 of 25. The API
