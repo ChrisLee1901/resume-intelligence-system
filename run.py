@@ -37,6 +37,13 @@ def main() -> None:
             sys.exit(f"error: cannot read settings: {e}")
         if not cfg["GEMINI_API_KEY"]:
             sys.exit("error: GEMINI_API_KEY is not set. Copy .env.example to .env and put your key in it.")
+    if args.command == "extract":
+        from ris import extract  # heavy imports, not needed for --help
+
+        try:
+            sys.exit(1 if extract.extract_folder(args.input, args.output) else 0)
+        except OSError as e:
+            sys.exit(f"error: cannot write output: {e}")
     sys.exit(f"error: '{args.command}' is not implemented yet")
 
 
