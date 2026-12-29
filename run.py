@@ -22,6 +22,9 @@ def main() -> None:
         command = sub.add_parser(name)
         for flag, _check in flags:
             command.add_argument(flag, required=True, type=Path)
+        if name == "eval":
+            command.add_argument("--live", action="store_true", help="call the API even if a response is recorded")
+            command.add_argument("--record", action="store_true", help="copy the responses used into recordings/")
     args = parser.parse_args()
 
     flags, needs_key = COMMANDS[args.command]
@@ -30,7 +33,7 @@ def main() -> None:
         if check and not check(path):
             kind = "directory" if check is Path.is_dir else "file"
             sys.exit(f"error: {flag} {kind} not found: {path}")
-    if needs_key:
+    if needs_key or getattr(args, "live", False):
         try:
             cfg = config.load()
         except (OSError, ValueError) as e:
@@ -60,7 +63,13 @@ def main() -> None:
             sys.exit(1 if answer.answer_file(args.questions, args.output, retrieve.INDEX) else 0)
         except (OSError, ValueError) as e:
             sys.exit(f"error: cannot answer the questions: {e}")
-    sys.exit(f"error: '{args.command}' is not implemented yet")
+    if args.command == "eval":
+        from ris import evaluate, gemini
+
+        try:
+            evaluate.run(args.labels, args.output, live=args.live, record=args.record)
+        except (OSError, ValueError, LookupError, gemini.ApiError) as e:
+            sys.exit(f"error: cannot evaluate: {' '.join(str(e).split())}")
 
 
 if __name__ == "__main__":

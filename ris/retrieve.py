@@ -109,7 +109,7 @@ def _cosine(a: list[float], b: list[float]) -> float:
     return sum(x * y for x, y in zip(a, b)) / norms if norms else 0.0
 
 
-def build_index(items: list[tuple[dict, list[docs.Page]]], folder: Path) -> None:
+def build_index(items: list[tuple[dict, list[docs.Page]]], folder: Path, *, strict: bool = False) -> None:
     """Replace the index in `folder`. Each dict is the extracted resume plus its "resume_id"."""
     resumes, chunks = {}, []
     for data, pages in items:
@@ -122,6 +122,8 @@ def build_index(items: list[tuple[dict, list[docs.Page]]], folder: Path) -> None
     try:
         vectors = gemini.embed([c.search_text() for c in chunks])
     except gemini.ApiError as e:  # BM25 still works without vectors
+        if strict:  # eval must not score a BM25-only index as the shipped system
+            raise
         print(f"warning: embedding failed, index is BM25 only: {e}", file=sys.stderr)
         model, vectors = None, []
     folder.mkdir(parents=True, exist_ok=True)

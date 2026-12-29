@@ -106,19 +106,25 @@ def _cite(resume_id: str, pages: list[docs.Page], claimed: int, quote: str) -> d
     return {"resume_id": resume_id, "page": number, "quote": span}
 
 
+def query_of(text: str) -> str:
+    """What is searched for: a question about the job also searches for the job description."""
+    jd = JD.read_text(encoding="utf-8-sig") if JD.is_file() else ""
+    return f"{text}\n{jd}" if jd and JOB.search(docs.norm(text)) else text
+
+
 def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "per_resume", k: int = 8,
-           fallback: bool = True, strict: bool = False) -> dict:
+           fallback: bool = True, strict: bool = False, quotes: list | None = None) -> dict:
     """One answer line. Only the question's "id" and "question" are used.
 
-    fallback=False raises DailyQuota instead of switching models; strict=True raises if embedding fails.
+    fallback=False raises DailyQuota instead of switching models; strict=True raises if embedding or
+    the second request fails. quotes collects (resume_id, page, quote) as the model wrote them.
     """
     text = question["question"]
     index = retrieve.load(folder)
     resumes = index["resumes"]
     named, rest = _named(text, resumes)
     jd = JD.read_text(encoding="utf-8-sig") if JD.is_file() else ""
-    query = f"{text}\n{jd}" if jd and JOB.search(docs.norm(text)) else text
-    ranked = retrieve.rank(query, folder, hybrid=hybrid, strict=strict)
+    ranked = retrieve.rank(query_of(text), folder, hybrid=hybrid, strict=strict)
     chunks = retrieve.select(ranked, mode=mode, k=k)
     chunks += [c for c in ranked if c.resume_id in named and c not in chunks]
     ids = list(dict.fromkeys(c.resume_id for c in chunks))  # best resume first
@@ -142,7 +148,7 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
                              "Write a complete new reply with a verdict for every resume id.\n", fallback)
             verdicts |= verdicts_of(data)
         except gemini.ApiError as e:
-            if isinstance(e, gemini.DailyQuota) and not fallback:
+            if strict or (isinstance(e, gemini.DailyQuota) and not fallback):
                 raise
             print(f"warning: retry failed, keeping the first reply: {e}", file=sys.stderr)
 
@@ -165,6 +171,8 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
         return {"id": question["id"], "answer": reply, "citations": [], "answerable": False}
 
     citations = []
+    if quotes is not None:  # as the model wrote them, before any correction
+        quotes += [(i, e["page"], e["quote"]) for i in matches for e in verdicts[i]["evidence"][:3]]
     for cite in (c for i in matches for c in cites[i]):
         if cite not in citations:
             citations.append(cite)
