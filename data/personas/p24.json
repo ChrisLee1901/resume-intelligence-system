@@ -1,0 +1,271 @@
+{
+  "id": "p24",
+  "render": {
+    "language": "en",
+    "target_pages": 3,
+    "date_style": "MMMM YYYY"
+  },
+  "name": "Ingrid Solvemoen",
+  "headline": "Environmental Research Scientist",
+  "email": "ingrid.solvemoen@example.com",
+  "phone": "+1 907-555-0136",
+  "location": "Fairbanks, AK",
+  "website": "solvemoen.example.com",
+  "summary": "Environmental scientist studying how thawing permafrost changes rivers and drinking water. Fifteen years of field and laboratory research, with experience leading grants, supervising students and working with northern communities.",
+  "experience": [
+    {
+      "company": "Tanana Institute for Northern Research",
+      "title": "Senior Research Scientist",
+      "location": "Fairbanks, AK",
+      "start": "2019-09",
+      "end": "present",
+      "highlights": [
+        "Lead a group of seven studying water quality in 23 thawing river basins.",
+        "Principal investigator on three grants with a combined value of $4.1 million.",
+        "Built a sensor network of 64 stations that reports water temperature and turbidity every 15 minutes.",
+        "Process sensor data in Python and R and publish it as an open dataset each year.",
+        "Agree research plans with nine village councils and return results in plain language.",
+        "Manage a yearly budget of about $800,000, including field transport, laboratory time and staff.",
+        "Write the field safety plan and train every team member before the season starts.",
+        "Supervise two doctoral students and one laboratory technician.",
+        "Advise the state drinking water programme on seasonal sampling in small communities.",
+        "Cut sensor losses during spring ice break-up from 30% to 8% by redesigning the mounts.",
+        "Host a yearly open day where 200 school pupils test water samples."
+      ]
+    },
+    {
+      "company": "University of West Assiniboine",
+      "title": "Postdoctoral Fellow",
+      "location": "Winnipeg, MB",
+      "start": "2016-10",
+      "end": "2019-08",
+      "highlights": [
+        "Measured dissolved carbon in 31 lakes over three summers.",
+        "Developed a sampling method that halved laboratory cost per sample.",
+        "Supervised two master's students and four undergraduate field assistants.",
+        "Taught a graduate course in environmental statistics to 28 students.",
+        "Organised field camps for up to nine people in areas reached only by float plane.",
+        "Compared laboratory results with two partner universities to check measurement quality.",
+        "Built the sample archive that now holds 5,200 labelled bottles and filters.",
+        "Won a $45,000 equipment award for a portable carbon analyser."
+      ]
+    },
+    {
+      "company": "Kittiwake Environmental Services",
+      "title": "Environmental Consultant",
+      "location": "Anchorage, AK",
+      "start": "2010-06",
+      "end": "2011-08",
+      "highlights": [
+        "Collected soil and groundwater samples at 45 former fuel storage sites.",
+        "Wrote site assessment reports for state regulators.",
+        "Planned sampling trips with local pilots and boat operators.",
+        "Explained results to landowners in person and answered their questions about well safety.",
+        "Kept chain-of-custody records for 1,800 samples without a rejected batch."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Bramhall Institute of Science",
+      "degree": "PhD",
+      "field": "Environmental Science",
+      "location": "Cambridge, MA",
+      "start": "2011-09",
+      "end": "2016-08",
+      "grade": null,
+      "highlights": [
+        "Dissertation: Mercury movement in rivers fed by thawing permafrost",
+        "Awarded the Ellery Prize for best dissertation in earth sciences",
+        "Four summers of fieldwork on two river systems, 260 days in total",
+        "Teaching assistant for Hydrology and Environmental Chemistry",
+        "Travel scholarship for a five-month stay at a partner laboratory in Norway"
+      ]
+    },
+    {
+      "institution": "Chugach Coast University",
+      "degree": "BSc",
+      "field": "Chemistry",
+      "location": "Anchorage, AK",
+      "start": "2006-09",
+      "end": "2010-05",
+      "grade": "GPA 3.9/4.0",
+      "highlights": [
+        "Minor in Geography",
+        "Senior thesis on copper in urban streams",
+        "Laboratory assistant for general chemistry, 2008 to 2010"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Field and Laboratory",
+      "items": [
+        "Water sampling",
+        "Mass spectrometry",
+        "Sensor networks",
+        "Remote field safety"
+      ]
+    },
+    {
+      "group": "Analysis",
+      "items": [
+        "R",
+        "Python",
+        "QGIS",
+        "Bayesian statistics",
+        "Time series analysis"
+      ]
+    },
+    {
+      "group": "Research Leadership",
+      "items": [
+        "Grant writing",
+        "Student supervision",
+        "Community engagement"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Rivers in Transition",
+      "start": "2021-05",
+      "end": "present",
+      "technologies": [
+        "R",
+        "Python"
+      ],
+      "highlights": [
+        "Five-year study of 23 river basins, funded with $2.6 million.",
+        "Leads a team from four institutions and nine villages.",
+        "First two years of data show turbidity rising in 17 of the 23 basins.",
+        "Village residents are paid to maintain stations and collect winter samples.",
+        "Results are discussed at a yearly meeting before they are published."
+      ]
+    },
+    {
+      "name": "Safe Wells North",
+      "start": "2022-03",
+      "end": "2024-02",
+      "technologies": [
+        "QGIS"
+      ],
+      "highlights": [
+        "Tested 410 household wells for mercury and arsenic.",
+        "Found 37 wells above health limits and arranged filters for every affected home.",
+        "Trained 12 local residents to collect repeat samples each season.",
+        "Prepared a short illustrated guide to well testing in two languages."
+      ]
+    },
+    {
+      "name": "Lake Carbon Census",
+      "start": "2017-05",
+      "end": "2019-06",
+      "technologies": [
+        "R"
+      ],
+      "highlights": [
+        "Three-summer survey of dissolved carbon in 31 lakes.",
+        "The dataset has been reused in 14 later studies.",
+        "Showed that shallow lakes release most of their carbon within three weeks of ice melt."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Wilderness First Responder",
+      "issuer": "Northern Outdoor Medicine School",
+      "date": "2024-04"
+    },
+    {
+      "name": "Hazardous Waste Operations (HAZWOPER 40-Hour)",
+      "issuer": "Kittiwake Environmental Services",
+      "date": "2010-06"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Fluent"
+    },
+    {
+      "name": "Norwegian",
+      "level": "Native"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Selected Publications",
+      "items": [
+        "Solvemoen, I. and colleagues. Turbidity rise in thawing northern basins. Journal of Cold Region Waters, 2025.",
+        "Solvemoen, I. and Pellworm, A. Mercury in household wells of interior villages. Northern Health and Water, 2024.",
+        "Solvemoen, I. A cheaper way to sample dissolved carbon. Field Methods in Limnology, 2019.",
+        "Solvemoen, I. and Hask, R. Seasonal carbon in 31 prairie lakes. Journal of Cold Region Waters, 2018.",
+        "Solvemoen, I. Mercury pulses after bank collapse. Letters in River Science, 2016."
+      ]
+    },
+    {
+      "title": "Grants",
+      "items": [
+        "Rivers in Transition, Boreal Science Fund, $2.6 million, 2021",
+        "Safe Wells North, Northern Homes Trust, $900,000, 2022",
+        "Sensor Network Renewal, Boreal Science Fund, $600,000, 2024"
+      ]
+    },
+    {
+      "title": "Invited Talks",
+      "items": [
+        "What a muddy river tells us, Northern Waters Forum, 2025",
+        "Sharing results with villages first, Community Science Days, 2023",
+        "Counting carbon in small lakes, Prairie Limnology Seminar, 2018"
+      ]
+    },
+    {
+      "title": "Service",
+      "items": [
+        "Associate editor, Journal of Cold Region Waters, 2022 to present",
+        "Organiser, Tanana student research day, 2020 to present",
+        "Reviewer for four scientific journals"
+      ]
+    },
+    {
+      "title": "Students Supervised",
+      "items": [
+        "Two doctoral students in progress: sediment movement, and mercury in fish",
+        "Five master's students completed between 2018 and 2025",
+        "Eleven undergraduate field assistants, four of whom went on to graduate study"
+      ]
+    },
+    {
+      "title": "Teaching",
+      "items": [
+        "Environmental Statistics, graduate course, University of West Assiniboine, 2017 and 2018",
+        "Field Methods in Cold Regions, two-week summer school, Tanana Institute for Northern Research, 2021 to present",
+        "Reading Water Data, evening course for community members, 2023"
+      ]
+    },
+    {
+      "title": "Fieldwork",
+      "items": [
+        "Interior river basins, 23 sites, every June to September since 2021",
+        "Prairie lakes, 31 sites, summers of 2017 to 2019",
+        "Coastal groundwater, 45 sites, 2010 to 2011"
+      ]
+    },
+    {
+      "title": "Awards",
+      "items": [
+        "Ellery Prize, Bramhall Institute of Science, 2016",
+        "Northern Science Outreach Medal, Boreal Science Fund, 2024"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "Three-page academic CV.",
+      "Python user outside IT.",
+      "Shares school Bramhall Institute of Science with p07; University of West Assiniboine is an employer here and a school for p04."
+    ]
+  }
+}

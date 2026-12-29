@@ -1,0 +1,118 @@
+{
+  "id": "p15",
+  "render": {
+    "language": "en",
+    "target_pages": 1,
+    "date_style": "MMMM YYYY"
+  },
+  "name": "Victor Halstrand",
+  "headline": "Senior Accountant",
+  "email": "victor.halstrand@example.com",
+  "phone": "(253) 555-0177",
+  "location": "Tacoma, WA",
+  "website": null,
+  "summary": "Certified public accountant with twelve years of experience in manufacturing and public accounting. Specialised in month-end close, cost accounting and audit preparation.",
+  "experience": [
+    {
+      "company": "Ironwood Fabrication Company",
+      "title": "Senior Accountant",
+      "location": "Tacoma, WA",
+      "start": "2019-02",
+      "end": "present",
+      "highlights": [
+        "Manage the month-end close for four plants with combined revenue of $86 million.",
+        "Shortened the close from eleven working days to five.",
+        "Prepare schedules for the yearly external audit, with no material adjustments since 2020.",
+        "Supervise two staff accountants and one accounts payable clerk.",
+        "Led finance testing during the change to SAP in 2022."
+      ]
+    },
+    {
+      "company": "Penrose & Alder LLP",
+      "title": "Staff Auditor",
+      "location": "Seattle, WA",
+      "start": "2014-09",
+      "end": "2019-01",
+      "highlights": [
+        "Worked on audits of 25 manufacturing, retail and nonprofit clients.",
+        "Led inventory counts at sites holding up to $14 million in stock.",
+        "Trained first-year auditors in sampling and documentation."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Northlake State University",
+      "degree": "BS",
+      "field": "Accounting",
+      "location": "Tacoma, WA",
+      "start": "2010-09",
+      "end": "2014-06",
+      "grade": "GPA 3.8/4.0",
+      "highlights": [
+        "Treasurer of the Accounting Society, 2013"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Accounting",
+      "items": [
+        "Month-end close",
+        "Cost accounting",
+        "US GAAP",
+        "Financial reporting",
+        "Audit preparation",
+        "Payroll"
+      ]
+    },
+    {
+      "group": "Software",
+      "items": [
+        "SAP",
+        "QuickBooks",
+        "Excel"
+      ]
+    }
+  ],
+  "projects": [],
+  "certifications": [
+    {
+      "name": "Certified Public Accountant (CPA)",
+      "issuer": "Washington State Board of Accountancy",
+      "date": "2016-03"
+    },
+    {
+      "name": "Certified Management Accountant (CMA)",
+      "issuer": "Institute of Management Accountants",
+      "date": "2020-11"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    },
+    {
+      "name": "Swedish",
+      "level": "Basic"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Volunteering",
+      "items": [
+        "Free tax preparation volunteer, Tacoma Neighbors Network, 2017 to present",
+        "Board treasurer, Commencement Bay Rowing Club, 2020 to 2023"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "No projects.",
+      "Comparable to p19 (chief accountant).",
+      "Shares school Northlake State University with p01 and p06."
+    ]
+  }
+}

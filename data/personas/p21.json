@@ -1,0 +1,194 @@
+{
+  "id": "p21",
+  "render": {
+    "language": "en",
+    "target_pages": 2,
+    "date_style": "MMM YYYY"
+  },
+  "name": "Olusegun Farrant",
+  "headline": "Civil Engineer",
+  "email": "olusegun.farrant@example.com",
+  "phone": "+1 604-555-0191",
+  "location": "Vancouver, BC",
+  "website": null,
+  "summary": "Professional engineer with thirteen years of experience in bridges, drainage and municipal roads. Used to managing contractors on site as well as design work in the office.",
+  "experience": [
+    {
+      "company": "Stonebridge Harrow Consulting",
+      "title": "Senior Civil Engineer",
+      "location": "Vancouver, BC",
+      "start": "2019-03",
+      "end": "present",
+      "highlights": [
+        "Lead design teams of up to ten people on municipal projects worth $5 million to $38 million.",
+        "Completed 14 of 16 projects on or under budget since 2019.",
+        "Review structural and drainage calculations by junior engineers.",
+        "Act as the main contact for five city engineering departments.",
+        "Prepare proposals and fee estimates; the team won nine of the 15 contracts it bid for since 2021.",
+        "Present design options at public meetings and answer residents' questions.",
+        "Introduced a shared checklist for drawings that cut contractor queries by about 40%.",
+        "Coordinate with archaeologists, utilities and First Nations representatives before work starts on site."
+      ]
+    },
+    {
+      "company": "Fraser Delta Constructors",
+      "title": "Project Engineer",
+      "location": "Surrey, BC",
+      "start": "2013-06",
+      "end": "2019-02",
+      "highlights": [
+        "Supervised site work for six road bridges and 40 km of storm drains.",
+        "Managed schedules, quantities and safety inspections for crews of up to 55.",
+        "Solved a foundation problem on a river crossing that saved seven weeks.",
+        "Tested concrete and compacted soil and kept the quality records for each structure.",
+        "Negotiated change orders worth $1.2 million with owners and subcontractors.",
+        "Led daily safety talks; the crews worked 410 days without a lost-time injury.",
+        "Drew up traffic plans for night closures on two busy routes."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Burrard Inlet University",
+      "degree": "MEng",
+      "field": "Structural Engineering",
+      "location": "Vancouver, BC",
+      "start": "2015-09",
+      "end": "2017-12",
+      "grade": null,
+      "highlights": [
+        "Completed part-time while working",
+        "Research project on repairing concrete bridge decks in wet climates"
+      ]
+    },
+    {
+      "institution": "Burrard Inlet University",
+      "degree": "BASc",
+      "field": "Civil Engineering",
+      "location": "Vancouver, BC",
+      "start": "2009-09",
+      "end": "2013-05",
+      "grade": "GPA 3.5/4.0",
+      "highlights": [
+        "Member of the student concrete canoe team, 2011 to 2013",
+        "Summer placement with a municipal roads department, 2012"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "group": "Engineering",
+      "items": [
+        "Bridge design",
+        "Stormwater drainage",
+        "Road design",
+        "Cost estimation"
+      ]
+    },
+    {
+      "group": "Software",
+      "items": [
+        "AutoCAD",
+        "Civil 3D",
+        "SAP2000",
+        "Excel"
+      ]
+    },
+    {
+      "group": "Management",
+      "items": [
+        "Contract administration",
+        "Site supervision",
+        "Project scheduling"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Alder Creek Bridge Replacement",
+      "start": "2020-04",
+      "end": "2022-06",
+      "technologies": [
+        "Civil 3D",
+        "SAP2000"
+      ],
+      "highlights": [
+        "Design lead for a 74 m two-span bridge costing $21 million.",
+        "Kept one traffic lane open for the whole construction period.",
+        "Used precast beams to shorten the river work to a single dry season.",
+        "Presented the scheme at four public meetings before approval."
+      ]
+    },
+    {
+      "name": "Eastgate Flood Relief",
+      "start": "2022-09",
+      "end": "2024-11",
+      "technologies": [
+        "Civil 3D"
+      ],
+      "highlights": [
+        "Planned 9 km of new storm drains and two holding ponds.",
+        "Protects 1,300 homes that had flooded three times in ten years.",
+        "Modelled storms of three different sizes to choose the pond volumes.",
+        "Worked with residents to turn one pond area into a small park."
+      ]
+    },
+    {
+      "name": "Harbour Path Extension",
+      "start": "2025-02",
+      "end": "2025-12",
+      "technologies": [
+        "AutoCAD"
+      ],
+      "highlights": [
+        "Designed 3.4 km of walking and cycling path with full wheelchair access.",
+        "Included lighting and three rest areas and opened two weeks early."
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "name": "Professional Engineer (P.Eng.)",
+      "issuer": "Engineers and Geoscientists British Columbia",
+      "date": "2017-09"
+    },
+    {
+      "name": "Project Management Professional (PMP)",
+      "issuer": "Project Management Institute",
+      "date": "2019-10"
+    }
+  ],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    },
+    {
+      "name": "French",
+      "level": "Conversational"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Presentations",
+      "items": [
+        "Keeping traffic moving during bridge replacement, Pacific Roads Seminar, 2023",
+        "Ponds people like, Municipal Drainage Workshop, 2025"
+      ]
+    },
+    {
+      "title": "Volunteering",
+      "items": [
+        "Mentor for engineers trained outside Canada, 2020 to present",
+        "Bridge-building workshops for primary schools, three times a year"
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "Holds PMP, as does p13.",
+      "SAP2000 is structural software, not the SAP business system used by p15 and p20."
+    ]
+  }
+}

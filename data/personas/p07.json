@@ -1,0 +1,156 @@
+{
+  "id": "p07",
+  "render": {
+    "language": "en",
+    "target_pages": 1,
+    "date_style": "MMMM YYYY"
+  },
+  "name": "Keiko Tanabe-Ross",
+  "headline": "Machine Learning Engineer",
+  "email": "keiko.tanabeross@example.com",
+  "phone": "+1 617-555-0170",
+  "location": "Boston, MA",
+  "website": "keiko-tr.example.com",
+  "summary": "Machine learning engineer with six years of experience taking language and vision models into production. Strong in Python and careful about evaluation.",
+  "experience": [
+    {
+      "company": "Alderpoint Robotics",
+      "title": "Machine Learning Engineer",
+      "location": "Boston, MA",
+      "start": "2022-10",
+      "end": "present",
+      "highlights": [
+        "Train and deploy PyTorch vision models that detect damaged parcels on 26 sorting lines.",
+        "Raised damage recall from 81% to 93% at the same false alarm rate by relabelling 40,000 images.",
+        "Serve models through FastAPI services in Docker on AWS, with a median response time of 38 ms.",
+        "Built the evaluation suite that must pass before any model is released."
+      ]
+    },
+    {
+      "company": "Wexcombe Legal Tech",
+      "title": "Natural Language Processing Engineer",
+      "location": "Boston, MA",
+      "start": "2020-07",
+      "end": "2022-09",
+      "highlights": [
+        "Built a clause extraction system for contracts that reached an F1 score of 0.89 on a held-out set of 1,200 documents.",
+        "Added retrieval over 3 million paragraphs using Elasticsearch and sentence embeddings.",
+        "Worked with six lawyers to write labelling guidelines and measure agreement."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Bramhall Institute of Science",
+      "degree": "MSc",
+      "field": "Artificial Intelligence",
+      "location": "Cambridge, MA",
+      "start": "2018-09",
+      "end": "2020-05",
+      "grade": "GPA 3.9/4.0",
+      "highlights": [
+        "Thesis: reading order in scanned multi-column documents"
+      ]
+    },
+    {
+      "institution": "Calder Ridge University",
+      "degree": "BSc",
+      "field": "Mathematics",
+      "location": "San Marcos, TX",
+      "start": "2014-08",
+      "end": "2018-05",
+      "grade": "GPA 3.8/4.0",
+      "highlights": []
+    }
+  ],
+  "skills": [
+    {
+      "group": "Languages",
+      "items": [
+        "Python",
+        "C++",
+        "SQL"
+      ]
+    },
+    {
+      "group": "Machine Learning",
+      "items": [
+        "PyTorch",
+        "scikit-learn",
+        "Hugging Face Transformers",
+        "OpenCV"
+      ]
+    },
+    {
+      "group": "Serving",
+      "items": [
+        "FastAPI",
+        "Docker",
+        "AWS",
+        "ONNX Runtime"
+      ]
+    },
+    {
+      "group": "Search",
+      "items": [
+        "Elasticsearch"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Tiny Receipts",
+      "start": "2021-02",
+      "end": "2021-09",
+      "technologies": [
+        "Python",
+        "PyTorch",
+        "OpenCV"
+      ],
+      "highlights": [
+        "Receipt reader that runs on a small single-board computer.",
+        "Correct total on 94% of 500 test receipts."
+      ]
+    },
+    {
+      "name": "Kana Coach",
+      "start": "2023-11",
+      "end": "2024-03",
+      "technologies": [
+        "Python",
+        "FastAPI"
+      ],
+      "highlights": [
+        "Handwriting practice site for learners of Japanese.",
+        "Gives stroke-level feedback; about 1,500 learners each month."
+      ]
+    }
+  ],
+  "certifications": [],
+  "languages": [
+    {
+      "name": "English",
+      "level": "Native"
+    },
+    {
+      "name": "Japanese",
+      "level": "Fluent"
+    }
+  ],
+  "extra_sections": [
+    {
+      "title": "Publications",
+      "items": [
+        "Tanabe-Ross, K. Reading order as ranking in scanned documents. Workshop on Practical Document Analysis, 2020.",
+        "Tanabe-Ross, K. and colleagues. Relabel before you retrain. Applied Vision Notes, 2024."
+      ]
+    }
+  ],
+  "design": {
+    "skills_only_in_experience": [],
+    "notes": [
+      "No certifications.",
+      "Has Python, FastAPI, Docker and AWS but not PostgreSQL."
+    ]
+  }
+}
