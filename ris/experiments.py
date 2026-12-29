@@ -83,6 +83,7 @@ def retrieval_facts(gold: list[dict], folder, shipped_sent: dict) -> dict:
 
     return {"passages_total": len(index["chunks"]),
             "shipped_passages_sent": {"min": min(counts), "max": max(counts)} if counts else None,
+            "shipped_context_recall": _context_recall(gold, shipped_sent),
             "baseline": {s: split([q for q in gold if s in ("all", q.get("split"))]) for s in ("all", "dev", "test")}}
 
 

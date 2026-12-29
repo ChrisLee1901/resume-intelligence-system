@@ -91,6 +91,7 @@ def test_a_failed_question_does_not_stop_the_others(world):  # noqa: F811
 def test_retrieval_facts(world):  # noqa: F811
     facts = world.run()["retrieval_facts"]
     assert facts["passages_total"] == 1 and facts["shipped_passages_sent"] == {"min": 1, "max": 1}
+    assert facts["shipped_context_recall"] == 1.0
     assert facts["baseline"]["test"]["recall@5"] == 1.0 and facts["baseline"]["test"]["context_recall"] == 1.0
     assert facts["baseline"]["all"]["list_recall@5_ceiling"] is None
 
