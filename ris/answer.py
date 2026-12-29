@@ -29,6 +29,7 @@ may be used as the criteria to judge them against.
   verbatim as one contiguous piece of one line of that resume, without "...".
 - "answerable" is false if the excerpts do not state the fact that is asked for, or no candidate satisfies a list
   question. Related or similar information is not that fact: never infer or estimate it from something else.
+  Calculating from stated dates or numbers, and comparing or judging candidates on stated facts, is allowed.
   Then "answer" says that it cannot be found. Never guess.
 - "answer" is short, names every matching candidate in full, never uses the resume ids, and is written in the
   language of the question.
@@ -134,7 +135,8 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
     verdicts = verdicts_of(data)
     missing = [aliases[i] for i in ids if i not in verdicts]
     # outside lists the model often returns only the verdicts that matter; asking again would double the calls
-    if missing and (data["type"] == "list" or (data["answerable"] and not any(v["match"] for v in verdicts.values()))):
+    if missing and (data["type"] == "list" or named - verdicts.keys()
+                    or (data["answerable"] and not any(v["match"] for v in verdicts.values()))):
         try:
             data = _generate(prompt + f"Your previous reply had no verdict for: {', '.join(missing)}. "
                              "Write a complete new reply with a verdict for every resume id.\n", fallback)

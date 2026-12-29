@@ -24,8 +24,8 @@ PROMPT = """Extract structured data from the attached resume.
 - Dates: YYYY-MM, YYYY or "present".
 - A certification name keeps its score but drops the year (for example "TOEIC 850").
 - Company names keep the legal suffixes that are printed. A city, region or country printed next to a company or
-  school is its location, not part of its name.
-- degree is the degree and field of study with the separator as printed (for example "BSc · Statistics"), without
+  school is its location, not part of its name, unless it is part of the official name.
+- degree is the degree and field of study with the separator as printed (for example "BSc · Computer Science"), without
   grades. If the school is printed between degree and field, join the two with a space.
 - A description is the entry's own text, word for word, joined with spaces. A printed technology line or date
   line is not part of it.

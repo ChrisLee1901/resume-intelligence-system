@@ -116,8 +116,14 @@ def test_index_skips_bad_files_and_replaces_old_index(embed, monkeypatch, tmp_pa
     assert retrieve.load(out)["chunks"][0].candidate == "good"
     before = (out / "index.json").read_bytes()
     monkeypatch.setattr(gemini, "embed", broken)
+    assert retrieve.index_folder(cvs, out) == 1  # embedding down: a BM25-only index
+    assert "BM25" in capsys.readouterr().err
+    index = retrieve.load(out)
+    assert (index["embed_model"], index["vectors"], list(index["resumes"])) == (None, [], ["good"])
+    assert [c.resume_id for c in retrieve.rank("good", out)] == ["good"]
     with pytest.raises(gemini.ApiError):
-        retrieve.index_folder(cvs, out)
+        retrieve.rank("good", out, strict=True)
+    before = (out / "index.json").read_bytes()
     (cvs / "good.pdf").unlink()
     assert retrieve.index_folder(cvs, out) == 1
     assert (out / "index.json").read_bytes() == before and [p.name for p in out.iterdir()] == ["index.json"]
@@ -150,6 +156,13 @@ def test_index_api_error_keeps_the_complete_index(embed, monkeypatch, tmp_path, 
     with pytest.raises(error):
         retrieve.index_folder(cvs, out)
     assert list(retrieve.load(out)["resumes"]) == ["old"]
+
+
+def test_context_budget_is_capped_by_tokens_per_minute(embed, monkeypatch):
+    chunks = [Chunk("a", "Ann", 1, "s", words(100), True), Chunk("a", "Ann", 1, "s", words(100))]
+    assert len(retrieve.select(chunks)) == 2
+    monkeypatch.setenv("RIS_TPM", "300")
+    assert len(retrieve.select(chunks)) == 1
 
 
 def test_tokens_split_possessives_and_hyphens():

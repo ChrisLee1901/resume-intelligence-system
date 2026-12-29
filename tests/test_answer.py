@@ -86,6 +86,12 @@ def test_single_question_with_its_match_is_not_asked_again(model, folder):
     assert ask(folder, "Does Jane Doe know Python?")["answerable"] and len(model.calls) == 1
 
 
+def test_named_person_without_a_verdict_is_asked_again(model, folder):
+    model.replies = [reply(verdict("jane", True), kind="compare")]
+    ask(folder, "Compare Jane Doe and Bob Roe")
+    assert len(model.calls) == 2
+
+
 def test_single_and_compare_trust_answerable(model, folder):
     model.replies = [reply(verdict("jane", False), verdict("bob", False), text="No, she does not.", kind="single")]
     result = ask(folder, "Does Jane Doe know Rust?")
