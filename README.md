@@ -115,12 +115,18 @@ products. The dataset here is synthetic.
 
 `recordings/` holds the model replies for the committed dataset. Any request identical to a recorded one is answered
 from there, then from `.ris/cache`, and only otherwise sent to the API. So `eval` reproduces the scores in
-`metrics.json` without a key and prints `262 replayed from recorded API responses, 0 live`. If you change the
+`metrics.json` without a key and prints `453 replayed from recorded API responses, 0 live` (248 generate
+replies and 205 embeddings). If you change the
 resumes, the labels' questions, a prompt or a model, the missing replies need a key. Low values of `RIS_TPM` or
 `RIS_MAX_CONTEXT_TOKENS` also change the prompts, so `eval` then needs a key.
 
 - `eval --live` ignores recordings and cache and calls the API again (needs a key; scores can differ, model output
-  varies).
+  varies). It makes 248 generate calls for about USD 1.06, plus embeddings (about USD 0.005). Of these, 57 calls and
+  USD 0.32 are the system's own scores (25 extractions, 32 questions); the rest are the Task 2 experiments. At the default
+  12 requests per minute this takes at least 20 minutes (computed).
+- The system's own scores come first. If an experiment then fails with an API error, such as a used-up daily quota,
+  `eval` prints a warning and writes `metrics.json` without the `experiments` section. If only the repeated run
+  `shipped_run1` fails, only that run is left out.
 - `eval --record` copies the replies used into `recordings/`. In Docker, also mount `recordings/` or they are lost.
 
 ## Known behaviour
@@ -135,6 +141,7 @@ resumes, the labels' questions, a prompt or a model, the missing replies need a 
 
 ## More
 
+`REPORT.md` (design, results, errors, limitations), `docs/experiments.md` (Task 2), `docs/errors.md` (error analysis),
 `docs/tuning.md` (tuning log on the dev split), `data/ATTRIBUTION.md` (where the resumes come from),
 `labels/PROVENANCE.md` (who labelled what).
 
