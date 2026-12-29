@@ -4,12 +4,13 @@ import json
 import re
 import shutil
 import statistics
+import sys
 from datetime import date
 from pathlib import Path
 
 from PIL import Image
 
-from ris import answer, config, docs, extract, gemini, metrics, retrieve
+from ris import answer, config, docs, experiments, extract, gemini, metrics, retrieve
 
 WORK = gemini.ROOT / ".ris" / "eval"  # its own index, so the user's is left alone
 
@@ -159,19 +160,65 @@ def _evaluate(labels: Path) -> dict:
     _stop_if(missing)
 
     pages_of = {data["resume_id"]: pages for data, pages in items}
-    answers, ranked, raw, qa_calls = {}, {}, [], []
-    for q in qa:
-        def ask():
-            line = answer.answer({"id": q["id"], "question": q["question"]}, index,
-                                 fallback=False, strict=True, quotes=raw)
-            order = retrieve.rank(answer.query_of(q["question"]), index, strict=True)
-            return line, [(c.resume_id, c.page) for c in order]
+    raw, results, failed_questions = [], {}, []
 
-        start = len(gemini.LOG)
-        if result := _try(missing, f"question {q['id']}", ask):
-            answers[q["id"]], ranked[q["id"]] = result
-            qa_calls.append(_replies(start))
+    def ask_all(name: str, options: dict) -> dict:
+        got, calls = {"answers": {}, "ranked": {}, "sent": {}}, []
+        for q in qa:
+            def ask():
+                sent = []
+                line = answer.answer({"id": q["id"], "question": q["question"]}, index, **options, fallback=False,
+                                     strict=True, sent=sent, quotes=raw if name == "shipped" else None)
+                order = retrieve.rank(answer.query_of(q["question"]), index, hybrid=options["hybrid"], strict=True)
+                return line, [(c.resume_id, c.page) for c in order], sent
+
+            start, label = len(gemini.LOG), f"question {q['id']} ({name})"
+            try:
+                result = ask() if name == experiments.REPEAT else _try(missing, label, ask)
+            except gemini.DailyQuota:
+                raise
+            except gemini.ApiError as e:  # go on, so that one run fills the cache with everything else
+                if name == experiments.REPEAT:
+                    raise
+                print(f"error: {label}: {e}", file=sys.stderr)
+                failed_questions.append(label)
+                continue
+            if result:
+                got["answers"][q["id"]], got["ranked"][q["id"]], got["sent"][q["id"]] = result
+                calls.append(_replies(start))
+        return got | {"calls": calls}
+
+    results["shipped"] = ask_all("shipped", experiments.CONFIGS["shipped"])
     _stop_if(missing)
+    if failed_questions:
+        raise gemini.ApiError(f"no answer for: {', '.join(failed_questions)}. No scores written; "
+                              "the responses received are cached, so run the same command again.")
+
+    # the experiments are a bonus: an API problem in them must not cost the scores of the system itself
+    start, problem = len(gemini.LOG), None
+    try:
+        for name, options in experiments.CONFIGS.items():
+            if name not in ("shipped", experiments.REPEAT):
+                results[name] = ask_all(name, options)
+        if missing or failed_questions:
+            problem = f"no answer for: {', '.join(missing + failed_questions)}"
+    except gemini.ApiError as e:
+        problem = e
+    if problem:
+        del gemini.LOG[start:]  # incomplete experiments are neither scored nor recorded
+        results = {"shipped": results["shipped"]}
+        print(f"warning: experiments left out, the other scores are complete: {problem}", file=sys.stderr)
+    elif options := experiments.CONFIGS.get(experiments.REPEAT):
+        start = len(gemini.LOG)
+        try:
+            results[experiments.REPEAT] = ask_all(experiments.REPEAT, options)
+        except gemini.ApiError as e:  # DailyQuota too: the other results are complete
+            del gemini.LOG[start:]  # half a repeat is neither scored nor recorded
+            print(f"warning: {experiments.REPEAT} left out, so no variance is reported: {e}", file=sys.stderr)
+    results = {name: results[name] for name in experiments.CONFIGS if name in results}  # report order
+    answers, ranked, qa_calls = (results["shipped"][k] for k in ("answers", "ranked", "calls"))
+    for got in results.values():
+        got["usage"] = _usage(got.pop("calls"))
 
     names = {i: d.get("name") or i for i, d in predicted.items()}
     splits = ("dev", "test")
@@ -202,6 +249,8 @@ def _evaluate(labels: Path) -> dict:
             "quote_match": {"extraction": _rate(quotes),
                             "qa": _rate([_found(quote, page, pages_of[i]) for i, page, quote in raw])},
         },
+        **({} if problem else {"experiments": experiments.report(qa, results, names)}),
+        "retrieval_facts": experiments.retrieval_facts(qa, index, results["shipped"]["sent"]),
         "definitions": DEFINITIONS,
         "usage": {
             "extraction": _usage(extraction_calls),
