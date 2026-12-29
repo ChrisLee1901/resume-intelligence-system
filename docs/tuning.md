@@ -63,9 +63,10 @@ index when embedding fails.
 - One resume failed the first `extract` run after five HTTP 503 replies; `index` and a second run extracted it.
 - These replace the round 3 numbers; model output varies between runs, so differences of one item mean little.
 
-**Disclosure:** the degree example in the extraction prompt and in `labels/LABEL_GUIDE.md` was a label value of a
-test resume, carried over from the guide into the prompt. It was replaced with a dev value before this re-run and
-before the final evaluation.
+**Disclosure:** the degree example in the extraction prompt was a label value of a test resume (p11), carried over from
+`labels/LABEL_GUIDE.md`. It was replaced with a dev value in both places before this re-run and before the final
+evaluation. A second example in the guide was a label value of another test resume (p24). It was never in the prompt and
+was replaced only after the final evaluation.
 
 ## Index without a prior `extract`
 
