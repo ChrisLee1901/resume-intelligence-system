@@ -33,7 +33,7 @@ failed attempts and waiting for rate limits.
 
 ## 2. Data and labelling
 
-**Resumes.** All 25 are synthetic: an AI model wrote the people and their text, and code rendered them. 21 are in
+**Resumes.** All 25 of the main set are synthetic: an AI model wrote the people and their text, and code rendered them. 21 are in
 English and 4 in Vietnamese. There are 13 text PDFs, 6 image-only PDFs and 6 JPG/PNG images, in single-column,
 multi-column and designed layouts. Scans and photos are simulated in code (skew, blur, noise, shadow, compression).
 Sources and licences are in `data/ATTRIBUTION.md`.
@@ -43,6 +43,10 @@ independently by a second, and disagreements were resolved by a third; the autho
 two passes agreed on all 530 units, so there was nothing to resolve. Both used the same kind of model and guide, and
 were kept apart by instructions only, so this shows consistency, not accuracy. The third pass checked the labels
 against the pages and changed 18 project descriptions, where both had included the printed technology line.
+
+**Extra set.** Four more resumes (p26 to p29) are scored for extraction only, apart from the 14 above. They are simple
+one-page text PDFs; one AI agent wrote both the people and the labels, so they were not labelled blind, and the author
+then reviewed them. No question or retrieval score includes them.
 
 **Question labels** cover 32 questions, split evenly into dev and test: 8 on one candidate, 8 lists, 4 comparisons, 4
 on the job description and 8 unanswerable. One AI agent wrote them and a second checked them; the author then reviewed them
@@ -89,6 +93,10 @@ rule in `ris/metrics.py`. Full definitions are in `metrics.json`.
 
 Seven of 527 values are wrong under strict matching. The fields below 1.000 are project description (0.900),
 experience description (0.943), school (0.944), certification issuer (0.957) and job end date (0.971).
+
+On the extra set (4 resumes, 112 values): strict micro F1 0.991 [0.975, 1.000], strict macro 0.986 [0.944, 1.000],
+relaxed micro 1.000 [1.000, 1.000]. One value is wrong: a project description that keeps its tools line. These pages are easy, so
+this adds little evidence.
 
 **Retrieval** (ranking only, before passages are selected; some lists have more than 5 source pages, so list Recall@5
 cannot exceed 0.88)

@@ -1,6 +1,6 @@
 # Sources of the resume files
 
-All 25 resumes are synthetic. The people and their text come from `data/personas/` (written by an AI model, Claude). No downloaded third-party template, theme, sample CV or portrait is used. The silhouettes and icons are drawn shapes.
+All resumes are synthetic. The people and text of the 25 in `resumes/` come from `data/personas/` (written by an AI model, Claude). No downloaded third-party template, theme, sample CV or portrait is used. The silhouettes and icons are drawn shapes.
 
 ## Layouts
 
@@ -20,6 +20,10 @@ RenderCV's Typst package imports one function from the `fontawesome` Typst packa
 | Arial, Calibri, Cambria, Consolas, Segoe UI, Segoe UI Variable, Times New Roman, Trebuchet MS, Verdana (installed with Windows) | the rest | Proprietary Microsoft fonts, embedded as subsets, which the embedding flag of the files checked (fsType 8) permits; the font files are not in this repository |
 
 Because of the Windows fonts, `make_resumes.py` has to run on Windows to reproduce the same layouts.
+
+## Extra resumes
+
+`resumes_extra/` holds p26 to p29, four one-page text PDFs made with [ReportLab](https://www.reportlab.com/) for the extraction score only. One Claude agent wrote the people and their text; they have no persona file, and the script that made them is not in this repository. E-mail addresses use `example.com`; phone numbers are 555-01xx or `0900 000 xxx`. Embedded font subsets: DejaVu Sans (p26) and DejaVu Serif (p28), DejaVu Fonts License; Carlito (p27, p29), SIL Open Font License 1.1.
 
 ## Scans and photos
 

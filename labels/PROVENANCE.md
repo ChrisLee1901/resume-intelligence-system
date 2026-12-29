@@ -1,6 +1,6 @@
 # Label provenance
 
-All labels were drafted and checked by AI (Claude) agents, then reviewed by the author on 2026-12-30 (the author's own statement). The review led to no change in the committed label files.
+All labels except those of p26-p29 (see the last section) were drafted and checked by AI (Claude) agents, then reviewed by the author on 2026-12-30 (the author's own statement). The review led to no change in the committed label files.
 
 ## ie_gold.json
 
@@ -31,3 +31,12 @@ All labels were drafted and checked by AI (Claude) agents, then reviewed by the 
 ## Resume files
 
 The scans and photos are simulated by `data/degrade.py`; none was made with a camera or scanner.
+
+## p26-p29 (added 2026-12-30)
+
+- `human_reviewed: true`: reviewed by the author on 2026-12-30 (the author's own statement).
+- Four synthetic intern resumes (text PDF, one page each), in `data/resumes_extra/`; labels in `extra/ie_gold.json`. Content and labels were written by one Claude agent in one session.
+- No independent A/B passes, so they are not part of the agreement figure above and not in `passes/`. The figures above describe the original 14 resumes only.
+- Checked by the same agent: label strings (dates excluded) found in the PDF text layer; pages viewed as images. A second Claude agent then compared all labels, dates included, with the rendered pages and found no mismatch.
+- The agent that wrote the labels also wrote the pages, so they were not labelled blind from the rendered page.
+- Not part of the 25-resume corpus: retrieval and the questions in `qa_gold.jsonl` never see them, and the QA gold was not checked against them. Only extraction is scored on them, as one group apart from the 14 resumes above; their `split` field is not used.

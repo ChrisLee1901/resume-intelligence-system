@@ -54,8 +54,8 @@ What `run.py eval` costs with nothing recorded (`--live`), extraction included a
 
 | | Generate calls | USD |
 |---|---|---|
-| Task 1 only: 25 extractions and `shipped` | 57 | 0.32 |
-| With all experiments, as `eval` runs | 248 | 1.06 |
+| Task 1 only: 29 extractions (4 of them p26 to p29, outside the corpus) and `shipped` | 61 | 0.33 |
+| With all experiments, as `eval` runs | 252 | 1.07 |
 
 `eval` asks `shipped` first. If another configuration then fails with an API error, it warns and writes the Task 1
 scores without the `experiments` section. Replaying the recordings makes no calls and costs nothing.

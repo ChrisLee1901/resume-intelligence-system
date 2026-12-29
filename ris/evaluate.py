@@ -24,6 +24,8 @@ DEFINITIONS = {
     **metrics.METRICS,
     "by_file_type": "text_pdf, scanned_pdf (a PDF with any scanned page) or image. A question counts under every "
                     "file type among its source resumes; unanswerable questions have none.",
+    "extraction_extra": "Extraction scores of the resumes labelled in labels/extra. They are not in the corpus that "
+                        "retrieval and the questions run on, and not in any other score or count.",
     "quote_match": "Share of the quotes as the model wrote them, before any repair, found on the page it named "
                    "(on_claimed_page) or on any page of that resume (on_any_page), after the strict text "
                    "normalization. On scanned pages the page text is the model's own transcription.",
@@ -107,6 +109,21 @@ def _human_reviewed(labels: Path) -> dict:
     return out
 
 
+def _extra(labels: Path, missing: list) -> tuple[dict, dict]:
+    """Extraction scores and usage for the resumes of labels/extra, which are not in the question corpus."""
+    gold, predicted, calls = json.loads((labels / "ie_gold.json").read_bytes()), {}, []
+    paths = dict(docs.find_resumes(_resume_folder(labels)))
+    if unknown := sorted(set(gold) - set(paths)):
+        raise ValueError(f"resumes labelled in {labels} not found: {', '.join(unknown)}")
+    for resume_id in gold:
+        start = len(gemini.LOG)
+        if result := _try(missing, f"extraction of {resume_id}",
+                          lambda: extract.extract(resume_id, paths[resume_id], fallback=False)):
+            predicted[resume_id] = result[0]
+            calls.append(_replies(start))
+    return metrics.score_ie(gold, predicted), _usage(calls)
+
+
 def _evaluate(labels: Path) -> dict:
     folder = _resume_folder(labels)
     human_reviewed = _human_reviewed(labels)
@@ -152,6 +169,7 @@ def _evaluate(labels: Path) -> dict:
         for reply in replies:
             quotes += [_found(item["quote"], item["page"], pages) for value in reply["data"].values()
                        if isinstance(value, list) for item in value if isinstance(item, dict) and "quote" in item]
+    extra = _extra(labels / "extra", missing) if (labels / "extra").is_dir() else None
     _stop_if(missing)
     if not items:
         raise ValueError(f"no resume in {folder} could be read")
@@ -244,6 +262,7 @@ def _evaluate(labels: Path) -> dict:
     return {
         "scores": {
             "extraction": ie_parts,
+            **({"extraction_extra": extra[0]} if extra else {}),
             "retrieval": parts(lambda gold: metrics.score_retrieval(gold, ranked), of_split, of_kind),
             "qa": qa_parts,
             "quote_match": {"extraction": _rate(quotes),
@@ -254,6 +273,7 @@ def _evaluate(labels: Path) -> dict:
         "definitions": DEFINITIONS,
         "usage": {
             "extraction": _usage(extraction_calls),
+            **({"extraction_extra": extra[1]} if extra else {}),
             "qa": _usage(qa_calls),
             "embedding": {"texts": len(embedded), "estimated_tokens": embed_tokens,
                           "usd": embed_tokens * PRICES[embed_model][0] / 1e6 if embed_model in PRICES else None},

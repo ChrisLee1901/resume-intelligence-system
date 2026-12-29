@@ -45,7 +45,8 @@ PowerShell), `python run.py ...` is the same.
   `{"id", "answer", "citations": [{"resume_id", "page", "quote"}], "answerable"}`. It needs `index` first.
   Questions about "the job" or "the role" are judged against `job_description.md`.
   In Docker, to use another one, add `-v "${PWD}/job_description.md:/app/job_description.md:ro"` to `ask`.
-- `eval` scores the system on `labels/` and needs no key for the committed dataset (see below).
+- `eval` scores the system on `labels/` and needs no key for the committed dataset (see below). If `labels/extra/`
+  exists, extraction is also scored on it, separately; those resumes are not in the question corpus.
 
 `extract`, `index` and `ask` stop with an error if no key is set.
 
@@ -116,15 +117,15 @@ products. The dataset here is synthetic.
 
 `recordings/` holds the model replies for the committed dataset. Any request identical to a recorded one is answered
 from there, then from `.ris/cache`, and only otherwise sent to the API. So `eval` reproduces the scores in
-`metrics.json` without a key and prints `453 replayed from recorded API responses, 0 live` (248 generate
+`metrics.json` without a key and prints `457 replayed from recorded API responses, 0 live` (252 generate
 replies and 205 embeddings). If you change the
 resumes, the labels' questions, a prompt or a model, the missing replies need a key. Low values of `RIS_TPM` or
 `RIS_MAX_CONTEXT_TOKENS` also change the prompts, so `eval` then needs a key.
 
 - `eval --live` ignores recordings and cache and calls the API again (needs a key; scores can differ, model output
-  varies). It makes 248 generate calls for about USD 1.06, plus embeddings (about USD 0.005). Of these, 57 calls and
-  USD 0.32 are the system's own scores (25 extractions, 32 questions); the rest are the Task 2 experiments. At the default
-  12 requests per minute this takes at least 20 minutes (computed).
+  varies). It makes 252 generate calls for about USD 1.07, plus embeddings (about USD 0.005). Of these, 61 calls and
+  USD 0.33 are the system's own scores (29 extractions, 32 questions); the rest are the Task 2 experiments. At the default
+  12 requests per minute this takes at least 21 minutes (computed).
 - The system's own scores come first. If an experiment then fails with an API error, such as a used-up daily quota,
   `eval` prints a warning and writes `metrics.json` without the `experiments` section. If only the repeated run
   `shipped_run1` fails, only that run is left out.

@@ -1,0 +1,201 @@
+{
+  "p26": {
+    "split": "dev",
+    "name": "Trịnh Bảo Ngọc",
+    "email": "baongoc.trinh@example.com",
+    "phone": "0900 000 126",
+    "education": [
+      {
+        "institution": "Trường Đại học Thương mại Phương Nam",
+        "degree": "Cử nhân · Marketing",
+        "start_date": "2023-09",
+        "end_date": "2027-06"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty TNHH Truyền thông Mầm Xanh",
+        "title": "Thực tập sinh Nội dung",
+        "start_date": "2026-06",
+        "end_date": "present",
+        "description": "Viết 12 bài đăng mỗi tuần cho 3 trang mạng xã hội của khách hàng ngành đồ uống. Lập lịch nội dung hằng tháng và phối hợp với 2 nhà thiết kế để kịp hạn đăng bài. Tăng tỷ lệ tương tác trung bình của một trang từ 2,1% lên 3,8% trong 4 tháng."
+      },
+      {
+        "company": "Câu lạc bộ Truyền thông Sinh viên Sóng Trẻ",
+        "title": "Cộng tác viên Sự kiện",
+        "start_date": "2024-10",
+        "end_date": "2025-05",
+        "description": "Tổ chức ngày hội nghề nghiệp với hơn 400 sinh viên tham dự. Liên hệ và xin tài trợ từ 5 doanh nghiệp địa phương."
+      }
+    ],
+    "skills": [
+      "Canva",
+      "CapCut",
+      "Meta Business Suite",
+      "Google Analytics",
+      "Excel",
+      "Viết nội dung",
+      "Nghiên cứu thị trường"
+    ],
+    "projects": [
+      {
+        "name": "Chiến dịch Ly Xanh",
+        "description": "Dự án môn học kêu gọi sinh viên mang ly cá nhân khi mua đồ uống. Nhóm 5 người, thu hút 1.200 lượt tham gia trong 3 tuần."
+      }
+    ],
+    "certifications": [
+      {
+        "name": "IELTS 6.5",
+        "issuer": "British Council",
+        "date": "2025-03"
+      },
+      {
+        "name": "Google Analytics Certification",
+        "issuer": "Google",
+        "date": "2026-08"
+      }
+    ]
+  },
+  "p27": {
+    "split": "dev",
+    "name": "ELLIOT MARWICK",
+    "email": "elliot.marwick@example.com",
+    "phone": "+1 415-555-0127",
+    "education": [
+      {
+        "institution": "Harbor Point School of Design",
+        "degree": "BFA in Interaction Design",
+        "start_date": "2023-09",
+        "end_date": "2027-05"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Brightmoss Health Apps, Inc.",
+        "title": "Product Design Intern",
+        "start_date": "2026-06",
+        "end_date": "2026-08",
+        "description": "Redesigned the appointment booking flow, cutting the number of steps from nine to five. Ran usability tests with 14 participants and summarised findings for two product teams. Built 40 reusable components in a shared Figma library."
+      },
+      {
+        "company": "Harbor Point School of Design",
+        "title": "Student Web Assistant",
+        "start_date": "2025-01",
+        "end_date": "2026-04",
+        "description": "Updated 30 department pages and fixed colour contrast problems. Prepared event graphics for the admissions office."
+      }
+    ],
+    "skills": [
+      "Figma",
+      "Adobe Illustrator",
+      "Wireframing",
+      "Prototyping",
+      "User interviews",
+      "Usability testing",
+      "HTML",
+      "CSS"
+    ],
+    "projects": [
+      {
+        "name": "Bus Stop Buddy",
+        "description": "Mobile prototype that helps riders with low vision find the right bus stop. Tested with six riders over three rounds of changes."
+      },
+      {
+        "name": "Pantry Pal",
+        "description": "Clickable prototype for tracking food expiry dates in shared student kitchens."
+      }
+    ],
+    "certifications": []
+  },
+  "p28": {
+    "split": "test",
+    "name": "VÕ ĐỨC THỊNH",
+    "email": "ducthinh.vo@example.com",
+    "phone": "0900 000 128",
+    "education": [
+      {
+        "institution": "Trường Đại học Lao động Đông Hải",
+        "degree": "Cử nhân Quản trị Nhân lực",
+        "start_date": "2022",
+        "end_date": "2026"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty Cổ phần Dịch vụ Nhân lực Bến Vàng",
+        "title": "Thực tập sinh Tuyển dụng",
+        "start_date": "2026-07",
+        "end_date": "2026-11",
+        "description": "Sàng lọc khoảng 250 hồ sơ cho 8 vị trí bán hàng và chăm sóc khách hàng. Sắp xếp 60 buổi phỏng vấn và gửi phản hồi cho ứng viên trong vòng 3 ngày. Cập nhật dữ liệu ứng viên trên bảng tính chung của phòng tuyển dụng."
+      },
+      {
+        "company": "Chuỗi cà phê Góc Phố",
+        "title": "Nhân viên phục vụ bán thời gian",
+        "start_date": "2024-03",
+        "end_date": "2026-06",
+        "description": "Phục vụ khách tại quầy và thu ngân trong ca tối. Hướng dẫn 7 nhân viên mới quy trình mở và đóng cửa hàng."
+      }
+    ],
+    "skills": [
+      "Sàng lọc hồ sơ",
+      "Phỏng vấn",
+      "Excel",
+      "Google Workspace",
+      "Giao tiếp"
+    ],
+    "projects": [],
+    "certifications": [
+      {
+        "name": "Tin học văn phòng MOS Excel",
+        "issuer": "Microsoft",
+        "date": "2025"
+      }
+    ]
+  },
+  "p29": {
+    "split": "test",
+    "name": "Tessa Lindgren-Obi",
+    "email": "tessa.lindgrenobi@example.com",
+    "phone": "(612) 555-0129",
+    "education": [
+      {
+        "institution": "Mill City Polytechnic University",
+        "degree": "BSc · Mechanical Engineering",
+        "start_date": "2023",
+        "end_date": "2027"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Northfork Pump Works LLC",
+        "title": "Mechanical Engineering Intern",
+        "start_date": "2026-05",
+        "end_date": "2026-08",
+        "description": "Modelled 18 replacement parts for centrifugal pumps in SolidWorks. Measured vibration on a test bench and reported two bearing faults before shipment. Updated assembly drawings used by 11 technicians."
+      },
+      {
+        "company": "Mill City Polytechnic University",
+        "title": "Machine Shop Assistant",
+        "start_date": "2024-09",
+        "end_date": "2026-04",
+        "description": "Helped students use manual lathes and mills safely. Kept the tool inventory and arranged repairs for worn equipment."
+      }
+    ],
+    "skills": [
+      "SolidWorks",
+      "AutoCAD",
+      "MATLAB",
+      "GD&T",
+      "3D printing",
+      "Manual machining",
+      "Arduino"
+    ],
+    "projects": [
+      {
+        "name": "Solar Seed Dryer",
+        "description": "Designed and built a dryer for a community garden with a team of four. Cut drying time for bean seed from six days to two."
+      }
+    ],
+    "certifications": []
+  }
+}

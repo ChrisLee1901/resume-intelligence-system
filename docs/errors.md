@@ -10,7 +10,8 @@ or code changes follow from them**. Fixes below are proposals; none is implement
 ## Overview
 
 QA: 3 of 32 questions fail (q12, q23, q31). Extraction: 7 of 527 label values are wrong under strict matching, 1 of 527
-under relaxed matching. Two more problems (E7, E8) are not caught by the scores.
+under relaxed matching. On the four extra resumes (p26 to p29, scored separately), 1 of 112 is wrong under strict
+matching and none under relaxed matching. Two more problems (E7, E8) are not caught by the scores.
 
 | # | Id | Split | First failing stage | In the scores? |
 |---|---|---|---|---|
@@ -19,7 +20,7 @@ under relaxed matching. Two more problems (E7, E8) are not caught by the scores.
 | E3 | q31 | dev | refusal | yes |
 | E4 | p19, end date; p14, description | dev | extract | yes |
 | E5 | p19, school name | dev | read | yes |
-| E6 | p07, project descriptions | test | extract | yes, strict only |
+| E6 | p07, project descriptions; p26, one more | test; extra | extract | yes, strict only |
 | E7 | p09, skills | not labelled | extract | no |
 | E8 | q24 | test | citation | no |
 
@@ -106,7 +107,8 @@ label was found among the failing items; the labels of passing items were not ch
 - **Expected:** the same text without the technology line.
 - **Stage:** extract.
 - **Cause (verified):** the prompt says that a technology line is not part of the description; the model does not
-  always follow it. p02 and p20 (not labelled) have the same error, most other projects do not.
+  always follow it. p02 and p20 (not labelled) have the same error, most other projects do not. So does p26, one of the extra resumes:
+  "Công cụ: Canva, Meta Business Suite" opens its only project description.
 - **Possible fix:** give the technology line its own field in the request and drop it in code.
 
 ### E7: p09, several skills returned as one

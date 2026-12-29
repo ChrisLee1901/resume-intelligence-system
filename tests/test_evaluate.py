@@ -187,3 +187,36 @@ def test_invalid_extraction_is_scored_as_misses_and_listed(world, monkeypatch):
     monkeypatch.setattr(extract, "extract", extract_one)
     (world.path / "resumes" / "bad.pdf").write_bytes((world.path / "resumes" / "jane.pdf").read_bytes())
     assert "ValidationError" in world.run()["resumes"]["failed"]["bad"]
+
+
+def test_extra_resumes_are_scored_apart_from_the_corpus(world, capsys):
+    before = world.run()
+    extra = world.path / "labels" / "extra"
+    (world.path / "more").mkdir()
+    extra.mkdir()
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((50, 50), "Jane Doe\nJava developer with a different resume")
+        doc.save(world.path / "more" / "new.pdf")
+    (extra / "config.json").write_text('{"resumes": "../../more"}', encoding="utf-8")
+    (extra / "ie_gold.json").write_text('{"new": {"split": "dev", "name": "Jane Doe", "skills": ["Java"]}}',
+                                        encoding="utf-8")
+    world.requests.clear()
+    after = world.run(record=True)
+    assert len(world.requests) == 1  # its extraction; no question sees it
+    scores = after["scores"].pop("extraction_extra")
+    assert after["scores"] == before["scores"] and after["experiments"] == before["experiments"]
+    assert after["resumes"] == before["resumes"]
+    assert scores["n"] == 1 and scores["strict"]["fields"]["name"]["f1"] == 1.0
+    assert scores["strict"]["fields"]["skills"]["fn"] == 1
+    assert after["usage"].pop("extraction_extra")["calls"] == 1 and after["usage"] == before["usage"]
+
+    for path in (world.path / "cache").iterdir():
+        path.unlink()
+    world.cfg["GEMINI_API_KEY"] = ""
+    capsys.readouterr()
+    assert world.run()["scores"]["extraction_extra"] == scores
+    assert "7 replayed from recorded API responses, 0 live" in capsys.readouterr().out
+    for path in (world.path / "recordings").iterdir():
+        path.unlink()
+    with pytest.raises(gemini.ApiError, match="extraction of new"):
+        world.run()
