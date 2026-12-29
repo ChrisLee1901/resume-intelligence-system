@@ -1,5 +1,7 @@
 import json
 import sys
+import tempfile
+import unicodedata
 
 import jsonschema
 import pymupdf
@@ -29,7 +31,7 @@ def pdf(path, *pages, **save):
 
 
 @pytest.fixture
-def model(monkeypatch):
+def model(monkeypatch, tmp_path):
     """Fake gemini.generate: replies are dicts or exceptions, the last one repeats."""
     class Model:
         replies = [EMPTY]
@@ -46,6 +48,9 @@ def model(monkeypatch):
     fake.replies, fake.calls = [EMPTY], []
     monkeypatch.setattr(gemini, "generate", fake.generate)
     monkeypatch.setattr(extract, "_model", None)
+    monkeypatch.setattr(extract, "STORE", tmp_path / "store")
+    monkeypatch.setattr(gemini, "RECORDINGS", tmp_path / "recordings")
+    monkeypatch.setattr(gemini, "LIVE", False)
     monkeypatch.setenv("GEMINI_API_KEY", "k")
     monkeypatch.setenv("RIS_MODEL", "main")
     monkeypatch.setenv("RIS_FALLBACK_MODEL", "spare")
@@ -135,8 +140,98 @@ def test_unwritable_output_and_lone_surrogate_do_not_stop_the_batch(model, tmp_p
     cvs, out = tmp_path / "in", tmp_path / "out"
     cvs.mkdir()
     for name in "ab":
-        pdf(cvs / f"{name}.pdf", "Jane Doe, a perfectly fine resume page")
+        pdf(cvs / f"{name}.pdf", f"Jane Doe, a perfectly fine resume page {name}")
     (out / "a.json").mkdir(parents=True)
     model.replies = [EMPTY | {"name": "Jane\ud800"}]
     assert extract.extract_folder(cvs, out) == 1
     assert json.loads((out / "b.json").read_text(encoding="utf-8"))["name"] == "Jane?"
+
+
+def scanned_reply(*pages):
+    return EMPTY | {"pages": [{"page": n, "text": t} for n, t in pages]}
+
+
+def test_transcription_entries_are_joined(model, tmp_path, capsys):
+    two = pdf(tmp_path / "two.pdf", "", "")
+    model.replies = [scanned_reply((1, "top"), (1, "bottom"))]
+    pages = extract.extract("two", two)[1]
+    assert [p.text.strip() for p in pages] == ["top\nbottom", ""]
+    err = capsys.readouterr().err
+    assert "page 2" in err and "page 1" not in err
+    one = pdf(tmp_path / "one.pdf", "")
+    model.replies = [scanned_reply((1, "left"), (2, "right"))]
+    assert extract.extract("one", one)[1][0].text == "left\nright"
+
+
+@pytest.mark.parametrize("raw, want", [
+    ("to present", "present"), ("till now", "present"), ("Present (part-time)", "present"),
+    (unicodedata.normalize("NFD", "Hiện tại"), "present"), ("từ đó đến nay", "present"),
+    ("tháng 3 năm 2024", "2024-03"), ("Tháng 3, 2024", "2024-03"),
+])
+def test_more_dates(raw, want):
+    assert extract.date(raw) == want
+
+
+@pytest.mark.parametrize("raw, start, end", [
+    ("2020 - 2022", "2020", "2022"), ("2020-2022", "2020", "2022"), ("03/2020 - 05/2022", "2020-03", "2022-05"),
+    ("Jan 2021 - Present", "2021-01", "present"), ("2024-03-15", "2024-03", "2024-03"),
+])
+def test_date_ranges(raw, start, end):
+    assert (extract.date(raw), extract.date(raw, end=True)) == (start, end)
+
+
+def test_stored_result_survives_a_new_process(model, tmp_path, monkeypatch):
+    path = pdf(tmp_path / "cv.pdf", "Jane Doe, a perfectly fine resume page")
+    model.replies = [gemini.DailyQuota("used up"), EMPTY | {"name": "Spare"}, EMPTY | {"name": "Main"}]
+    data, pages = extract.extract("cv", path)
+    monkeypatch.setattr(extract, "_model", None)  # as in a later process, quota reset
+    assert extract.extract("cv", path) == (data, pages) and len(model.calls) == 2
+    # a result from the fallback model does not count when the fallback is disabled
+    assert extract.extract("cv", path, fallback=False)[0]["name"] == "Main"
+    assert extract.extract("cv", path, fallback=False)[0]["name"] == "Main" and len(model.calls) == 3
+
+
+@pytest.mark.parametrize("bypass", ["live", "recording", "corrupt", "model"])
+def test_store_is_bypassed(model, tmp_path, monkeypatch, bypass):
+    path = pdf(tmp_path / "cv.pdf", "Jane Doe, a perfectly fine resume page")
+    extract.extract("cv", path)
+    if bypass == "live":
+        monkeypatch.setattr(gemini, "LIVE", True)
+    elif bypass == "recording":
+        monkeypatch.setattr(gemini, "recorded", lambda *a, **k: True)
+    elif bypass == "corrupt":
+        next(extract.STORE.iterdir()).write_text("{", encoding="utf-8")
+    else:
+        monkeypatch.setenv("RIS_MODEL", "newer")
+    extract.extract("cv", path)
+    assert len(model.calls) == 2
+
+
+def test_no_fallback_raises(model, tmp_path, monkeypatch):
+    path = pdf(tmp_path / "cv.pdf", "Jane Doe, a perfectly fine resume page")
+    monkeypatch.setattr(extract, "_model", "spare")
+    model.replies = [gemini.DailyQuota("used up")]
+    with pytest.raises(gemini.DailyQuota):
+        extract.extract("cv", path, fallback=False)
+    assert [c["model"] for c in model.calls] == ["main"]
+
+
+def test_output_uses_default_mode_and_leaves_no_tmp(model, tmp_path, monkeypatch):
+    target = tmp_path / "a.json"
+    monkeypatch.setattr(tempfile, "NamedTemporaryFile", None)  # it creates 0600 files
+    extract._write(target, EMPTY)
+    assert json.loads(target.read_text(encoding="utf-8")) == EMPTY
+    blocked = tmp_path / "b.json"
+    blocked.mkdir()
+    with pytest.raises(OSError):
+        extract._write(blocked, EMPTY)
+    assert not list(tmp_path.glob("*.tmp"))
+
+
+def test_file_failing_twice_is_counted_once(model, tmp_path, capsys):
+    cvs, out = tmp_path / "in", tmp_path / "out"
+    cvs.mkdir()
+    (cvs / "a.pdf").write_bytes(b"garbage")
+    (out / "a.json").mkdir(parents=True)
+    assert extract.extract_folder(cvs, out) == 1
+    assert "extracted 0 of 1" in capsys.readouterr().out

@@ -114,20 +114,31 @@ def _write(name, value):
     os.replace(f.name, CACHE / name)
 
 
-def generate(prompt: str, schema: dict, *, files: list[Path] = (), model: str | None = None,
-             run: int = 0) -> dict:
-    """Return {"data", "usage", "secs", "model", "cached"}; data matches schema."""
-    prompt = _clean(prompt)
-    cfg = config.load()
-    model = model or cfg["RIS_MODEL"]
+def _request(prompt, schema, files, model, run):
+    """Return (generationConfig, inline file parts, cache file name)."""
     generation = {"responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": schema}}}
     parts, hashes = [], []
     for path in map(Path, files):
         data, mime = path.read_bytes(), MIME[path.suffix.lower()]
         parts.append({"inlineData": {"mimeType": mime, "data": base64.b64encode(data).decode()}})
         hashes.append([mime, hashlib.sha256(data).hexdigest()])
-    name = _cache_name({"model": model, "prompt": prompt, "generationConfig": generation,
+    name = _cache_name({"model": model, "prompt": _clean(prompt), "generationConfig": generation,
                         "files": hashes, "run": run})
+    return generation, parts, name
+
+
+def recorded(prompt: str, schema: dict, *, files: list[Path] = (), model: str, run: int = 0) -> bool:
+    """Whether generate() would answer this request from recordings/."""
+    return not LIVE and (RECORDINGS / _request(prompt, schema, files, model, run)[2]).is_file()
+
+
+def generate(prompt: str, schema: dict, *, files: list[Path] = (), model: str | None = None,
+             run: int = 0) -> dict:
+    """Return {"data", "usage", "secs", "model", "cached"}; data matches schema."""
+    prompt = _clean(prompt)
+    cfg = config.load()
+    model = model or cfg["RIS_MODEL"]
+    generation, parts, name = _request(prompt, schema, files, model, run)
     if hit := _read(name):
         return hit | {"cached": True}
     body = {"contents": [{"role": "user", "parts": [*parts, {"text": prompt}]}], "generationConfig": generation}

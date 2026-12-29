@@ -88,3 +88,32 @@ def test_match_quote_misses():
     assert match_quote("at\nLed a team of five engineers", page) is None
     assert match_quote("", page) is None
     assert match_quote(" \n ", page) is None
+
+
+def test_find_resumes_skips_hidden_and_macos_junk(tmp_path):
+    for name in ["cv.pdf", "._cv.pdf", ".hidden/x.pdf", "__MACOSX/cv.pdf", "sub/.y.png"]:
+        (tmp_path / name).parent.mkdir(exist_ok=True)
+        (tmp_path / name).write_bytes(b"")
+    assert find_resumes(tmp_path) == [("cv", tmp_path / "cv.pdf")]
+
+
+@pytest.mark.parametrize("cover, text, rotate, scanned", [
+    (1.0, "x" * 80, 0, True), (1.0, "x" * 80, 90, True), (0.2, "x" * 80, 0, False),
+    (1.0, "x\n" * 250, 0, False), (0.0, "x" * 80, 0, False),
+])
+def test_load_pages_image_with_a_little_text(tmp_path, cover, text, rotate, scanned):
+    path = tmp_path / "a.pdf"
+    with pymupdf.open() as doc:
+        page = doc.new_page()
+        if cover:
+            pixmap = pymupdf.Pixmap(pymupdf.csRGB, pymupdf.IRect(0, 0, 8, 8), False)
+            box = pymupdf.Rect(0, 0, page.rect.width, page.rect.height * cover)
+            page.insert_image(box, pixmap=pixmap, keep_proportion=False)
+        page.insert_text((20, 20), text, fontsize=2)
+        page.set_rotation(rotate)
+        doc.save(path)
+    assert load_pages(path)[0].scanned is scanned
+
+
+def test_norm_folds_curly_quotes():
+    assert norm("\u2018a\u2019 \u201cb\u201d") == "'a' \"b\""
