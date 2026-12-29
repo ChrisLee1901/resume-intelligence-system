@@ -130,3 +130,21 @@ def test_curly_quotes_and_degree_separators_are_equivalent():
     # other fields keep their separators
     assert f1(degree("a", "Uni, Hanoi"), degree("a", "Uni in Hanoi"), "education.institution") == 0
     assert f1(resume(name="O\u2019Brien \u201cBo\u201d"), resume(name="O'Brien \"Bo\""), "name") == 1
+
+
+def test_list_counts_people_named_in_the_answer():
+    names = {"a": "Tr\u1ea7n \u0110\u1ee9c Anh", "b": "Jo Reyes-Hart", "c": "Ann Lee", "d": None}
+    gold = [q("l", "list", candidates=["a", "b"], sources=[("a", 1)])]
+    text = "TRAN DUC ANH, Jo\u00a0Reyes\u2011Hart and Ann Lee. Not Ann Leeson."
+    row = score_qa(gold, {"l": a(text, ("a", 1))}, names)["per_question"]["l"]
+    assert row["list_precision"] == 2 / 3 and row["list_recall"] == 1
+    part = score_qa(gold, {"l": a("Reyes-Hart; Joann Lee")}, names)["per_question"]["l"]
+    assert part["list_recall"] == 0  # only a whole full name counts
+    refused = score_qa(gold, {"l": a(text, answerable=False)}, names)["per_question"]["l"]
+    assert refused["list_recall"] == 0
+
+
+def test_naming_the_loser_does_not_fail_a_comparison():
+    gold = [q("j", "jd", candidates=["a"], accept=[["An"]], sources=[("a", 1)])]
+    out = score_qa(gold, {"j": a("An, because Binh lacks AWS.", ("a", 1), ("b", 1))}, {"a": "An", "b": "Binh"})
+    assert out["per_question"]["j"]["correct"]

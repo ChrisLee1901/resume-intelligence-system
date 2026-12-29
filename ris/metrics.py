@@ -2,6 +2,7 @@
 import json
 import random
 import re
+import unicodedata
 from collections import Counter
 from difflib import SequenceMatcher
 
@@ -32,10 +33,12 @@ METRICS = {
                 "averaged over answerable questions; list questions are reported separately.",
     "mrr@10": "1 / rank of the first source (resume, page) among the top 10 distinct pairs, 0 if none, averaged.",
     "answer_accuracy": "Share of answerable non-list questions whose answer contains a string from every "
-                       "accept group and no reject string (case-insensitive); a refusal counts as wrong.",
-    "list_precision": "Share of resumes cited for a list question that are expected candidates, averaged over "
-                      "list questions; 0 if the answer contains a reject string.",
-    "list_recall": "Share of expected candidates that are cited, averaged over list questions.",
+                       "accept group and no reject string (case-insensitive); a refusal counts as wrong. Other people "
+                       "mentioned or cited do not by themselves fail it: a correct comparison may name the loser.",
+    "list_precision": "Share of predicted resumes that are expected candidates, averaged over list questions; "
+                      "predicted = resumes cited plus those whose full candidate name is in the answer (ignoring "
+                      "case, diacritics and hyphens); 0 if the answer contains a reject string.",
+    "list_recall": "Share of expected candidates that are predicted, averaged over list questions.",
     "list_f1": "F1 of list precision and recall per question, then averaged.",
     "citation_precision": "Share of cited (resume, page) pairs that are labelled sources, averaged over "
                           "answerable questions; 0 when the answer cites nothing.",
@@ -172,7 +175,21 @@ def score_retrieval(gold: list[dict], ranked: dict[str, list[tuple[str, int]]]) 
     return {**out, "list": listed}
 
 
-def _score_answer(question: dict, answer: dict | None) -> dict:
+def _plain(text: str) -> str:
+    """norm without diacritics, hyphens read as spaces, for finding names."""
+    text = unicodedata.normalize("NFD", norm(text).replace("đ", "d"))
+    return " ".join("".join(c for c in text if not unicodedata.combining(c)).replace("-", " ").split())
+
+
+def _named(text: str, names: dict[str, str], cited: set[str]) -> set[str]:
+    """Resume ids whose full candidate name appears in text."""
+    text = _plain(text)
+    plain = {r: _plain(n) for r, n in names.items() if n}
+    taken = {plain.get(r) for r in cited}  # a namesake of a cited resume is that person, already counted
+    return {r for r, n in plain.items() if n and n not in taken and re.search(rf"(?<!\w){re.escape(n)}(?!\w)", text)}
+
+
+def _score_answer(question: dict, answer: dict | None, names: dict[str, str]) -> dict:
     """The scores that apply to this question; a missing answer is wrong and not a refusal."""
     answer = answer or {}
     refused = answer.get("answerable") is False
@@ -188,6 +205,8 @@ def _score_answer(question: dict, answer: dict | None) -> dict:
            "citation_recall": len({r for r, _ in cited & sources}) / len(resumes) if resumes else 0.0}
     if question.get("type") == "list" and question.get("candidates") is not None:
         expected, got = set(question["candidates"]), {r for r, _ in cited}
+        if not refused:
+            got |= _named(str(answer.get("answer") or ""), names, got)
         hit = 0 if rejected else len(expected & got)
         row["list_precision"] = hit / len(got) if got else 0.0
         row["list_recall"] = hit / len(expected) if expected else 0.0
@@ -198,9 +217,9 @@ def _score_answer(question: dict, answer: dict | None) -> dict:
     return row
 
 
-def score_qa(gold: list[dict], answers: dict[str, dict]) -> dict:
-    """answers: {question id: answer line}."""
-    rows = {q["id"]: _score_answer(q, answers.get(q["id"]))
+def score_qa(gold: list[dict], answers: dict[str, dict], names: dict[str, str] | None = None) -> dict:
+    """answers: {question id: answer line}; names: {resume_id: candidate name}, for list questions."""
+    rows = {q["id"]: _score_answer(q, answers.get(q["id"]), names or {})
             for q in sorted(gold, key=lambda x: str(x["id"]))}
     keys = {"answer_accuracy": "correct"}
     names = ("answer_accuracy", "list_precision", "list_recall", "list_f1", "citation_precision",
