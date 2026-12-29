@@ -51,6 +51,15 @@ def main() -> None:
             sys.exit(1 if retrieve.index_folder(args.input) else 0)
         except (OSError, gemini.ApiError) as e:
             sys.exit(f"error: cannot build the index: {e}")
+    if args.command == "ask":
+        from ris import answer, retrieve
+
+        if not (retrieve.INDEX / retrieve.FILE).is_file():
+            sys.exit("error: no index yet. Run first: python run.py index --input <dir>")
+        try:
+            sys.exit(1 if answer.answer_file(args.questions, args.output, retrieve.INDEX) else 0)
+        except (OSError, ValueError) as e:
+            sys.exit(f"error: cannot answer the questions: {e}")
     sys.exit(f"error: '{args.command}' is not implemented yet")
 
 
