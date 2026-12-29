@@ -40,7 +40,8 @@ label was found among the failing items; the labels of passing items were not ch
   only checks that a quote exists in the resume, and the quotes were e-mail addresses, which exist but prove nothing
   about a missing phone. Đỗ Gia Bách was in the verdicts but not in the model's sentence, so code appended him.
 - **Hypothesis:** in these four the phone is on a separate line from the e-mail. That is not the whole reason: p01,
-  p04, p05 and p13 have the same layout and were judged correctly.
+  p04, p05 and p13 have the same layout and were judged correctly. The judgement is also unstable: the same request
+  sent a second time (`shipped_run1` in `metrics.json`) named exactly the four expected people.
 - **Possible fix:** answer "has no phone / e-mail" from the extracted fields. The extracted `phone` is null for exactly
   the four expected people, so this would have been right here.
 
@@ -68,7 +69,8 @@ label was found among the failing items; the labels of passing items were not ch
 - **Stage:** refusal.
 - **Cause (verified):** the model contradicts itself: the text refuses, the flag does not. Code trusts the flag.
 - **Hypothesis:** the flag is written after the verdicts, and a matching verdict with a related quote (the team of 11)
-  pulls it to true. The same error appeared in one of the earlier dev rounds and not in others.
+  pulls it to true. The same error appeared in one of the earlier dev rounds and not in others, and again in
+  `shipped_run1`.
 - **Possible fix:** a second, short check when the answer text says the fact is not stated, or a required field that
   holds the exact fact asked for and may be null.
 
@@ -141,4 +143,4 @@ label was found among the failing items; the labels of passing items were not ch
 - **Scans are harder to verify.** Four of 25 resumes (p02, p09, p14, p18) are transcribed with no line breaks on page 1,
   so the index cannot split that page into sections. No scored question fails because of it.
 - **The sample is small.** With 8 list questions and 8 unanswerable ones, one error moves a score by several points;
-  q23 and q31 also changed between runs.
+  q23 and q31 also changed between tuning rounds, and q12 between the two final runs (`docs/experiments.md`).
