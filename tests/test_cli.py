@@ -51,7 +51,7 @@ def test_missing_key_names_variable_and_env_file(cli):
 
 
 def test_key_is_never_printed(cli):
-    result = cli("index", "--input", ".", GEMINI_API_KEY="sekret")
+    result = cli("ask", "--questions", "run.py", "--output", "a.jsonl", GEMINI_API_KEY="sekret")
     assert "not implemented" in one_line_error(result)
     assert "sekret" not in result.stdout + result.stderr
 

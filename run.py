@@ -44,6 +44,13 @@ def main() -> None:
             sys.exit(1 if extract.extract_folder(args.input, args.output) else 0)
         except OSError as e:
             sys.exit(f"error: cannot write output: {e}")
+    if args.command == "index":
+        from ris import gemini, retrieve
+
+        try:
+            sys.exit(1 if retrieve.index_folder(args.input) else 0)
+        except (OSError, gemini.ApiError) as e:
+            sys.exit(f"error: cannot build the index: {e}")
     sys.exit(f"error: '{args.command}' is not implemented yet")
 
 
