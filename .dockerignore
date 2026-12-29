@@ -1,0 +1,14 @@
+# secrets and local state
+**/.env
+.git
+.venv
+.ris
+.superpowers
+# not part of the program
+**/__pycache__
+.pytest_cache
+graphify-out
+out
+handoff.md
+smoke
+docs/superpowers

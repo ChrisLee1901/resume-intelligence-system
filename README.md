@@ -1,5 +1,135 @@
 # Resume Intelligence System
 
-Extracts structured data from resumes and answers questions about candidates with cited sources.
+Extracts structured data from resumes (text PDF, scanned PDF, JPG/PNG) into JSON and answers questions about the
+candidates, citing resume and page. Command-line only. The models run on the Gemini API.
 
-Work in progress.
+## Setup
+
+Get a Gemini API key from Google AI Studio, then copy the example settings and put the key in `GEMINI_API_KEY`:
+
+```
+cp .env.example .env
+```
+
+`.env` is read from the project folder; environment variables override it.
+
+With [uv](https://docs.astral.sh/uv/) (Python 3.12):
+
+```
+uv sync --frozen --no-dev
+```
+
+With Docker:
+
+```
+docker build -t resume-intelligence .
+```
+
+## The four commands
+
+```
+uv run --no-dev run.py extract --input data/resumes --output out/extracted
+uv run --no-dev run.py index   --input data/resumes
+uv run --no-dev run.py ask     --questions labels/qa_gold.jsonl --output out/answers.jsonl
+uv run --no-dev run.py eval    --labels labels/ --output metrics.json
+```
+
+(With the virtual environment activated, `python run.py ...` is the same.)
+
+- `extract` writes one `<resume_id>.json` per file, following `resume.schema.json`. The id is the file name without
+  its extension (with the extension appended if two files share a name). Subfolders are included.
+- `index` takes the folder of resume files, not the `extract` output. It reuses what `extract` already did and
+  writes `.ris/index`.
+- `ask` reads one JSON object per line with `id` and `question`, and writes
+  `{"id", "answer", "citations": [{"resume_id", "page", "quote"}], "answerable"}`. It needs `index` first.
+  Questions about "the job" or "the role" are judged against `job_description.md`.
+- `eval` scores the system on `labels/` and needs no key for the committed dataset (see below).
+
+`extract`, `index` and `ask` stop with an error if no key is set.
+
+### In Docker
+
+These work as written in PowerShell and in bash (in Git Bash on Windows, run `export MSYS_NO_PATHCONV=1` first).
+`.ris/` must be mounted: it holds the index and the response cache, which are otherwise lost with the container.
+
+```
+docker run --rm --env-file .env -v "${PWD}/data/resumes:/app/input:ro" -v "${PWD}/.ris:/app/.ris" -v "${PWD}/out:/app/out" resume-intelligence extract --input input --output out/extracted
+
+docker run --rm --env-file .env -v "${PWD}/data/resumes:/app/input:ro" -v "${PWD}/.ris:/app/.ris" resume-intelligence index --input input
+
+docker run --rm --env-file .env -v "${PWD}/labels/qa_gold.jsonl:/app/questions.jsonl:ro" -v "${PWD}/.ris:/app/.ris" -v "${PWD}/out:/app/out" resume-intelligence ask --questions questions.jsonl --output out/answers.jsonl
+
+docker run --rm -v "${PWD}/.ris:/app/.ris" -v "${PWD}/out:/app/out" resume-intelligence eval --labels labels/ --output out/metrics.json
+```
+
+Replace `data/resumes` and `labels/qa_gold.jsonl` with your own folder and file. Mount the resume folder at the same
+place for `extract` and `index`. The key is passed only at run time (`--env-file`, or `-e GEMINI_API_KEY`); `.env` is
+not copied into the image. The image does contain `labels/`, `data/`, `recordings/` and `job_description.md` as they
+were at build time. On Linux, add `--user "$(id -u):$(id -g)"` and create `.ris/` and `out/` first, so the files
+belong to you.
+
+## Settings
+
+| Name | Default | Meaning |
+|---|---|---|
+| `GEMINI_API_KEY` | none | API key |
+| `RIS_MODEL` | `gemini-3.5-flash-lite` | extraction and answering |
+| `RIS_FALLBACK_MODEL` | `gemini-3.1-flash-lite` | used by `extract`, `index` and `ask` once the daily quota of `RIS_MODEL` is used up (`eval` stops instead) |
+| `RIS_EMBED_MODEL` | `gemini-embedding-2` | embeddings (768 dimensions), combined with BM25 for retrieval |
+| `RIS_RPM` | 12 | generate requests per minute |
+| `RIS_TPM` | 200000 | generate input tokens per minute |
+| `RIS_EMBED_TPM` | 25000 | embedding tokens per minute |
+| `RIS_MAX_CONTEXT_TOKENS` | 60000 | size limit of the resume passages in one question |
+
+On a key with a small quota, lower both `RIS_TPM` and `RIS_MAX_CONTEXT_TOKENS`. The passages sent with a question are
+limited to the smaller of `RIS_MAX_CONTEXT_TOKENS` and 3/4 of `RIS_TPM`, by taking fewer passages per resume (never
+fewer than one, so no resume is dropped).
+
+## Cost
+
+Computed from the token counts in `metrics.json` (`usage`) at the paid standard tier prices recorded there (read on
+2026-12-29): `gemini-3.5-flash-lite` USD 0.30 input / 2.50 output per million tokens, `gemini-embedding-2` USD 0.20.
+
+| Step | Measured | USD measured | Basis for 30 resumes | USD for 30 resumes |
+|---|---|---|---|---|
+| Extraction | 25 resumes: 42,230 in, 35,564 out | 42,230 x 0.30/1M + 35,564 x 2.50/1M = 0.1016 | x 30/25 | 0.122 |
+| Embeddings | 205 texts, about 25,199 tokens | 25,199 x 0.20/1M = 0.0050 | x 30/25 (upper bound, includes the questions) | 0.006 |
+| 32 questions | 32 calls: 583,551 in, 17,092 out | 583,551 x 0.30/1M + 17,092 x 2.50/1M = 0.2178 | x 30/25, if prompts grow with the number of resumes | 0.261 |
+
+So processing 30 resumes costs about **USD 0.13**, and each question about them about USD 0.008 (USD 0.39 for 30
+resumes and 32 questions). These are estimates from 25 synthetic resumes; longer resumes cost more, and failed
+attempts and embedding token counts are not measured exactly.
+
+## Free tier
+
+Observed for `gemini-3.5-flash-lite` while building this: 15 requests per minute and 500 requests per day, counted per
+Google Cloud project, not per key. Limits can change; check yours in AI Studio.
+
+**Use a billed key for real people's resumes.** On the free tier Google may use the content you send to improve its
+products. The dataset here is synthetic.
+
+## Recorded responses, `--record` and `--live`
+
+`recordings/` holds the model replies for the committed dataset. Any request identical to a recorded one is answered
+from there, then from `.ris/cache`, and only otherwise sent to the API. So `eval` reproduces the scores in
+`metrics.json` without a key and ends with `262 replayed from recorded API responses, 0 live`. If you change the
+resumes, the labels' questions, a prompt or a model, the missing replies need a key.
+
+- `eval --live` ignores recordings and cache and calls the API again (needs a key; scores can differ, model output
+  varies).
+- `eval --record` copies the replies used into `recordings/`. In Docker, also mount `recordings/` or they are lost.
+
+## Known behaviour
+
+- A file that cannot be processed does not stop the batch. `extract` writes an empty result for it; `index` leaves
+  it out but still writes the index for the rest. Both then exit with code 1.
+- If the daily quota runs out during `index`, the previous index is left unchanged.
+- If embedding fails, `index` and `ask` print a warning and use BM25 only. `eval` stops instead.
+- `ask` writes an error line for a question that fails and exits with code 1.
+
+## More
+
+`docs/tuning.md` (tuning log on the dev split), `data/ATTRIBUTION.md` (where the resumes come from),
+`labels/PROVENANCE.md` (who labelled what).
+
+Tests: `uv run pytest`.
