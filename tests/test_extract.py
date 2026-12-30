@@ -278,7 +278,8 @@ def test_scans_and_images_are_read_at_high_resolution(model, monkeypatch, tmp_pa
 
 
 @pytest.mark.parametrize("printed, want", [("Hillside College · Austin, TX", "Hillside College"),
-                                           ("Khoa CNTT · Đại học Hillside", "Khoa CNTT · Đại học Hillside")])
+                                           ("Khoa CNTT · Đại học Hillside", "Khoa CNTT · Đại học Hillside"),
+                                           ("Khoa CNTT · ĐH Hillside", "Khoa CNTT · ĐH Hillside")])
 def test_a_city_after_a_dot_is_not_part_of_a_name(model, tmp_path, printed, want):
     school = {"degree": "BSc · Physics", "start_date": None, "end_date": None, "page": 1, "quote": "Hillside"}
     model.replies = [EMPTY | {"education": [school | {"institution": printed}]}]

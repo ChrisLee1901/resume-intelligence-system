@@ -86,7 +86,7 @@ def date(value: str | None, *, end: bool = False) -> str | None:
     return f"{year}-{month:02}" if 1 <= month <= 12 else year
 
 
-ORGANISATION = re.compile(r"\b(?:đại học|cao đẳng|học viện|trường|viện|công ty|tập đoàn|ngân hàng|bệnh viện|university|college|"
+ORGANISATION = re.compile(r"\b(?:đại học|đh|cao đẳng|cđ|tnhh|học viện|trường|viện|công ty|tập đoàn|ngân hàng|bệnh viện|university|college|"
                           r"school|institute|academy|hospital|bank|company|group|corporation|inc|ltd|llc|jsc)\b", re.I)
 
 

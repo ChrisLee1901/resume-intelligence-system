@@ -87,10 +87,10 @@ belong to you.
 | `RIS_RPM` | 12 | requests per minute, counted separately for generate and for embedding |
 | `RIS_TPM` | 200000 | generate input tokens per minute |
 | `RIS_EMBED_TPM` | 25000 | embedding tokens per minute |
-| `RIS_MAX_CONTEXT_TOKENS` | 60000 | target size of the resume passages when a question is read from every resume |
+| `RIS_MAX_CONTEXT_TOKENS` | 60000 | target size of the resume passages when a question is read from every resume, or from those that pass its conditions |
 
 On a key with a small quota, lower `RIS_TPM`; the passage limit follows. The target size of the passages sent with a
-question read from every resume is the smaller of `RIS_MAX_CONTEXT_TOKENS` and 3/4 of `RIS_TPM`, reached by taking fewer passages per resume.
+question that is not only about named people is the smaller of `RIS_MAX_CONTEXT_TOKENS` and 3/4 of `RIS_TPM`, reached by taking fewer passages per resume.
 It is not a hard limit: at least one passage of every resume is kept, and the resumes of people named in the
 question are always read whole. Resumes selected by conditions are read whole as long as they fit.
 

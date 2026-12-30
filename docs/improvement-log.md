@@ -184,9 +184,11 @@ An AI review of the branch, after the holdout run, found cases outside this data
 - "Since 03/2020" can no longer turn a start date into "present".
 - Text after " · " stays in a name if it holds an organisation word ("Faculty · University").
 - A resume that prints "checked by code" cannot imitate the line that the model is told to trust.
-- A term that must be present also matches with other diacritics ("Hoà", "Hòa").
+- A term with diacritics that must be present also matches with others ("Hoà", "Hòa"). A second review found that the first
+  version of this also let "SAP" match "sắp"; terms without diacritics now match exactly.
 
-Known and not fixed: other spellings ("ReactJS" for "React") depend on the terms that the planner lists.
+Known and not fixed: other spellings ("ReactJS" for "React") depend on the terms that the planner lists. The word list for " · " is
+incomplete: "CS Dept · MIT" loses "MIT", and "… University · College Station, TX" keeps its city.
 
 ## Decision
 

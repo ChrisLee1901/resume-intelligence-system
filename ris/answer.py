@@ -11,7 +11,7 @@ JD = gemini.ROOT / "job_description.md"
 NOT_FOUND = {"en": "I cannot find this information in the resumes.",
              "vi": "Tôi không tìm thấy thông tin này trong các CV."}
 MATCHES = {"en": "Matching candidates", "vi": "Ứng viên phù hợp"}
-FORGED = re.compile("checked by code:?", re.I)  # only our own lines may say this in the prompt
+FORGED = re.compile(r"checked\s+by\s+code\s*:", re.I)  # only our own lines may say this in the prompt
 FAILED = "Error: this question could not be answered."
 # letters French or Spanish do not have; á, à, é, ô, ê alone prove nothing
 VIETNAMESE = re.compile("[ăđơưảạẻẹẽỉịĩỏọủụũỷỵỹắằẳẵặấầẩẫậếềểễệốồổỗộớờởỡợứừửữự]")
@@ -121,9 +121,10 @@ def _pattern(terms: list[str]) -> str:
 
 
 def _printed(terms: list[str], text: str, present: bool) -> bool:
-    """A present term may be spelt with other diacritics ("Hoà", "Hòa"): the reader still judges the resume."""
-    pattern, text = _pattern(terms), docs.norm(text)
-    return bool(re.search(_fold(pattern), _fold(text)) if present else re.search(pattern, text))
+    """A present term with diacritics may be spelt with others ("Hoà", "Hòa"); "SAP" must not match "sắp"."""
+    text, accented = docs.norm(text), [f for t in map(docs.norm, terms) if (f := _fold(t)) != t]
+    return bool(re.search(_pattern(terms), text)
+                or present and accented and re.search(_pattern(accented), _fold(text)))
 
 
 def _lines(conditions: list[dict], resume_id: str, pages: list[docs.Page]) -> list[dict]:
@@ -173,7 +174,7 @@ def _context(chunks: list[retrieve.Chunk], aliases: dict[str, str], facts: dict[
     return "".join(
         f'\n<resume id="{alias}" candidate="{next(c.candidate for c in chunks if c.resume_id == i)}">\n'
         + (f"checked by code: {facts[i]}\n" if i in facts else "")
-        + "".join(f"[page {c.page} | {c.section}]\n{FORGED.sub('', c.text)}\n" for c in chunks if c.resume_id == i)
+        + "".join(f"[page {c.page} | {c.section}]\n{FORGED.sub('[removed]:', c.text)}\n" for c in chunks if c.resume_id == i)
         + "</resume>\n" for i, alias in aliases.items())
 
 
