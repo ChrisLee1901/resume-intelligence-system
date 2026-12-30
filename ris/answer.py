@@ -88,27 +88,10 @@ def _named(question: str, resumes: dict) -> tuple[set[str], str]:
     return named, rest
 
 
-PROFILE_PROMPT = """- "profile" lists the main fields read from the whole resume. A field shown as "none" is absent from that resume, so
-  the profile may be used to judge what a resume lacks. Quotes never come from it, only from the excerpts.
-"""
-
-
-def _profile(data: dict) -> str:
-    """The extracted fields in a few lines; "none" for what the resume does not give."""
-    def entries(key, *fields):
-        return "; ".join(", ".join(str(e[f]) for f in fields if e.get(f)) for e in data.get(key) or []) or "none"
-    return (f"phone: {data.get('phone') or 'none'} | e-mail: {data.get('email') or 'none'}\n"
-            f"jobs: {entries('experience', 'title', 'company', 'start_date', 'end_date')}\n"
-            f"education: {entries('education', 'degree', 'institution', 'start_date', 'end_date')}\n"
-            f"projects: {entries('projects', 'name')}\n"
-            f"certifications: {entries('certifications', 'name', 'date')}\n")
-
-
-def _context(chunks: list[retrieve.Chunk], aliases: dict[str, str], resumes: dict | None = None) -> str:
+def _context(chunks: list[retrieve.Chunk], aliases: dict[str, str]) -> str:
     """The excerpts of each resume; `chunks` must be in document order."""
     return "".join(
         f'\n<resume id="{alias}" candidate="{next(c.candidate for c in chunks if c.resume_id == i)}">\n'
-        + (f"<profile>\n{_profile(resumes[i]['data'])}</profile>\n" if resumes else "")
         + "".join(f"[page {c.page} | {c.section}]\n{c.text}\n" for c in chunks if c.resume_id == i)
         + "</resume>\n" for i, alias in aliases.items())
 
@@ -140,7 +123,6 @@ def passages(text: str, ranked: list[retrieve.Chunk], resumes: dict, *, mode: st
 
 def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "per_resume", k: int = 8,
            verdicts_first: bool = True, run: int = 0, fallback: bool = True, strict: bool = False,
-           profile: bool = False, fixed_order: bool = False,
            quotes: list | None = None, sent: list | None = None) -> dict:
     """One answer line. Only the question's "id" and "question" are used.
 
@@ -159,12 +141,10 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
         sent += [(c.resume_id, c.page) for c in chunks]
     schema = SCHEMA if verdicts_first else ANSWER_FIRST
     ids = list(dict.fromkeys(c.resume_id for c in chunks))  # best resume first
-    if fixed_order:  # the same prompt start for every question, which the API can cache
-        ids = [i for i in resumes if i in ids]
     aliases = {i: f"R{n}" for n, i in enumerate(ids, 1)}
     real = {alias: i for i, alias in aliases.items()}
-    prompt = PROMPT + (PROFILE_PROMPT if profile else "") + (JD_PROMPT.format(jd) if jd else "")
-    prompt += _context(sorted(chunks, key=index["chunks"].index), aliases, resumes if profile else None)
+    prompt = PROMPT + (JD_PROMPT.format(jd) if jd else "")
+    prompt += _context(sorted(chunks, key=index["chunks"].index), aliases)
     prompt += f"\nResume ids: {', '.join(real)}\nQuestion: {text}\n"
 
     def verdicts_of(data: dict) -> dict:

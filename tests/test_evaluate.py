@@ -259,3 +259,58 @@ def test_an_unusable_extra_resume_is_scored_as_misses_and_listed(world, monkeypa
     scores = report["scores"]["extraction_extra"]
     assert [scores[kind]["strict"]["fields"]["name"]["fn"] for kind in ("text_pdf", "image")] == [1, 1]
     assert len(world.requests) == 6  # the broken file is never sent
+
+
+def add_holdout(world):
+    labels = world.path / "labels"
+    (world.path / "later").mkdir()
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((50, 50), "Jane Doe\nA resume nobody has seen, with a scribble")
+        doc.save(world.path / "later" / "late.pdf")
+    (labels / "holdout").mkdir()
+    (labels / "holdout" / "config.json").write_text('{"resumes": "../../later"}', encoding="utf-8")
+    (labels / "holdout" / "ie_gold.json").write_text(
+        '{"late": {"split": "holdout", "name": "Jane Doe", "skills": ["Python", "SQL"]}}', encoding="utf-8")
+    question = json.loads((labels / "qa_gold.jsonl").read_text(encoding="utf-8"))
+    (labels / "qa_holdout.jsonl").write_text(
+        json.dumps(question | {"id": "h1", "split": "holdout", "question": "Which language does Jane Doe use?"}) + "\n",
+        encoding="utf-8")
+
+
+def test_second_round_is_scored_before_and_after(world, capsys):
+    plain = world.run()
+    add_holdout(world)
+
+    def handler(request):  # the first version misses a row of skills that the current one splits
+        response = fake_api(request)
+        body = json.loads(request.content)
+        if "contents" in body and "inlineData" in body["contents"][0]["parts"][0]:
+            current = "technologies" in json.dumps(body["generationConfig"])
+            return httpx.Response(200, json=json.loads(response.text.replace(
+                '[\\"Python\\"]', '[\\"Python, SQL\\"]' if current else '[\\"Python\\"]')))
+        return response
+
+    world.handler = handler
+    report = world.run(record=True)
+    change = report["extraction_change"]
+    assert list(change) == ["main", "holdout"]
+    recall = {v: change["holdout"][v]["strict"]["fields"]["skills"]["recall"] for v in ("before", "after")}
+    assert recall == {"before": 0.5, "after": 1.0}
+    assert change["holdout"]["after"]["usage"]["calls"] == 1
+    assert report["qa_new"]["holdout"]["answer_accuracy"]["value"] == 1.0 and report["qa_new"]["tune"]["n"] == 0
+    assert report["scores"] == plain["scores"] and report["experiments"] == plain["experiments"]
+
+    for path in (world.path / "cache").iterdir():
+        path.unlink()
+    world.cfg["GEMINI_API_KEY"] = ""
+    again = world.run()
+    assert (again["extraction_change"], again["qa_new"]) == (change, report["qa_new"])
+
+
+def test_a_failure_in_the_second_round_keeps_the_main_scores(world, capsys):
+    plain = world.run()
+    add_holdout(world)
+    world.handler = lambda request: httpx.Response(429, text="PerDay")
+    report = world.run()
+    assert report["scores"] == plain["scores"] and "extraction_change" not in report and "qa_new" not in report
+    assert "extraction_change and qa_new left out" in capsys.readouterr().err

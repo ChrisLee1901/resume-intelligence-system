@@ -26,6 +26,11 @@ DEFINITIONS = {
                     "file type among its source resumes; unanswerable questions have none.",
     "extraction_extra": "Extraction scores of the resumes labelled in labels/extra, by file type. They are not in the "
                         "corpus that retrieval and the questions run on, and not in any other score or count.",
+    "extraction_change": "Extraction by the first version of the prompt and post-processing (before) and by the current one "
+                         "(after): the resumes in labels, labels/extra and labels/holdout. The holdout was labelled "
+                         "before either version had run on it.",
+    "qa_new": "The shipped system on questions written after it was finished (labels/qa_tune.jsonl, "
+              "labels/qa_holdout.jsonl), over the same resumes.",
     "quote_match": "Share of the quotes as the model wrote them, before any repair, found on the page it named "
                    "(on_claimed_page) or on any page of that resume (on_any_page), after the strict text "
                    "normalization. On scanned pages the page text is the model's own transcription.",
@@ -142,6 +147,37 @@ def _extra(labels: Path, failed: dict) -> dict:
             "sha256": hashlib.sha256(gold_bytes).hexdigest()}
 
 
+def _change(labels: Path) -> dict:
+    """Extraction before and after the second round of changes, per group of resumes."""
+    shutil.rmtree(extract.STORE, ignore_errors=True)  # a stored result has no reply to count
+    out = {}
+    for group, folder in (("main", labels), ("extra", labels / "extra"), ("holdout", labels / "holdout")):
+        if not (folder / "ie_gold.json").is_file():
+            continue
+        gold = json.loads((folder / "ie_gold.json").read_text(encoding="utf-8"))
+        paths = dict(docs.find_resumes(_resume_folder(folder)))
+        out[group] = {}
+        for version in ("before", "after"):
+            predicted, calls = {}, []
+            for resume_id in gold:
+                start = len(gemini.LOG)
+                try:
+                    predicted[resume_id] = extract.extract(resume_id, paths[resume_id], fallback=False,
+                                                           v1=version == "before")[0]
+                except gemini.ApiError:
+                    raise
+                except Exception as e:  # scored as all misses
+                    extract._report(f"{resume_id} ({version})", e)
+                if replies := _replies(start):
+                    calls.append(replies)
+            out[group][version] = {**metrics.score_ie(gold, predicted), "usage": _usage(calls)}
+    return out
+
+
+def _questions(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8-sig").split("\n") if line.strip()]
+
+
 def _evaluate(labels: Path) -> dict:
     folder = _resume_folder(labels)
     human_reviewed = _human_reviewed(labels)
@@ -193,9 +229,9 @@ def _evaluate(labels: Path) -> dict:
     pages_of = {data["resume_id"]: pages for data, pages in items}
     raw, results, failed_questions = [], {}, []
 
-    def ask_all(name: str, options: dict) -> dict:
+    def ask_all(name: str, options: dict, questions: list[dict] = qa) -> dict:
         got, calls = {"answers": {}, "ranked": {}, "sent": {}}, []
-        for q in qa:
+        for q in questions:
             def ask():
                 sent = []
                 line = answer.answer({"id": q["id"], "question": q["question"]}, index, **options, fallback=False,
@@ -205,11 +241,11 @@ def _evaluate(labels: Path) -> dict:
 
             start, label = len(gemini.LOG), f"question {q['id']} ({name})"
             try:
-                result = ask() if name == experiments.REPEAT else _try(missing, label, ask)
+                result = ask() if name in (experiments.REPEAT, "new") else _try(missing, label, ask)
             except gemini.DailyQuota:
                 raise
             except gemini.ApiError as e:  # go on, so that one run fills the cache with everything else
-                if name == experiments.REPEAT:
+                if name in (experiments.REPEAT, "new"):
                     raise
                 print(f"error: {label}: {e}", file=sys.stderr)
                 failed_questions.append(label)
@@ -233,6 +269,22 @@ def _evaluate(labels: Path) -> dict:
             extra_failed = {}
             del gemini.LOG[start:]
             print(f"warning: extra resumes left out, the other scores are complete: {e}", file=sys.stderr)
+
+    second, start = {}, len(gemini.LOG)
+    try:  # what the second round of changes did; as above, it must not cost the main scores
+        if (labels / "holdout").is_dir():
+            second["extraction_change"] = _change(labels)
+        if new := [q for name in ("qa_tune", "qa_holdout") if (labels / f"{name}.jsonl").is_file()
+                   for q in _questions(labels / f"{name}.jsonl")]:
+            got = ask_all("new", experiments.CONFIGS["shipped"], new)
+            people = {i: d.get("name") or i for i, d in predicted.items()}
+            second["qa_new"] = {s: metrics.score_qa([q for q in new if s in ("all", q["split"])], got["answers"], people)
+                                for s in ("all", "tune", "holdout")}
+            second["qa_new"]["usage"] = _usage(got["calls"])
+    except gemini.ApiError as e:
+        second = {}
+        del gemini.LOG[start:]
+        print(f"warning: extraction_change and qa_new left out, the other scores are complete: {e}", file=sys.stderr)
 
     # the experiments are a bonus: an API problem in them must not cost the scores of the system itself
     start, problem = len(gemini.LOG), None
@@ -291,6 +343,7 @@ def _evaluate(labels: Path) -> dict:
                             "qa": _rate([_found(quote, page, pages_of[i]) for i, page, quote in raw])},
         },
         **({} if problem else {"experiments": experiments.report(qa, results, names)}),
+        **second,
         "retrieval_facts": experiments.retrieval_facts(qa, index, results["shipped"]["sent"]),
         "definitions": DEFINITIONS,
         "usage": {
