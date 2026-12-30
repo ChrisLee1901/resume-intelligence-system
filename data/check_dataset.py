@@ -83,9 +83,9 @@ def main() -> int:
     extra_config = json.loads((LABELS / "extra/config.json").read_text(encoding="utf-8"))
     extra = json.loads((LABELS / "extra/ie_gold.json").read_text(encoding="utf-8"))
     extra_pages, _ = read_resumes(LABELS / "extra" / extra_config["resumes"])
-    if set(extra) != set(extra_pages) or set(extra) & set(pages):
-        errors.append("extra set: labels and files differ, or an id is also in the corpus")
-    print("extra resumes outside the corpus:", len(extra))
+    if set(extra) - set(extra_pages) or set(extra_pages) & set(pages):
+        errors.append("extra set: a label without a file, or an id that is also in the corpus")
+    print("extra resumes outside the corpus:", len(extra_pages), "not labelled:", sorted(set(extra_pages) - set(extra)))
     unanswerable = sum(q.get("answerable") is False for q in qa)
     for ok, text in [
         (len(pages) >= 20, f"{len(pages)} resumes, need 20"),

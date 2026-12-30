@@ -23,7 +23,22 @@ Because of the Windows fonts, `make_resumes.py` has to run on Windows to reprodu
 
 ## Extra resumes
 
-`resumes_extra/` holds p26 to p29, four one-page text PDFs made with [ReportLab](https://www.reportlab.com/) for the extraction score only. One Claude agent wrote the people and their text; they have no persona file, and the script that made them is not in this repository. E-mail addresses use `example.com`; phone numbers are 555-01xx or `0900 000 xxx`. Embedded font subsets: DejaVu Sans (p26) and DejaVu Serif (p28), DejaVu Fonts License; Carlito (p27, p29), SIL Open Font License 1.1.
+`resumes_extra/` holds ten resumes that are not in the 25-resume corpus.
+
+**p26 to p29** are four one-page text PDFs made with [ReportLab](https://www.reportlab.com/) for the extraction score only. One Claude agent wrote the people and their text; they have no persona file, and the script that made them is not in this repository. E-mail addresses use `example.com`; phone numbers are 555-01xx or `0900 000 xxx`. Embedded font subsets: DejaVu Sans (p26) and DejaVu Serif (p28), DejaVu Fonts License; Carlito (p27, p29), SIL Open Font License 1.1.
+
+**p30 to p35** are six images with harder layouts, rendered by `make_extra.py` from `extra/*.typ`. The author collected 20 real resumes as a layout reference. Only layout patterns were reused, no text or personal data; the originals are neither in this repository nor sent to the API. A Claude agent wrote the content: people, employers, schools, projects and links are invented, certification names and their issuers are mostly real. The phone screenshot (p32), the low resolution (p30) and the scribble over the phone number (p33, no number exists under it) are simulated in code.
+
+| File | Layout | Font drawn |
+|---|---|---|
+| p30.jpg | coloured left sidebar, low resolution | Segoe UI |
+| p31.jpg | dense single column with tables | Times New Roman |
+| p32.jpg | phone screenshot with black bars | Calibri |
+| p33.jpg | dark sidebar, project timeline, covered phone number | Arial |
+| p34.png | rounded headings in a left column, icons without a value | Verdana |
+| p35.png | LaTeX-style academic resume | New Computer Modern |
+
+The icons come from Segoe UI Symbol. These files are images, so no font is embedded.
 
 ## Scans and photos
 
