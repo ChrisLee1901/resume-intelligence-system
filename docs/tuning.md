@@ -1,4 +1,6 @@
-# Tuning log (dev split only)
+# Tuning log of version 1.1 (dev split only)
+
+The second round, after version 1.1, is in `docs/improvement-log.md`. The scores below are not those of the current version.
 
 Model `gemini-3.5-flash-lite`. No test resume or test question was looked at. Scores come from `ris/metrics.py`
 (phase 4 branch, run on this branch's outputs). With 8 dev resumes and 16 dev questions, one item moves a score a lot,

@@ -41,6 +41,8 @@ PowerShell), `python run.py ...` is the same.
   its extension (with the extension appended if two files share a name). Subfolders are included.
 - `index` takes the folder of resume files, not the `extract` output. It reuses what `extract` already did and
   writes `.ris/index`.
+- `ask` first decides whose resumes a question can be about: the people it names, or those that pass conditions which a
+  small model call makes of the question and code checks. It reads these whole, or every resume if nothing can be narrowed.
 - `ask` reads one JSON object per line with `id` and `question`, and writes
   `{"id", "answer", "citations": [{"resume_id", "page", "quote"}], "answerable"}`. It needs `index` first.
   Questions about "the job" or "the role" are judged against `job_description.md`.
@@ -48,7 +50,8 @@ PowerShell), `python run.py ...` is the same.
 - `eval` scores the system on `labels/` and needs no key for the committed dataset (see below). If `labels/extra/`
   exists, extraction is also scored on it, separately and per file type; those resumes are not in the question corpus.
   In this repository it holds 4 simple text PDFs and 6 harder images, all AI-written, AI-labelled and reviewed by
-  the author (`REPORT.md`).
+  the author (`REPORT.md`). `labels/holdout/` (6 resumes), `labels/qa_tune.jsonl` and `labels/qa_holdout.jsonl` are scored
+  too, with the method of version 1.1 next to the current one; no person has reviewed those labels.
 
 `extract`, `index` and `ask` stop with an error if no key is set.
 
@@ -84,12 +87,12 @@ belong to you.
 | `RIS_RPM` | 12 | requests per minute, counted separately for generate and for embedding |
 | `RIS_TPM` | 200000 | generate input tokens per minute |
 | `RIS_EMBED_TPM` | 25000 | embedding tokens per minute |
-| `RIS_MAX_CONTEXT_TOKENS` | 60000 | size limit of the resume passages in one question |
+| `RIS_MAX_CONTEXT_TOKENS` | 60000 | target size of the resume passages when a question is read from every resume |
 
 On a key with a small quota, lower `RIS_TPM`; the passage limit follows. The target size of the passages sent with a
-question is the smaller of `RIS_MAX_CONTEXT_TOKENS` and 3/4 of `RIS_TPM`, reached by taking fewer passages per resume.
-It is not a hard limit: at least one passage of every resume is kept, and all passages of a candidate named in the
-question are added after it.
+question read from every resume is the smaller of `RIS_MAX_CONTEXT_TOKENS` and 3/4 of `RIS_TPM`, reached by taking fewer passages per resume.
+It is not a hard limit: at least one passage of every resume is kept, and resumes selected for a question are always
+read whole.
 
 ## Cost
 
@@ -98,14 +101,15 @@ Computed from the token counts in `metrics.json` (`usage`) at the paid standard 
 
 | Step | Measured | USD measured | Basis for 30 resumes | USD for 30 resumes |
 |---|---|---|---|---|
-| Extraction | 25 resumes: 42,230 in, 35,564 out | 42,230 x 0.30/1M + 35,564 x 2.50/1M = 0.1016 | x 30/25 | 0.122 |
-| Embeddings | 205 texts, about 25,199 tokens | 25,199 x 0.20/1M = 0.0050 | x 30/25 (upper bound, includes the questions) | 0.006 |
-| 32 questions | 32 calls: 583,551 in, 17,092 out | 583,551 x 0.30/1M + 17,092 x 2.50/1M = 0.2178 | x 30/25, if prompts grow with the number of resumes | 0.261 |
+| Extraction | 25 resumes: 57,571 in, 36,674 out | 57,571 x 0.30/1M + 36,674 x 2.50/1M = 0.1090 | x 30/25 | 0.131 |
+| Embeddings | 276 texts, about 29,389 tokens | 29,389 x 0.20/1M = 0.0059 | x 30/25 (upper bound, includes the questions) | 0.007 |
+| 32 questions | 43 calls: 106,338 in, 8,191 out | 106,338 x 0.30/1M + 8,191 x 2.50/1M = 0.0524 | x 30/25, if prompts grow with the number of resumes | 0.063 |
 
-So processing 30 resumes costs about **USD 0.13**, and each question about them about USD 0.008 (USD 0.39 for 30
-resumes and 32 questions). These are estimates from 25 synthetic resumes; longer resumes cost more, and failed
-attempts and embedding token counts are not measured exactly. The question cost assumes one call per question; a
-second call can be sent when verdicts are missing from the first reply (none of the 32 here).
+So processing 30 resumes costs about **USD 0.14**, and each question about them about USD 0.002 (USD 0.20 for 30
+resumes and 32 questions). Two thirds of these questions name a person, which is the cheapest case; the 20 holdout questions
+cost USD 0.0028 each, and one that reads from every resume about USD 0.007. These are estimates from 25 synthetic resumes; longer resumes cost more, and failed
+attempts and embedding token counts are not measured exactly. A question that names nobody takes two calls, and one more
+can be sent when verdicts are missing from the reply.
 
 ## Free tier
 
@@ -119,15 +123,15 @@ products. The dataset here is synthetic.
 
 `recordings/` holds the model replies for the committed dataset. Any request identical to a recorded one is answered
 from there, then from `.ris/cache`, and only otherwise sent to the API. So `eval` reproduces the scores in
-`metrics.json` without a key and prints `463 replayed from recorded API responses, 0 live` (258 generate
-replies and 205 embeddings). If you change the
+`metrics.json` without a key and prints `717 replayed from recorded API responses, 0 live` (441 generate
+replies and 276 embeddings). If you change the
 resumes, the labels' questions, a prompt or a model, the missing replies need a key. Low values of `RIS_TPM` or
 `RIS_MAX_CONTEXT_TOKENS` also change the prompts, so `eval` then needs a key.
 
 - `eval --live` ignores recordings and cache and calls the API again (needs a key; scores can differ, model output
-  varies). It makes 258 generate calls for about USD 1.10, plus embeddings (about USD 0.005). Of these, 67 calls and
-  USD 0.36 are the system's own scores (35 extractions, 32 questions); the rest are the Task 2 experiments. At the default
-  12 requests per minute this takes at least 21 minutes (computed).
+  varies). It makes 441 generate calls for about USD 1.52, plus embeddings (about USD 0.006). Of these, 78 calls and
+  USD 0.21 are the system's own scores (35 extractions, 43 calls for 32 questions); the rest are the Task 2 experiments and
+  the comparison with version 1.1. At the default 12 requests per minute this takes at least 37 minutes (computed).
 - The system's own scores come first. If an experiment then fails with an API error, such as a used-up daily quota,
   `eval` prints a warning and writes `metrics.json` without the `experiments` section. If only the repeated run
   `shipped_run1` fails, only that run is left out. The extra resumes are left out in the same way if the API fails on them.
@@ -142,11 +146,13 @@ resumes, the labels' questions, a prompt or a model, the missing replies need a 
 - If embedding fails, `index` and `ask` print a warning and use BM25 only; `index` then replaces the previous index with
   a BM25-only one, so run `index` again later. `eval` stops instead.
 - `ask` writes an error line for a question that fails and exits with code 1.
+- If the model turns a question into a wrong condition, a matching person can be left out without a warning (error 1 in
+  `REPORT.md`).
 
 ## More
 
 `REPORT.md` (design, results, errors, limitations), `docs/experiments.md` (Task 2), `docs/errors.md` (error analysis),
-`docs/tuning.md` (tuning log on the dev split), `AI_USAGE.md` (what AI did), `data/ATTRIBUTION.md` (where the resumes come from),
+`docs/tuning.md` (tuning log of version 1.1), `docs/improvement-log.md` (what changed after version 1.1, every run and source), `AI_USAGE.md` (what AI did), `data/ATTRIBUTION.md` (where the resumes come from),
 `labels/PROVENANCE.md` (who labelled what).
 
 Tests: `uv run pytest`.

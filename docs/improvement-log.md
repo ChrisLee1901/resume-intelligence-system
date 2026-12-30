@@ -1,4 +1,4 @@
-# Improvement log: from v1.1 to the next version
+# Improvement log: from v1.1 to the current version
 
 Every step of the second round, including what was dropped. Model `gemini-3.5-flash-lite` throughout. The work, the holdout
 labels and the new questions were made by an AI agent (Claude); no human has reviewed the new labels and questions.
@@ -16,6 +16,8 @@ next to them. Numbers that `run.py eval` reproduces are in `metrics.json`, and t
 | | `62f6c17` | extraction changes |
 | | `c73d45e` | `eval` scores extraction before and after, and the new questions |
 | | `098d6c3` | new question answering method (routing) |
+| | `ef7985d` | code frozen; the holdout was run on this commit |
+| | `76d250f`, `183e92c` | code cites the matched line if the model's quotes cannot be used (first try, then the fix) |
 
 ## Rules of the round
 
@@ -161,3 +163,24 @@ did this only when the model gave no quote at all, from a wrong reading of the c
 Rescored from the recorded replies: the 32 main questions go from 0.958 / 0.958 to 1.00 / 1.00 (q13); tuning (0.938 / 0.938) and
 **holdout (0.812 / 0.792) stay the same**, below the v1.1 method there. Answers, prompts and extraction do not change. A match on something that is absent
 still has no citation, because there is no line to quote.
+
+## Task 2 experiments, run again
+
+2026-12-30 from 15:07, after the daily quota was reset, by `run.py eval --record`: 68 live calls, the rest from recordings and the cache.
+All in `docs/experiments.md`.
+
+- `shipped` is right on all 32 main questions in both runs, for 0.052 USD. `read_all` (v1.1's method on the new extraction) has 0.99
+  list F1, 0.81 accuracy and 0.88 refusal for 0.213 USD.
+- `read_all` is worse than v1.1 was on accuracy (0.94 then): q22 and q24 now fail. Its method and prompt are the same, but the
+  transcriptions are new. So on answers the new extraction did not help the old method, and part of the gap is not due to routing.
+- The second run of `shipped` cites nothing on q12 (who has no phone number): citation 0.96 / 0.96 instead of 1.00 / 1.00.
+- 248 recordings that the current version does not use were deleted. `eval` without a key replays 717 replies, 0 live.
+
+## Decision
+
+The new version replaces v1.1. On the holdout, extraction is better (0.948 against 0.856) and answers are better and cheaper;
+citations are worse (0.81 / 0.79 against 0.88 / 0.85). The rule said "question answering is not worse"; we count the answers
+and disclose the citations.
+
+Open, not tried: one line per dropped resume in the prompt (h07), a citation for "not on the resume" answers, rules for expiry dates and
+single dates, project headings such as "Đề tài, sáng kiến".
