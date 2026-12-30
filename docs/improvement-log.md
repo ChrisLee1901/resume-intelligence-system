@@ -1,0 +1,112 @@
+# Improvement log: from v1.1 to the next version
+
+Every step of the second round, including what was dropped. Model `gemini-3.5-flash-lite` throughout. The work, the holdout
+labels and the new questions were made by an AI agent (Claude); no human has reviewed the new labels and questions.
+
+Numbers marked (log) were printed by one-off measuring scripts that are not in the repo, on the resumes and questions named
+next to them. Numbers that `run.py eval` reproduces are in `metrics.json`, and those are the ones to quote.
+
+## Versions
+
+| Version | Commit | What it is |
+|---|---|---|
+| v1.0 | `2f01144` | first tagged version |
+| v1.1 | `68ff461` | extra resumes p26 to p35 scored, labels reviewed by the author, `AI_USAGE.md` restored |
+| branch `improve` | `68d8140` | holdout (6 resumes, 20 questions) and 20 tuning questions, committed before any system had run on the holdout |
+| | `62f6c17` | extraction changes |
+| | `c73d45e` | `eval` scores extraction before and after, and the new questions |
+| | `098d6c3` | new question answering method (routing) |
+
+## Rules of the round
+
+- Choose on: the 8 dev resumes, p30 to p32, the 16 dev questions and the 20 tuning questions (t01 to t20).
+- Holdout: p36 to p41 and h01 to h20. Run once, after the code is frozen. Nothing is changed because of its result.
+- Keep the round only if extraction is better on the holdout and question answering is not worse. Otherwise v1.1 stays.
+- Not clean: the errors of p30 to p35 and of the test questions had been read (`docs/errors.md`) before this round, and some
+  changes answer them. Their scores after this round are not scores on unseen data. For q12 this matters most.
+
+## Where v1.1 was weak
+
+From `metrics.json` of v1.1 and `docs/errors.md`:
+
+| Weakness | Evidence |
+|---|---|
+| Hard images | strict F1 0.908 on p30 to p35, against 0.987 on the 14 main resumes |
+| Questions about what a resume does not say | q12, q31 wrong; q24 right with citations that do not support it |
+| One yes/no for many criteria | q23 wrong in every configuration |
+| Almost no selection | 150 to 156 of 173 passages sent per answerable question; cost grows with the number of resumes |
+
+## Extraction
+
+Strict / relaxed micro F1 (log):
+
+| Step | dev (8) | p30 to p32 | Kept? |
+|---|---|---|---|
+| v1.1 | 0.984 / 0.997 | 0.897 / 0.959 | |
+| Code checks each date against the entry's own quote | 0.987 / 1.000 | 0.897 / 0.959 | yes |
+| Prompt states the labelling rules that were missing | 0.987 | 0.910 | yes, with the next step |
+| Role and technology lines get fields of their own; rows of skills are split in code | 0.994 / 1.000 | 0.947 / 1.000 | yes |
+| Scans and images sent at high resolution | see "Runs" | 0.947 / 1.000 | see "Runs" |
+
+- Date check: compared on 297 dates; 3 corrected, none broken.
+- Resolution: the misread words of p31 and "Duyên Hải" on p19 come out right. The F1 does not move, because other errors
+  remain on the same fields; p19 gained a city in the school name. About 0.0003 USD more per image.
+- v1.1 on the other groups: test 0.991 / 1.000, p26 to p29 0.991, p33 to p35 0.917 / 0.962.
+
+## Question answering, first attempt: change the prompt's content
+
+Answer accuracy / list F1 / correct refusal, USD per question (log). `v0` is v1.1.
+
+| Variant | 16 dev questions | 20 tuning questions | Kept? |
+|---|---|---|---|
+| `v0` | 0.875 / 1.00 / 0.75, 0.0066 (q23, q31 wrong) | all right, 0.0071 | |
+| `v1`: "answerable" written last | same as v0 | worse (t01, t13) | no |
+| `v2`: v1 and a profile of extracted fields per resume, "none" where empty | 1.00 / 1.00 / 0.75, 0.0080 (q31) | all right | no |
+| `v3`: v2 and a fixed resume order | 1.00 / 1.00 / 0.75, 0.0081 (q29) | all right, 0.0087 | no |
+| `v3k3`: v3 with 3 passages per resume | as v3, 0.0061 | worse (t01, t03; list F1 0.889) | no |
+| `v3low`: v3 with thinking level low | all right, 0.0102, 5.5 s | t01 wrong, 0.0108, 5.7 s | no |
+| `p`: profile and fixed order, without v1 | not finished (daily quota) | t13 wrong, 0.0084 | no |
+
+None was clearly better than v1.1 and most cost more, so the method itself was changed.
+
+## Question answering, second attempt: change the method
+
+### What was read
+
+Read in part: long pages were cut and their ends summarised, so only numbers seen in the text are listed.
+
+| Source | What it says | What was taken from it |
+|---|---|---|
+| [S-RAG, Structured RAG for Answering Aggregative Questions](https://arxiv.org/html/2511.08505v1) (2025) | One record per document in a table, questions turned into SQL. Hotels: answer recall 0.500 against 0.352 for vector RAG (0.845 with a hand-made schema). FinanceBench aggregative part: 0.230 against 0.650, so a poor schema loses. The compared systems use different models. | Conditions checked by code on the extracted fields; showing the planner the values that exist (the paper gives it column statistics); a fallback for questions outside the schema (the paper narrows with SQL, then reads) |
+| [AbsenceBench](https://arxiv.org/html/2506.11440v1) (NeurIPS 2025) | Models are poor at noticing what was left out. Marking the gap raised Claude 3.7 Sonnet from 66.9 to 83.3 F1. | A line per resume with what the search found and did not find |
+| [Sufficient Context](https://arxiv.org/html/2411.06037v3) (ICLR 2025) | Strong models answer wrongly instead of refusing when the context is not enough; a separate sufficiency check helps by 2 to 10% | Not used: refusals were already right after routing, and it would add a call |
+| [Consensus Entropy](https://arxiv.org/html/2504.11101v3) (OCR) | Agreement between different models finds misreadings. Three samples of one model did worse than a single read (828 against 852 on average). | Not used: needs a second model per scan. The higher resolution was tried instead |
+| [LOTUS, semantic operators](https://arxiv.org/abs/2407.11418) (VLDB 2025), seen in search results only | Cheap filters before expensive model calls | Same idea as the filter; no number used |
+| [NevIR](https://arxiv.org/abs/2305.07614), [ExcluIR](https://arxiv.org/pdf/2404.17288), seen in search results only | Retrieval models handle negation badly | Negated conditions are checked by code, not by ranking |
+
+### The method
+
+1. The question names people: read only their resumes, whole. If the model then says that the question is a list, or a
+   comparison with somebody not named, go to step 2.
+2. Otherwise one small model call turns the question into conditions (field, terms, present or not). Code checks them on
+   the extracted fields and the page text and drops the resumes that fail.
+3. The model reads the remaining resumes whole, with the search results printed under each, and answers as in v1.1.
+4. Fallback: if no resume passes, the conditions cannot decide, or the planning call fails, every resume is read as in v1.1.
+
+Checked before any code was written: conditions written by hand on the extracted fields gave exactly the expected people for
+q12, q23 (three of its conditions), t01 and t12.
+
+### Runs
+
+All on the 16 dev and 20 tuning questions together (log).
+
+| Run | Wrong | Citation P / R | USD per question | Model seconds | Calls |
+|---|---|---|---|---|---|
+| v1.1 | q23, q31 | 1.00 / 0.96 dev, 0.94 / 0.93 tuning | 0.0066 dev, 0.0071 tuning | 2.1 dev, 3.1 tuning | 36 |
+| routing, first version | t04 (two of six people missing) | 0.96 / 0.93 | 0.0020 | 3.9 | 51 |
+| routing, planner sees the degrees and certificates that exist | none | 0.96 / 0.95 | 0.0021 | 3.4 | 51 |
+
+- t04 asks for a master's degree or doctorate. The planner's terms did not cover how two resumes write their degree.
+- The planner was then run twice on the 15 questions without a name: no expected person was dropped in either run.
+- The last row was reached after fixing t04, so it is not an unbiased estimate. Seconds vary between runs of the same
+  request (`docs/experiments.md`), so a difference of about one second is not evidence.
