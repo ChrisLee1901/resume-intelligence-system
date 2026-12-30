@@ -146,7 +146,7 @@ resumes, the labels' questions, a prompt or a model, the missing replies need a 
 ## More
 
 `REPORT.md` (design, results, errors, limitations), `docs/experiments.md` (Task 2), `docs/errors.md` (error analysis),
-`docs/tuning.md` (tuning log on the dev split), `data/ATTRIBUTION.md` (where the resumes come from),
+`docs/tuning.md` (tuning log on the dev split), `AI_USAGE.md` (what AI did), `data/ATTRIBUTION.md` (where the resumes come from),
 `labels/PROVENANCE.md` (who labelled what).
 
 Tests: `uv run pytest`.
