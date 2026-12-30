@@ -12,6 +12,7 @@ LABELS = ROOT / "labels"
 IMAGES = {".jpg", ".jpeg", ".png"}
 TYPES = {"single", "list", "compare", "jd", "unanswerable"}
 SPLITS = {"dev", "test"}
+NEW = ("tune", "holdout")  # the later questions, one file per split
 KEYS = {"id", "question", "type", "split", "answerable", "accept", "reject", "candidates", "sources"}
 
 
@@ -34,13 +35,13 @@ def read_resumes(folder: Path) -> tuple[dict[str, int], Counter]:
     return pages, kinds
 
 
-def check_question(q: dict, pages: dict[str, int]) -> list[str]:
+def check_question(q: dict, pages: dict[str, int], splits: set[str] = SPLITS) -> list[str]:
     if set(q) != KEYS:
         return [f"keys differ from the format: {sorted(set(q) ^ KEYS)}"]
     errors = []
     if q["type"] not in TYPES:
         errors.append(f"bad type {q['type']!r}")
-    if q["split"] not in SPLITS:
+    if q["split"] not in splits:
         errors.append(f"bad split {q['split']!r}")
     if q["answerable"] is not (q["type"] != "unanswerable"):
         errors.append("answerable does not match type")
@@ -73,20 +74,24 @@ def main() -> int:
     pages, kinds = read_resumes(LABELS / config["resumes"])
     ie_path = LABELS / "ie_gold.json"
     ie = json.loads(ie_path.read_text(encoding="utf-8")) if ie_path.exists() else {}
-    lines = (LABELS / "qa_gold.jsonl").read_text(encoding="utf-8").splitlines()
-    qa = [json.loads(line) for line in lines if line.strip()]
+    read = lambda name: [json.loads(line) for line in (LABELS / f"{name}.jsonl").read_text(encoding="utf-8").splitlines()
+                         if line.strip()]
+    qa, new = read("qa_gold"), {s: read(f"qa_{s}") for s in NEW}
 
     errors = [f"{q.get('id')}: {e}" for q in qa for e in check_question(q, pages)]
-    errors += [f"duplicate question id {i}" for i, n in Counter(q.get("id") for q in qa).items() if n > 1]
+    errors += [f"{q.get('id')}: {e}" for s in NEW for q in new[s] for e in check_question(q, pages, {s})]
+    errors += [f"duplicate question id {i}" for i, n in Counter(q.get("id") for part in (qa, *new.values()) for q in part).items() if n > 1]
     errors += [f"ie_gold: unknown resume {i}" for i in ie if i not in pages]
     errors += [f"ie_gold: bad split for {i}" for i, g in ie.items() if g.get("split") not in SPLITS]
-    if (LABELS / "extra").is_dir():
-        extra_config = json.loads((LABELS / "extra/config.json").read_text(encoding="utf-8"))
-        extra = json.loads((LABELS / "extra/ie_gold.json").read_text(encoding="utf-8"))
-        extra_pages, _ = read_resumes(LABELS / "extra" / extra_config["resumes"])
-        if set(extra) - set(extra_pages) or set(extra_pages) & set(pages):
-            errors.append("extra set: a label without a file, or an id that is also in the corpus")
-        print("extra resumes outside the corpus:", len(extra_pages),
+    seen = set(pages)
+    for name in ("extra", "holdout"):
+        extra_config = json.loads((LABELS / name / "config.json").read_text(encoding="utf-8"))
+        extra = json.loads((LABELS / name / "ie_gold.json").read_text(encoding="utf-8"))
+        extra_pages, _ = read_resumes(LABELS / name / extra_config["resumes"])
+        if set(extra) - set(extra_pages) or set(extra_pages) & seen:
+            errors.append(f"{name} set: a label without a file, or an id that is used twice")
+        seen |= set(extra_pages)
+        print(f"{name} resumes outside the corpus:", len(extra_pages),
               "not labelled:", sorted(set(extra_pages) - set(extra)))
     unanswerable = sum(q.get("answerable") is False for q in qa)
     for ok, text in [
@@ -100,7 +105,8 @@ def main() -> int:
         print("ok  " if ok else "FAIL", text)
         if not ok:
             errors.append(text)
-    print("questions:", dict(sorted(Counter((q.get("type"), q.get("split")) for q in qa).items(), key=str)))
+    print("questions:", dict(sorted(Counter((q.get("type"), q.get("split")) for q in qa).items(), key=str)),
+          {s: len(part) for s, part in new.items()})
     for e in errors:
         print("FAIL", e)
     return 1 if errors else 0

@@ -28,6 +28,14 @@ All labels except those of p26-p29, p30-p35 and p36-p41 (see the last three sect
 - **Changed by the second check:** q02 lost one reject string, q08 wording loosened, wrong-winner rejects added to q18-q20, q23 reworded, duplicate accept strings removed from q04 and q19.
 - **Known limits:** scoring is by string rules, so q17 still passes if the two jobs are swapped and the q18-q20 rejects cover only common phrasings.
 
+## qa_tune.jsonl and qa_holdout.jsonl (added 2026-12-30)
+
+- `human_reviewed: false`
+- 40 questions over the same 25 resumes as `qa_gold.jsonl`: 20 for tuning the second round (t01-t20), 20 held out (h01-h20). Each file has 7 list, 3 compare, 3 jd, 3 single and 4 unanswerable questions, 6 of them in Vietnamese.
+- **Authored by:** one Claude agent, from the personas and the rendered pages, before the second round's changes were tried on them.
+- **Checked by:** the same agent only: a script decided all 25 resumes for every list and every jd question that asks for candidates, and the agent compared the results with the pages. No second agent and no person checked them.
+- The same agent wrote both files, and the 25 resumes are the ones the system was tuned on, so the holdout questions are new but the resumes are not.
+
 ## Resume files
 
 The scans and photos are simulated by `data/degrade.py`; none was made with a camera or scanner.
