@@ -1,0 +1,601 @@
+{
+  "p26": {
+    "split": "dev",
+    "name": "Trịnh Bảo Ngọc",
+    "email": "baongoc.trinh@example.com",
+    "phone": "0900 000 126",
+    "education": [
+      {
+        "institution": "Trường Đại học Thương mại Phương Nam",
+        "degree": "Cử nhân · Marketing",
+        "start_date": "2023-09",
+        "end_date": "2027-06"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty TNHH Truyền thông Mầm Xanh",
+        "title": "Thực tập sinh Nội dung",
+        "start_date": "2026-06",
+        "end_date": "present",
+        "description": "Viết 12 bài đăng mỗi tuần cho 3 trang mạng xã hội của khách hàng ngành đồ uống. Lập lịch nội dung hằng tháng và phối hợp với 2 nhà thiết kế để kịp hạn đăng bài. Tăng tỷ lệ tương tác trung bình của một trang từ 2,1% lên 3,8% trong 4 tháng."
+      },
+      {
+        "company": "Câu lạc bộ Truyền thông Sinh viên Sóng Trẻ",
+        "title": "Cộng tác viên Sự kiện",
+        "start_date": "2024-10",
+        "end_date": "2025-05",
+        "description": "Tổ chức ngày hội nghề nghiệp với hơn 400 sinh viên tham dự. Liên hệ và xin tài trợ từ 5 doanh nghiệp địa phương."
+      }
+    ],
+    "skills": [
+      "Canva",
+      "CapCut",
+      "Meta Business Suite",
+      "Google Analytics",
+      "Excel",
+      "Viết nội dung",
+      "Nghiên cứu thị trường"
+    ],
+    "projects": [
+      {
+        "name": "Chiến dịch Ly Xanh",
+        "description": "Dự án môn học kêu gọi sinh viên mang ly cá nhân khi mua đồ uống. Nhóm 5 người, thu hút 1.200 lượt tham gia trong 3 tuần."
+      }
+    ],
+    "certifications": [
+      {
+        "name": "IELTS 6.5",
+        "issuer": "British Council",
+        "date": "2025-03"
+      },
+      {
+        "name": "Google Analytics Certification",
+        "issuer": "Google",
+        "date": "2026-08"
+      }
+    ]
+  },
+  "p27": {
+    "split": "dev",
+    "name": "ELLIOT MARWICK",
+    "email": "elliot.marwick@example.com",
+    "phone": "+1 415-555-0127",
+    "education": [
+      {
+        "institution": "Harbor Point School of Design",
+        "degree": "BFA in Interaction Design",
+        "start_date": "2023-09",
+        "end_date": "2027-05"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Brightmoss Health Apps, Inc.",
+        "title": "Product Design Intern",
+        "start_date": "2026-06",
+        "end_date": "2026-08",
+        "description": "Redesigned the appointment booking flow, cutting the number of steps from nine to five. Ran usability tests with 14 participants and summarised findings for two product teams. Built 40 reusable components in a shared Figma library."
+      },
+      {
+        "company": "Harbor Point School of Design",
+        "title": "Student Web Assistant",
+        "start_date": "2025-01",
+        "end_date": "2026-04",
+        "description": "Updated 30 department pages and fixed colour contrast problems. Prepared event graphics for the admissions office."
+      }
+    ],
+    "skills": [
+      "Figma",
+      "Adobe Illustrator",
+      "Wireframing",
+      "Prototyping",
+      "User interviews",
+      "Usability testing",
+      "HTML",
+      "CSS"
+    ],
+    "projects": [
+      {
+        "name": "Bus Stop Buddy",
+        "description": "Mobile prototype that helps riders with low vision find the right bus stop. Tested with six riders over three rounds of changes."
+      },
+      {
+        "name": "Pantry Pal",
+        "description": "Clickable prototype for tracking food expiry dates in shared student kitchens."
+      }
+    ],
+    "certifications": []
+  },
+  "p28": {
+    "split": "test",
+    "name": "VÕ ĐỨC THỊNH",
+    "email": "ducthinh.vo@example.com",
+    "phone": "0900 000 128",
+    "education": [
+      {
+        "institution": "Trường Đại học Lao động Đông Hải",
+        "degree": "Cử nhân Quản trị Nhân lực",
+        "start_date": "2022",
+        "end_date": "2026"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty Cổ phần Dịch vụ Nhân lực Bến Vàng",
+        "title": "Thực tập sinh Tuyển dụng",
+        "start_date": "2026-07",
+        "end_date": "2026-11",
+        "description": "Sàng lọc khoảng 250 hồ sơ cho 8 vị trí bán hàng và chăm sóc khách hàng. Sắp xếp 60 buổi phỏng vấn và gửi phản hồi cho ứng viên trong vòng 3 ngày. Cập nhật dữ liệu ứng viên trên bảng tính chung của phòng tuyển dụng."
+      },
+      {
+        "company": "Chuỗi cà phê Góc Phố",
+        "title": "Nhân viên phục vụ bán thời gian",
+        "start_date": "2024-03",
+        "end_date": "2026-06",
+        "description": "Phục vụ khách tại quầy và thu ngân trong ca tối. Hướng dẫn 7 nhân viên mới quy trình mở và đóng cửa hàng."
+      }
+    ],
+    "skills": [
+      "Sàng lọc hồ sơ",
+      "Phỏng vấn",
+      "Excel",
+      "Google Workspace",
+      "Giao tiếp"
+    ],
+    "projects": [],
+    "certifications": [
+      {
+        "name": "Tin học văn phòng MOS Excel",
+        "issuer": "Microsoft",
+        "date": "2025"
+      }
+    ]
+  },
+  "p29": {
+    "split": "test",
+    "name": "Tessa Lindgren-Obi",
+    "email": "tessa.lindgrenobi@example.com",
+    "phone": "(612) 555-0129",
+    "education": [
+      {
+        "institution": "Mill City Polytechnic University",
+        "degree": "BSc · Mechanical Engineering",
+        "start_date": "2023",
+        "end_date": "2027"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Northfork Pump Works LLC",
+        "title": "Mechanical Engineering Intern",
+        "start_date": "2026-05",
+        "end_date": "2026-08",
+        "description": "Modelled 18 replacement parts for centrifugal pumps in SolidWorks. Measured vibration on a test bench and reported two bearing faults before shipment. Updated assembly drawings used by 11 technicians."
+      },
+      {
+        "company": "Mill City Polytechnic University",
+        "title": "Machine Shop Assistant",
+        "start_date": "2024-09",
+        "end_date": "2026-04",
+        "description": "Helped students use manual lathes and mills safely. Kept the tool inventory and arranged repairs for worn equipment."
+      }
+    ],
+    "skills": [
+      "SolidWorks",
+      "AutoCAD",
+      "MATLAB",
+      "GD&T",
+      "3D printing",
+      "Manual machining",
+      "Arduino"
+    ],
+    "projects": [
+      {
+        "name": "Solar Seed Dryer",
+        "description": "Designed and built a dryer for a community garden with a team of four. Cut drying time for bean seed from six days to two."
+      }
+    ],
+    "certifications": []
+  },
+  "p30": {
+    "split": "dev",
+    "name": "Huỳnh Tấn Lộc",
+    "email": "tanloc.huynh@example.com",
+    "phone": "0900 000 130",
+    "education": [
+      {
+        "institution": "Trường Đại học Công nghệ Rạch Dừa",
+        "degree": "Kỹ sư Công nghệ Phần mềm",
+        "start_date": "2023-09",
+        "end_date": "present"
+      }
+    ],
+    "experience": [],
+    "skills": [
+      "Flutter",
+      "Dart",
+      "Kotlin",
+      "Firebase",
+      "SQLite",
+      "REST API",
+      "Git",
+      "Thiết kế giao diện"
+    ],
+    "projects": [
+      {
+        "name": "Sổ Chi Tiêu Nhà Trọ",
+        "description": "Trưởng nhóm, nhóm 3 người Ứng dụng giúp người ở chung phòng trọ chia tiền điện, nước và tiền chợ theo từng tháng. Tôi thiết kế cơ sở dữ liệu, viết phần đồng bộ khi có mạng trở lại và chia việc cho hai bạn còn lại. Ứng dụng được 4 phòng trọ dùng thử trong 6 tuần, nhóm nhận 23 góp ý và sửa xong 19 góp ý trước buổi bảo vệ. Phần khó nhất là xử lý khi hai người cùng sửa một khoản chi, tôi chọn cách giữ cả hai bản và hỏi lại người dùng."
+      },
+      {
+        "name": "Nhắc Lịch Xe Buýt",
+        "description": "Thành viên phụ trách giao diện Ứng dụng báo trước khi xe buýt sắp đến trạm, dùng dữ liệu lịch chạy do nhóm nhập tay cho 5 tuyến. Tôi làm toàn bộ 8 màn hình, thêm chế độ chữ lớn cho người lớn tuổi và giảm thời gian mở ứng dụng từ 4 giây xuống 1,5 giây."
+      },
+      {
+        "name": "Vườn Rau Ban Công",
+        "description": "Dự án cá nhân Nhật ký trồng rau có nhắc tưới nước theo từng loại cây. Dữ liệu lưu trên máy nên dùng được khi không có mạng. Đây là ứng dụng đầu tiên tôi tự hoàn thành từ bản vẽ đến bản cài đặt, sau đó tôi viết lại phần lưu dữ liệu một lần nữa vì bản đầu chạy chậm khi có hơn 200 ghi chép."
+      }
+    ],
+    "certifications": []
+  },
+  "p31": {
+    "split": "dev",
+    "name": "BÙI KHÁNH VY",
+    "email": "khanhvy.bui@example.com",
+    "phone": "0900 000 131",
+    "education": [
+      {
+        "institution": "Trường Đại học Kỹ thuật Sông Nhuệ",
+        "degree": "Cử nhân Khoa học Máy tính (Chương trình Chất lượng cao)",
+        "start_date": "2022-09",
+        "end_date": "2027-01"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty Cổ phần Giải pháp số Lá Bàng",
+        "title": "Thực tập sinh Kỹ sư AI",
+        "start_date": "2026-06",
+        "end_date": "2026-10",
+        "description": "Xây dựng dịch vụ trích xuất hóa đơn bằng FastAPI, xử lý trung bình 1.800 hóa đơn mỗi ngày. Viết bộ 150 ca kiểm thử cho các mẫu hóa đơn khó, giúp tỷ lệ đọc đúng tổng tiền tăng từ 88% lên 95%. Giảm thời gian phản hồi trung vị từ 2,4 giây xuống 0,9 giây nhờ xử lý theo lô và bộ nhớ đệm Redis. Viết tài liệu vận hành và hướng dẫn 2 thực tập sinh mới cách thêm mẫu hóa đơn. Theo dõi chi phí gọi mô hình theo ngày, phát hiện một lỗi gọi lặp làm tăng chi phí 18%."
+      }
+    ],
+    "skills": [
+      "Python",
+      "Java",
+      "SQL",
+      "JavaScript",
+      "PyTorch",
+      "scikit-learn",
+      "Pandas",
+      "LangChain",
+      "FastAPI",
+      "Spring Boot",
+      "Redis",
+      "PostgreSQL",
+      "MySQL",
+      "Docker",
+      "Git",
+      "Linux",
+      "Postman"
+    ],
+    "projects": [
+      {
+        "name": "VietDocQA – Hỏi đáp trên văn bản nội quy",
+        "description": "Vai trò Trưởng nhóm (4 người) Tách 620 trang văn bản theo điều khoản, kết hợp tìm kiếm từ khóa và vector để lấy đoạn liên quan. Tự gán nhãn 200 câu hỏi; độ phủ ở 5 kết quả đầu tăng từ 0,71 lên 0,86 sau khi đổi cách chia đoạn. Mỗi câu trả lời kèm số điều và số trang để người dùng tự kiểm tra. Từ chối trả lời khi không có đoạn nào liên quan, đo riêng trên 40 câu hỏi không có đáp án."
+      },
+      {
+        "name": "Phân loại phản hồi sinh viên",
+        "description": "Vai trò Phụ trách mô hình Tinh chỉnh mô hình ngôn ngữ nhỏ trên 5.200 phản hồi thuộc 6 chủ đề, đạt macro-F1 0,83. So sánh với TF-IDF + SVM (0,78) để kiểm tra mô hình lớn có thật sự cần thiết. Xem lại 120 lỗi bằng tay, gộp 2 chủ đề hay bị nhầm và viết lại hướng dẫn gán nhãn."
+      },
+      {
+        "name": "Bếp Nhà – API đặt món cho căng tin",
+        "description": "Vai trò Lập trình viên Backend Thiết kế 14 bảng dữ liệu và 32 API có phân quyền cho sinh viên, đầu bếp và quản lý. Xử lý đặt trùng suất ăn bằng khóa giao dịch, kiểm tra với 200 yêu cầu đồng thời. Viết kiểm thử tự động cho các luồng chính, độ bao phủ mã đạt 76%."
+      },
+      {
+        "name": "Nhận diện biển số xe trong bãi gửi",
+        "description": "Vai trò Dự án cá nhân Thu thập và gán nhãn 900 ảnh ở bãi xe của trường, nhận đúng toàn bộ biển số ở 91% ảnh kiểm tra. Chạy được trên máy tính không có card đồ họa với tốc độ 7 khung hình mỗi giây."
+      }
+    ],
+    "certifications": [
+      {
+        "name": "TOEIC 815",
+        "issuer": "IIG Việt Nam",
+        "date": "2025-08"
+      },
+      {
+        "name": "Machine Learning Specialization",
+        "issuer": "Coursera",
+        "date": "2025-01"
+      }
+    ]
+  },
+  "p32": {
+    "split": "dev",
+    "name": "Nadia Fenwright",
+    "email": "nadia.fenwright@example.com",
+    "phone": "(512) 555-0132",
+    "education": [
+      {
+        "institution": "Lone Cedar Community College",
+        "degree": "Associate of Science in Data Analytics",
+        "start_date": "2025-08",
+        "end_date": "present"
+      },
+      {
+        "institution": "Barton Ridge High School",
+        "degree": "High School Diploma",
+        "start_date": "2021",
+        "end_date": "2025"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Marigold Bakehouse",
+        "title": "Shift Lead",
+        "start_date": "2025-03",
+        "end_date": "present",
+        "description": "Open the shop four mornings a week and supervise a crew of five. Built an order sheet in Google Sheets that cut unsold bread by a third."
+      },
+      {
+        "company": "Barton Ridge Public Library",
+        "title": "Library Page",
+        "start_date": "2023-06",
+        "end_date": "2025-02",
+        "description": "Shelved returns and helped visitors use the self-checkout machines."
+      }
+    ],
+    "skills": [
+      "Excel",
+      "Google Sheets",
+      "Tableau",
+      "basic SQL",
+      "Cash handling",
+      "Customer service"
+    ],
+    "projects": [
+      {
+        "name": "City Tree Survey",
+        "description": "Cleaned 11,000 rows of tree records and mapped the blocks with the least shade."
+      },
+      {
+        "name": "Movie Night Poll",
+        "description": "Wrote a short survey, collected 86 answers and charted the results by age group."
+      }
+    ],
+    "certifications": []
+  },
+  "p33": {
+    "split": "test",
+    "name": "Caleb Ostrander",
+    "email": "c.ostrander@example.com",
+    "phone": null,
+    "education": [
+      {
+        "institution": "Commencement Bay Institute of Technology",
+        "degree": "BS, Computer Science (Game Development)",
+        "start_date": "2024",
+        "end_date": "2028"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Rainier Pixel Camp",
+        "title": "Teaching Assistant",
+        "start_date": "2025-06",
+        "end_date": "2025-08",
+        "description": "Helped 40 teenagers build their first game over two sessions."
+      }
+    ],
+    "skills": [
+      "C#",
+      "Unity",
+      "Blender",
+      "Python",
+      "Git",
+      "Level design"
+    ],
+    "projects": [
+      {
+        "name": "Lantern Keeper",
+        "description": "Gameplay programmer, team of six Wrote the light and shadow puzzle system used in all 12 levels. Added a replay tool that the designers use to find where players get stuck."
+      },
+      {
+        "name": "Tidepool",
+        "description": "Solo project Relaxing builder about a rock pool, made in 14 weeks and played 3,100 times. Kept the frame rate at 60 on a six-year-old laptop."
+      },
+      {
+        "name": "Dungeon Mail",
+        "description": "48-hour game jam, team of three Two-player delivery game; placed 4th of 71 entries."
+      },
+      {
+        "name": "Mod Loader Mini",
+        "description": "Open-source tool Loads custom maps for a school project game without rebuilding it."
+      }
+    ],
+    "certifications": []
+  },
+  "p34": {
+    "split": "test",
+    "name": "Đặng Nhật Hào",
+    "email": "nhathao.dang@example.com",
+    "phone": null,
+    "education": [
+      {
+        "institution": "Trường Đại học Kinh tế và Công nghệ Sơn Trà",
+        "degree": "Bachelor of Information Systems Management",
+        "start_date": "2023-09",
+        "end_date": "2027-07"
+      },
+      {
+        "institution": "Trường THPT Suối Mơ Đông",
+        "degree": "Chuyên ban Tự nhiên",
+        "start_date": "2020",
+        "end_date": "2023"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Cát Biển Software Co., Ltd.",
+        "title": "BA Intern",
+        "start_date": "2026-07",
+        "end_date": "2026-11",
+        "description": "Phỏng vấn 9 nhân viên kho để viết lại quy trình nhập hàng, output là 1 BPMN diagram và 26 user stories. Viết acceptance criteria và làm UAT cùng khách hàng, 41 trên 44 test case pass ở vòng đầu. Cập nhật backlog hằng tuần và ghi meeting notes cho team 7 người."
+      },
+      {
+        "company": "Trung tâm Nghiên cứu Đô thị Hàn Giang",
+        "title": "Cộng tác viên Khảo sát",
+        "start_date": "2025-03",
+        "end_date": "2025-06",
+        "description": "Khảo sát 180 hộ kinh doanh về thanh toán không tiền mặt, nhập và làm sạch dữ liệu trên Excel."
+      },
+      {
+        "company": "Tiệm Cà Phê Mây",
+        "title": "Barista (part-time)",
+        "start_date": "2024",
+        "end_date": "2024",
+        "description": "Pha chế, thu ngân và training cho 3 bạn mới."
+      }
+    ],
+    "skills": [
+      "BPMN",
+      "User story",
+      "Wireframe",
+      "Use case",
+      "Figma",
+      "Jira",
+      "Draw.io",
+      "Power BI",
+      "Excel",
+      "SQL",
+      "Thuyết trình",
+      "Làm việc nhóm"
+    ],
+    "projects": [
+      {
+        "name": "Queue-less Clinic",
+        "description": "Role: Product Owner, team 5 người Thiết kế flow đặt lịch khám cho phòng khám nhỏ, từ customer journey đến clickable prototype. Sau 2 vòng usability test, thời gian đặt lịch giảm từ 3 phút xuống 70 giây."
+      },
+      {
+        "name": "Dashboard Doanh Thu Quán Ăn",
+        "description": "Role: Data Analyst Gộp dữ liệu bán hàng 6 tháng của 2 chi nhánh, trình bày bằng Power BI cho chủ quán."
+      },
+      {
+        "name": "Green Campus Case Study",
+        "description": "Role: Researcher So sánh 3 phương án giảm rác nhựa trong trường, lọt vào top 10 cuộc thi nội bộ."
+      }
+    ],
+    "certifications": [
+      {
+        "name": "TOEIC 740 (Listening & Reading)",
+        "issuer": null,
+        "date": "2026-04"
+      },
+      {
+        "name": "Google Data Analytics Professional Certificate",
+        "issuer": "Coursera",
+        "date": "2025-12"
+      },
+      {
+        "name": "Agile Fundamentals",
+        "issuer": "Học viện Trực tuyến Hải Vân",
+        "date": null
+      }
+    ]
+  },
+  "p35": {
+    "split": "test",
+    "name": "Ilse Marchetti-Dunn",
+    "email": "ilse.marchettidunn@example.com",
+    "phone": "+1 (734) 555-0135",
+    "education": [
+      {
+        "institution": "Wolverine Lakes University",
+        "degree": "Bachelor of Science in Engineering in Computer Engineering",
+        "start_date": "2023-08",
+        "end_date": "2027-05"
+      },
+      {
+        "institution": "Università di Collealto",
+        "degree": "Embedded Systems",
+        "start_date": "2025-09",
+        "end_date": "2026-01"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Low-Power Sensing Lab, Wolverine Lakes University",
+        "title": "Undergraduate Research Assistant",
+        "start_date": "2025-01",
+        "end_date": "present",
+        "description": "Designed a soil sensor node that runs for 14 months on two AA batteries by duty-cycling its radio. Wrote the firmware in C and a Python calibration script; mean error fell from 6.1% to 2.3%. Deployed 22 nodes on a test farm and maintained the data pipeline for one growing season."
+      },
+      {
+        "company": "Kestrel Point Robotics LLC",
+        "title": "Embedded Software Intern",
+        "start_date": "2026-05",
+        "end_date": "2026-08",
+        "description": "Ported a motor controller driver to a new microcontroller and removed 1,900 lines of unused code. Added hardware-in-the-loop tests to the nightly build, which caught seven faults before release."
+      },
+      {
+        "company": "Wolverine Lakes University",
+        "title": "Teaching Assistant, Introduction to Digital Logic",
+        "start_date": "2024-08",
+        "end_date": "2024-12",
+        "description": "Led two weekly lab sections of 24 students and rewrote three lab handouts."
+      }
+    ],
+    "skills": [
+      "C",
+      "C++",
+      "Python",
+      "Verilog",
+      "MATLAB",
+      "KiCad",
+      "Oscilloscopes",
+      "Soldering",
+      "STM32",
+      "FPGA prototyping",
+      "Git",
+      "CMake",
+      "Docker",
+      "Linux"
+    ],
+    "projects": [
+      {
+        "name": "Pocket Oscilloscope",
+        "description": "Lead Designer Built a two-channel oscilloscope on a low-cost FPGA board with a sampling rate of 20 MS/s. Drew a four-layer board that worked on the first revision."
+      },
+      {
+        "name": "Tiny Keyword Spotter",
+        "description": "Machine Learning Lead Trained a 38 kB model that recognises ten spoken words with 93.5% accuracy on a microcontroller."
+      },
+      {
+        "name": "Solar Race Telemetry",
+        "description": "Firmware Member Sent battery and speed data from the car to the chase vehicle over a 900 MHz link."
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Certified LabVIEW Associate Developer (CLAD)",
+        "issuer": "NI",
+        "date": "2026-06"
+      },
+      {
+        "name": "Amateur Radio Technician License",
+        "issuer": "FCC",
+        "date": "2024-03"
+      },
+      {
+        "name": "Deep Learning Specialization",
+        "issuer": "Coursera",
+        "date": "2025"
+      },
+      {
+        "name": "Laboratory Safety Training",
+        "issuer": "Wolverine Lakes University",
+        "date": null
+      }
+    ]
+  }
+}

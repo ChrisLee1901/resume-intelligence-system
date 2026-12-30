@@ -1,6 +1,6 @@
 # Personas
 
-25 fictional people, one JSON file each, used as the source text for the synthetic resumes. The text was written by an AI model (Claude). All people, employers and schools are invented; any match with a real one is unintended. Certification names and their issuers are mostly real. Emails use `example.com`; phone numbers use the 555-01xx range or `0900 000 xxx`.
+25 fictional people, one JSON file each, used as the source text for the synthetic resumes in `data/resumes/` (p26 to p35 in `data/resumes_extra/` have no persona file; the text of p30 to p35 is in `data/extra/*.typ`). The text was written by an AI model (Claude). All people, employers and schools are invented; any match with a real one is unintended. Certification names and their issuers are mostly real. Emails use `example.com`; phone numbers use the 555-01xx range or `0900 000 xxx`.
 
 These files are not labels. Rendering can change dates and phone formats, so `labels/ie_gold.json` is made from the rendered pages.
 

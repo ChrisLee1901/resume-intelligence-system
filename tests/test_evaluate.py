@@ -20,6 +20,8 @@ def fake_api(request):
                 "skills": ["Python"], "projects": [],
                 "certifications": [{"name": "AWS", "issuer": None, "date": "May 2020", "page": 9,
                                     "quote": "AWS  certificate"}]}
+        if "are scans" in str(parts):
+            data["pages"] = [{"page": 1, "text": "Jane Doe"}]
     else:
         data = {"type": "single", "answerable": True, "answer": "Python",
                 "verdicts": [{"resume_id": "R1", "match": True, "evidence": [{"page": 1, "quote": "Python"}]}]}
@@ -187,3 +189,73 @@ def test_invalid_extraction_is_scored_as_misses_and_listed(world, monkeypatch):
     monkeypatch.setattr(extract, "extract", extract_one)
     (world.path / "resumes" / "bad.pdf").write_bytes((world.path / "resumes" / "jane.pdf").read_bytes())
     assert "ValidationError" in world.run()["resumes"]["failed"]["bad"]
+
+
+def add_extra(world):
+    extra = world.path / "labels" / "extra"
+    (world.path / "more").mkdir()
+    extra.mkdir()
+    with pymupdf.open() as doc:
+        doc.new_page().insert_text((50, 50), "Jane Doe\nJava developer with a different resume")
+        doc.save(world.path / "more" / "new.pdf")
+        doc[0].get_pixmap().save(world.path / "more" / "pic.png")
+    (extra / "config.json").write_text('{"resumes": "../../more"}', encoding="utf-8")
+    (extra / "ie_gold.json").write_text(
+        '{"new": {"split": "dev", "name": "Jane Doe", "skills": ["Java"]}, "pic": {"name": "J"}}', encoding="utf-8")
+
+
+def test_extra_resumes_are_scored_apart_from_the_corpus(world, capsys):
+    before = world.run()
+    add_extra(world)
+    world.requests.clear()
+    after = world.run(record=True)
+    assert len(world.requests) == 2  # their extractions; no question sees them
+    scores = after["scores"].pop("extraction_extra")
+    assert after["scores"] == before["scores"] and after["experiments"] == before["experiments"]
+    assert after["resumes"] == before["resumes"]
+    assert set(after["labels"]) - set(before["labels"]) == {"extra/ie_gold.json"}
+    assert {kind: s["n"] for kind, s in scores.items()} == {"text_pdf": 1, "image": 1}
+    assert scores["text_pdf"]["strict"]["fields"]["name"]["f1"] == 1.0
+    assert scores["text_pdf"]["strict"]["fields"]["skills"]["fn"] == 1
+    assert scores["image"]["strict"]["fields"]["name"]["f1"] == 0.0
+    usage = after["usage"].pop("extraction_extra")
+    assert usage["text_pdf"]["calls"] == usage["image"]["calls"] == 1
+    assert after["usage"] == before["usage"]
+
+    for path in (world.path / "cache").iterdir():
+        path.unlink()
+    world.cfg["GEMINI_API_KEY"] = ""
+    capsys.readouterr()
+    assert world.run()["scores"]["extraction_extra"] == scores
+    assert "8 replayed from recorded API responses, 0 live" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("response", [httpx.Response(429, text="PerDay"), httpx.Response(400, text="bad")])
+def test_an_api_failure_on_the_extra_resumes_keeps_the_main_scores(world, capsys, response):
+    whole = world.run()
+    add_extra(world)
+    world.handler = lambda request: response
+    report = world.run(record=True)
+    assert "warning: extra resumes left out" in capsys.readouterr().err
+    assert report["scores"] == whole["scores"] and report["usage"] == whole["usage"]
+    assert report["experiments"] == whole["experiments"] and report["labels"] == whole["labels"]
+
+
+def test_an_unusable_extra_resume_is_scored_as_misses_and_listed(world, monkeypatch):
+    from jsonschema import ValidationError
+
+    add_extra(world)
+    (world.path / "more" / "pic.png").write_bytes(b"not an image")
+    real = extract.extract
+
+    def extract_one(resume_id, path, **options):
+        if resume_id == "new":
+            raise ValidationError("does not match")
+        return real(resume_id, path, **options)
+
+    monkeypatch.setattr(extract, "extract", extract_one)
+    report = world.run()
+    assert set(report["resumes"]["failed"]) == {"new", "pic"} and report["resumes"]["n"] == 1
+    scores = report["scores"]["extraction_extra"]
+    assert [scores[kind]["strict"]["fields"]["name"]["fn"] for kind in ("text_pdf", "image")] == [1, 1]
+    assert len(world.requests) == 6  # the broken file is never sent

@@ -24,6 +24,8 @@ DEFINITIONS = {
     **metrics.METRICS,
     "by_file_type": "text_pdf, scanned_pdf (a PDF with any scanned page) or image. A question counts under every "
                     "file type among its source resumes; unanswerable questions have none.",
+    "extraction_extra": "Extraction scores of the resumes labelled in labels/extra, by file type. They are not in the "
+                        "corpus that retrieval and the questions run on, and not in any other score or count.",
     "quote_match": "Share of the quotes as the model wrote them, before any repair, found on the page it named "
                    "(on_claimed_page) or on any page of that resume (on_any_page), after the strict text "
                    "normalization. On scanned pages the page text is the model's own transcription.",
@@ -51,6 +53,8 @@ def _stop_if(missing: list) -> None:
 
 def _kind(path: Path, pages: list[docs.Page]) -> str:
     if path.suffix.lower() != ".pdf":
+        with Image.open(path) as image:
+            image.load()  # a broken file must fail here, not at the API
         return "image"
     return "scanned_pdf" if any(p.scanned for p in pages) else "text_pdf"
 
@@ -107,6 +111,37 @@ def _human_reviewed(labels: Path) -> dict:
     return out
 
 
+def _fail(failed: dict, resume_id: str, path: Path, e: Exception) -> None:
+    """List a resume that is scored as all misses."""
+    extract._report(resume_id, e)
+    failed[resume_id] = " ".join(f"{type(e).__name__}: {e}".replace(str(path), path.name).split())[:200]
+
+
+def _extra(labels: Path, failed: dict) -> dict:
+    """Extraction scores and usage per file type for labels/extra, whose resumes are not in the question corpus."""
+    gold_bytes = (labels / "ie_gold.json").read_bytes()
+    gold, predicted, golds, calls = json.loads(gold_bytes), {}, {}, {}
+    paths = dict(docs.find_resumes(_resume_folder(labels)))
+    if unknown := sorted(set(gold) - set(paths)):
+        raise ValueError(f"resumes labelled in {labels} not found: {', '.join(unknown)}")
+    for resume_id, path in ((i, paths[i]) for i in gold):
+        start = len(gemini.LOG)
+        kind = "image" if path.suffix.lower() != ".pdf" else "unreadable"
+        try:
+            kind = _kind(path, docs.load_pages(path))
+            predicted[resume_id] = extract.extract(resume_id, path, fallback=False)[0]
+        except gemini.ApiError:
+            raise
+        except Exception as e:
+            _fail(failed, resume_id, path, e)
+        golds.setdefault(kind, {})[resume_id] = gold[resume_id]
+        if replies := _replies(start):
+            calls.setdefault(kind, []).append(replies)
+    return {"scores": {kind: metrics.score_ie(part, predicted) for kind, part in golds.items()},
+            "usage": {kind: _usage(part) for kind, part in calls.items()},
+            "sha256": hashlib.sha256(gold_bytes).hexdigest()}
+
+
 def _evaluate(labels: Path) -> dict:
     folder = _resume_folder(labels)
     human_reviewed = _human_reviewed(labels)
@@ -130,16 +165,12 @@ def _evaluate(labels: Path) -> dict:
         kinds[resume_id] = "image" if path.suffix.lower() != ".pdf" else "unreadable"
         try:
             kinds[resume_id] = _kind(path, docs.load_pages(path))
-            if kinds[resume_id] == "image":
-                with Image.open(path) as image:
-                    image.load()  # a broken file must fail here, not at the API
             result = _try(missing, f"extraction of {resume_id}",
                           lambda: extract.extract(resume_id, path, fallback=False))
         except gemini.ApiError:
             raise
-        except Exception as e:  # scored as all misses and listed in the report
-            extract._report(resume_id, e)
-            failed[resume_id] = " ".join(f"{type(e).__name__}: {e}".replace(str(path), path.name).split())[:200]
+        except Exception as e:
+            _fail(failed, resume_id, path, e)
             result = None
         replies = _replies(start)
         if replies:
@@ -194,6 +225,15 @@ def _evaluate(labels: Path) -> dict:
         raise gemini.ApiError(f"no answer for: {', '.join(failed_questions)}. No scores written; "
                               "the responses received are cached, so run the same command again.")
 
+    extra, extra_failed, start = None, {}, len(gemini.LOG)
+    if (labels / "extra").is_dir():
+        try:
+            extra = _extra(labels / "extra", extra_failed)
+        except gemini.ApiError as e:  # DailyQuota too: they must not cost the main scores
+            extra_failed = {}
+            del gemini.LOG[start:]
+            print(f"warning: extra resumes left out, the other scores are complete: {e}", file=sys.stderr)
+
     # the experiments are a bonus: an API problem in them must not cost the scores of the system itself
     start, problem = len(gemini.LOG), None
     try:
@@ -244,6 +284,7 @@ def _evaluate(labels: Path) -> dict:
     return {
         "scores": {
             "extraction": ie_parts,
+            **({"extraction_extra": extra["scores"]} if extra else {}),
             "retrieval": parts(lambda gold: metrics.score_retrieval(gold, ranked), of_split, of_kind),
             "qa": qa_parts,
             "quote_match": {"extraction": _rate(quotes),
@@ -254,6 +295,7 @@ def _evaluate(labels: Path) -> dict:
         "definitions": DEFINITIONS,
         "usage": {
             "extraction": _usage(extraction_calls),
+            **({"extraction_extra": extra["usage"]} if extra else {}),
             "qa": _usage(qa_calls),
             "embedding": {"texts": len(embedded), "estimated_tokens": embed_tokens,
                           "usd": embed_tokens * PRICES[embed_model][0] / 1e6 if embed_model in PRICES else None},
@@ -262,9 +304,11 @@ def _evaluate(labels: Path) -> dict:
             model: {"input": i, "output": o, "source": CHECKED} for model, (i, o) in PRICES.items()},
         "models": {"generate": sorted({r["model"] for r in replies}), "embed": embed_model},
         "labels": {"ie_gold.json": hashlib.sha256(ie_bytes).hexdigest(),
-                   "qa_gold.jsonl": hashlib.sha256(qa_bytes).hexdigest()},
+                   "qa_gold.jsonl": hashlib.sha256(qa_bytes).hexdigest(),
+                   **({"extra/ie_gold.json": extra["sha256"]} if extra else {})},
         "human_reviewed": human_reviewed,
-        "resumes": {"n": len(resumes), "file_types": {k: list(kinds.values()).count(k) for k in file_types}, "failed": failed},
+        "resumes": {"n": len(resumes), "file_types": {k: list(kinds.values()).count(k) for k in file_types},
+                    "failed": failed | extra_failed},
     }
 
 
