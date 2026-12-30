@@ -43,7 +43,8 @@ AI pass checked the pages and removed the technology line from 18 project descri
 labelled (not blind) by one AI agent and reviewed by the author. *p30 to p35* are six harder images: narrow sidebars, dense
 text, a phone screenshot, a covered phone number. AI wrote them, another AI agent labelled them from the images alone and the author
 reviewed the labels. Their layouts follow patterns in 20 real resumes the author collected, which are not
-in the repository and were not sent to the API.
+in the repository and were not sent to the Gemini API; an AI assistant (Claude) saw low-resolution thumbnails of them,
+for layout only.
 
 **Question labels** cover 32 questions, split evenly into dev and test: 8 on one candidate, 8 lists, 4 comparisons, 4
 on the job description and 8 unanswerable. One AI agent wrote them, a second checked them and the author reviewed them.
@@ -175,7 +176,8 @@ present, not that it is missing. Retrieval caused none of the failed questions (
 
 ## 7. Limitations
 
-- **Labels.** AI drafted all labels and questions. One person, the author, reviewed them.
+- **Labels.** AI drafted all labels and questions. One person, the author, reviewed them; a mistake shared with
+  the drafts can still go unnoticed.
 - **String scoring.** A correct answer in unexpected words can fail, and a wrong one with the expected strings can pass.
 - **Synthetic data.** 19 of the 25 resumes come from one Typst file with 13 designs, the other 6 from RenderCV themes. The
   harder images are only six and still digital renders, not camera photos. Expect lower scores on real resumes.

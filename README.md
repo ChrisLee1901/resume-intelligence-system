@@ -130,7 +130,7 @@ resumes, the labels' questions, a prompt or a model, the missing replies need a 
   12 requests per minute this takes at least 21 minutes (computed).
 - The system's own scores come first. If an experiment then fails with an API error, such as a used-up daily quota,
   `eval` prints a warning and writes `metrics.json` without the `experiments` section. If only the repeated run
-  `shipped_run1` fails, only that run is left out.
+  `shipped_run1` fails, only that run is left out. The extra resumes are left out in the same way if the API fails on them.
 - `eval --record` copies the replies used into `recordings/`. In Docker, also mount `recordings/` or they are lost.
 
 ## Known behaviour

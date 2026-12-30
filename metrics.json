@@ -4950,7 +4950,8 @@
   },
   "labels": {
     "ie_gold.json": "9c1c575f114d090f140480cfe20d88827c7456c19a9510b1be47d2d622af6424",
-    "qa_gold.jsonl": "d6ddc4c8dfe3d9c439980269bf2e4155097b97285973af795bcb35265a887e4a"
+    "qa_gold.jsonl": "d6ddc4c8dfe3d9c439980269bf2e4155097b97285973af795bcb35265a887e4a",
+    "extra/ie_gold.json": "4d95162d88b7327c51c2f1b388c0c310767de9472afbef695ac26c563a50ef2e"
   },
   "human_reviewed": {
     "ie_gold.json": true,
