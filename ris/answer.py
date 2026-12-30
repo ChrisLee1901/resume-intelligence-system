@@ -115,17 +115,29 @@ def _named(question: str, resumes: dict) -> tuple[set[str], str]:
     return named, rest
 
 
+def _pattern(terms: list[str]) -> str:
+    return rf"(?<!\w)(?:{'|'.join(re.escape(t) for t in map(docs.norm, terms) if t)})(?![\w+#])"
+
+
+def _lines(conditions: list[dict], resume_id: str, pages: list[docs.Page]) -> list[dict]:
+    """For each condition that something is printed, the first line that prints it."""
+    found = []
+    for c in conditions:
+        if c["present"] and any(map(docs.norm, c["terms"])):
+            found += [{"resume_id": resume_id, "page": p.number, "quote": line.strip()} for p in pages
+                      for line in p.text.split("\n") if re.search(_pattern(c["terms"]), docs.norm(line))][:1]
+    return found
+
+
 def _holds(condition: dict, resume: dict) -> bool:
-    field, terms = condition["field"], [t for t in map(docs.norm, condition["terms"]) if t]
+    field, terms = condition["field"], [t for t in condition["terms"] if docs.norm(t)]
     text = "\n".join(p.text for p in resume["pages"])
     value = text if field == "anywhere" else resume["data"].get(field)
     if not terms:
         return bool(value) == condition["present"]
     if not condition["present"] and field != "anywhere":  # a present term may stand anywhere: the reader decides
         text = json.dumps(value, ensure_ascii=False)
-    text = docs.norm(text)
-    found = any(re.search(rf"(?<!\w){re.escape(t)}(?![\w+#])", text) for t in terms)
-    return found == condition["present"]
+    return bool(re.search(_pattern(terms), docs.norm(text))) == condition["present"]
 
 
 def _fact(condition: dict, resume: dict) -> str:
@@ -135,8 +147,8 @@ def _fact(condition: dict, resume: dict) -> str:
     return f"{what}: {'found' if _holds(condition, resume) == condition['present'] else 'not found'}"
 
 
-def _plan(text: str, jd: str, resumes: dict, fallback: bool, run: int) -> tuple[set[str], dict[str, str]]:
-    """The resumes that pass the question's checkable conditions (all, if none does), and what was found in each."""
+def _plan(text: str, jd: str, resumes: dict, fallback: bool, run: int) -> tuple[set[str], list[dict]]:
+    """The resumes that pass the question's checkable conditions (all, if none does), and the conditions."""
     prompt = PLAN_PROMPT + (JD_PROMPT.format(jd) if jd else "")
     for field, key in (("education", "degree"), ("certifications", "name")):
         values = sorted({e[key] for r in resumes.values() for e in r["data"].get(field) or [] if e.get(key)})
@@ -146,8 +158,7 @@ def _plan(text: str, jd: str, resumes: dict, fallback: bool, run: int) -> tuple[
     plan = _generate(prompt, fallback, PLAN, run)
     conditions = plan["conditions"]
     passed = {i for i, r in resumes.items() if all(_holds(c, r) for c in conditions)}
-    facts = {i: "; ".join(_fact(c, r) for c in conditions) for i, r in resumes.items()} if conditions else {}
-    return passed if passed and plan["mode"] == "filter" else set(resumes), facts
+    return passed if passed and plan["mode"] == "filter" else set(resumes), conditions
 
 
 def _context(chunks: list[retrieve.Chunk], aliases: dict[str, str], facts: dict[str, str]) -> str:
@@ -199,17 +210,18 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
     resumes = index["resumes"]
     named, rest = _named(text, resumes)
     jd = JD.read_text(encoding="utf-8-sig") if JD.is_file() else ""
-    facts, wanted = {}, set(resumes)
+    conditions, wanted = [], set(resumes)
     if route and named and not everyone:
         wanted = named
     elif route:
         try:
-            wanted, facts = _plan(text, jd, resumes, fallback, run)
+            wanted, conditions = _plan(text, jd, resumes, fallback, run)
             wanted |= named
         except gemini.ApiError as e:
             if strict or (isinstance(e, gemini.DailyQuota) and not fallback):
                 raise
             print(f"warning: no plan, reading every resume: {e}", file=sys.stderr)
+    facts = {i: "; ".join(_fact(c, r) for c in conditions) for i, r in resumes.items()} if conditions else {}
     narrowed = len(wanted) < len(resumes)
     # few resumes are read whole, so their order does not need the embeddings
     ranked = retrieve.rank(query_of(text), folder, hybrid=hybrid and not narrowed, strict=strict)
@@ -253,6 +265,9 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
     matches = [i for i in ids if i in verdicts and verdicts[i]["match"]]
     cites = {i: [c for e in verdicts[i]["evidence"][:3]
                  if (c := _cite(i, resumes[i]["pages"], e["page"], e["quote"]))] for i in matches}
+    for i in matches:  # the model often gives no quote for what the search has already settled
+        if not verdicts[i]["evidence"]:
+            cites[i] = _lines(conditions, i, resumes[i]["pages"])
     language = "vi" if VIETNAMESE.search(rest) else "en"
     reply = data["answer"].strip()
     listing = data["type"] == "list"

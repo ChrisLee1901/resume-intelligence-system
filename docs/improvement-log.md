@@ -115,3 +115,45 @@ All on the 16 dev and 20 tuning questions together (log).
 - The planner was then run twice on the 15 questions without a name: no expected person was dropped in either run.
 - The two last rows were reached after fixing t04, so it is not an unbiased estimate. Seconds vary between runs of the same
   request (`docs/experiments.md`), so a difference of about one second is not evidence.
+
+## Holdout: the one run
+
+2026-12-30, code `ef7985d`, by `run.py eval --record`. Resumes p36 to p41 and questions h01 to h20 had not been run by any version
+before. The replies are recorded.
+
+| Extraction, strict / relaxed micro F1 | v1.1 | New |
+|---|---|---|
+| **Holdout: p36 to p41** | 0.856 / 0.943 | **0.948 / 0.977** |
+| 14 main resumes | 0.987 / 0.998 | 0.996 / 1.000 |
+| p26 to p35 | 0.935 / 0.974 | 0.970 / 0.985 |
+| of these p26 to p29 | 0.991 / 1.000 | **0.977 / 0.977, worse** |
+
+| 20 holdout questions | v1.1 method (`read_all`) | New |
+|---|---|---|
+| Wrong | h02, h07, h19 | h07 |
+| List F1 | 0.829 | 0.971 |
+| Answer accuracy | 1.00 | 1.00 |
+| Correct refusal | 0.75 | 1.00 |
+| Citation P / R | 0.875 / 0.854 | **0.812 / 0.792, worse** |
+| USD per question | 0.0071 | 0.0028 |
+| Calls | 20 | 30 |
+
+Both methods read the same new extraction. On the 32 main questions the new method has none wrong (v1.1: q12, q23, q31), at
+USD 0.0016 per question against 0.0068.
+
+Got worse:
+
+- **p26:** a club role that the label counts as a job is now left out (5 values). The new prompt line about clubs causes it. The
+  line fixed p30, so it helps one resume and hurts another.
+- **Citations:** in q13, t01, h01, h02 and h11 the answer is right but the model gives no quote, probably because the "checked by
+  code" line has already told it the result.
+- **h07** (who lives in Canada): p11 is missing. Not fixed: it is a holdout error.
+- **Quotes copied in extraction:** 0.87 found on the page, against 0.96. The model joins several lines into one quote.
+- The run stopped on the daily quota after these scores, so the Task 2 configurations had to be run later.
+
+### One change after the holdout
+
+If the model gives no quote for a matching resume, code cites the line on which it found the condition. The problem shows on q13
+(dev) and t01 (tuning), but h01, h02 and h11 had been seen too, so **citation scores on the holdout after this change are no longer
+clean**. The clean ones are in the table above. Answers, prompts and extraction do not change. A match on something that is absent
+still has no citation, because there is no line to quote.

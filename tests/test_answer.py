@@ -302,3 +302,8 @@ def test_route_without_a_plan_reads_everyone(model, folder, capsys):
     model.replies = [gemini.ApiError("busy")]
     with pytest.raises(gemini.ApiError):
         ask(folder, route=True, strict=True)
+
+
+def test_a_match_without_a_quote_cites_the_line_the_search_found(model, folder):
+    model.replies = [plan(("anywhere", ["Python"], True), ("anywhere", ["AWS"], False)), reply(verdict("jane", True))]
+    assert ask(folder, route=True)["citations"] == [{"resume_id": "jane", "page": 1, "quote": "Python developer"}]
