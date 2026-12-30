@@ -2315,387 +2315,774 @@
       }
     },
     "extraction_extra": {
-      "n": 4,
-      "strict": {
-        "fields": {
-          "name": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
+      "text_pdf": {
+        "n": 4,
+        "strict": {
+          "fields": {
+            "name": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "email": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "phone": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "skills": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "n": 27
+            },
+            "education.institution": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "education.degree": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "education.start_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "education.end_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "experience.company": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "n": 8
+            },
+            "experience.title": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "n": 8
+            },
+            "experience.start_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "n": 8
+            },
+            "experience.end_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "n": 8
+            },
+            "experience.description": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "n": 8
+            },
+            "projects.name": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "projects.description": {
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75,
+              "tp": 3,
+              "fp": 1,
+              "fn": 1,
+              "n": 4
+            },
+            "certifications.name": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "n": 3
+            },
+            "certifications.issuer": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "n": 3
+            },
+            "certifications.date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "n": 3
+            }
           },
-          "email": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
-          },
-          "phone": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
-          },
-          "skills": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 27,
-            "fp": 0,
-            "fn": 0,
-            "n": 27
-          },
-          "education.institution": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
-          },
-          "education.degree": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
-          },
-          "education.start_date": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
-          },
-          "education.end_date": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
-          },
-          "experience.company": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 8,
-            "fp": 0,
-            "fn": 0,
-            "n": 8
-          },
-          "experience.title": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 8,
-            "fp": 0,
-            "fn": 0,
-            "n": 8
-          },
-          "experience.start_date": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 8,
-            "fp": 0,
-            "fn": 0,
-            "n": 8
-          },
-          "experience.end_date": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 8,
-            "fp": 0,
-            "fn": 0,
-            "n": 8
-          },
-          "experience.description": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 8,
-            "fp": 0,
-            "fn": 0,
-            "n": 8
-          },
-          "projects.name": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
-          },
-          "projects.description": {
-            "precision": 0.75,
-            "recall": 0.75,
-            "f1": 0.75,
-            "tp": 3,
+          "micro": {
+            "precision": 0.9910714285714286,
+            "recall": 0.9910714285714286,
+            "f1": 0.9910714285714286,
+            "tp": 111,
             "fp": 1,
             "fn": 1,
-            "n": 4
+            "n": 112
           },
-          "certifications.name": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 3,
-            "fp": 0,
-            "fn": 0,
-            "n": 3
+          "macro": {
+            "precision": 0.9861111111111112,
+            "recall": 0.9861111111111112,
+            "f1": 0.9861111111111112,
+            "n": 18
           },
-          "certifications.issuer": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 3,
-            "fp": 0,
-            "fn": 0,
-            "n": 3
-          },
-          "certifications.date": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 3,
-            "fp": 0,
-            "fn": 0,
-            "n": 3
+          "ci": {
+            "micro_f1": [
+              0.9754098360655737,
+              1.0
+            ],
+            "macro_f1": [
+              0.9444444444444444,
+              1.0
+            ]
           }
         },
-        "micro": {
-          "precision": 0.9910714285714286,
-          "recall": 0.9910714285714286,
-          "f1": 0.9910714285714286,
-          "tp": 111,
-          "fp": 1,
-          "fn": 1,
-          "n": 112
-        },
-        "macro": {
-          "precision": 0.9861111111111112,
-          "recall": 0.9861111111111112,
-          "f1": 0.9861111111111112,
-          "n": 18
-        },
-        "ci": {
-          "micro_f1": [
-            0.9754098360655737,
-            1.0
-          ],
-          "macro_f1": [
-            0.9444444444444444,
-            1.0
-          ]
+        "relaxed": {
+          "fields": {
+            "name": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "email": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "phone": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "skills": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 27,
+              "fp": 0,
+              "fn": 0,
+              "n": 27
+            },
+            "education.institution": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "education.degree": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "education.start_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "education.end_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "experience.company": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "n": 8
+            },
+            "experience.title": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "n": 8
+            },
+            "experience.start_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "n": 8
+            },
+            "experience.end_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "n": 8
+            },
+            "experience.description": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "n": 8
+            },
+            "projects.name": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "projects.description": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "certifications.name": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "n": 3
+            },
+            "certifications.issuer": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "n": 3
+            },
+            "certifications.date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 3,
+              "fp": 0,
+              "fn": 0,
+              "n": 3
+            }
+          },
+          "micro": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "tp": 112,
+            "fp": 0,
+            "fn": 0,
+            "n": 112
+          },
+          "macro": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "n": 18
+          },
+          "ci": {
+            "micro_f1": [
+              1.0,
+              1.0
+            ],
+            "macro_f1": [
+              1.0,
+              1.0
+            ]
+          }
         }
       },
-      "relaxed": {
-        "fields": {
-          "name": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
+      "image": {
+        "n": 6,
+        "strict": {
+          "fields": {
+            "name": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "n": 6
+            },
+            "email": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "n": 6
+            },
+            "phone": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "skills": {
+              "precision": 0.967741935483871,
+              "recall": 0.9523809523809523,
+              "f1": 0.96,
+              "tp": 60,
+              "fp": 2,
+              "fn": 3,
+              "n": 63
+            },
+            "education.institution": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 9,
+              "fp": 0,
+              "fn": 0,
+              "n": 9
+            },
+            "education.degree": {
+              "precision": 0.8888888888888888,
+              "recall": 0.8888888888888888,
+              "f1": 0.8888888888888888,
+              "tp": 8,
+              "fp": 1,
+              "fn": 1,
+              "n": 9
+            },
+            "education.start_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 9,
+              "fp": 0,
+              "fn": 0,
+              "n": 9
+            },
+            "education.end_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 9,
+              "fp": 0,
+              "fn": 0,
+              "n": 9
+            },
+            "experience.company": {
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1": 0.9523809523809523,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0,
+              "n": 10
+            },
+            "experience.title": {
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1": 0.9523809523809523,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0,
+              "n": 10
+            },
+            "experience.start_date": {
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1": 0.9523809523809523,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0,
+              "n": 10
+            },
+            "experience.end_date": {
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1": 0.9523809523809523,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0,
+              "n": 10
+            },
+            "experience.description": {
+              "precision": 0.8181818181818182,
+              "recall": 0.9,
+              "f1": 0.8571428571428571,
+              "tp": 9,
+              "fp": 2,
+              "fn": 1,
+              "n": 10
+            },
+            "projects.name": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "n": 19
+            },
+            "projects.description": {
+              "precision": 0.42105263157894735,
+              "recall": 0.42105263157894735,
+              "f1": 0.42105263157894735,
+              "tp": 8,
+              "fp": 11,
+              "fn": 11,
+              "n": 19
+            },
+            "certifications.name": {
+              "precision": 0.8888888888888888,
+              "recall": 0.8888888888888888,
+              "f1": 0.8888888888888888,
+              "tp": 8,
+              "fp": 1,
+              "fn": 1,
+              "n": 9
+            },
+            "certifications.issuer": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "n": 8
+            },
+            "certifications.date": {
+              "precision": 0.7142857142857143,
+              "recall": 0.7142857142857143,
+              "f1": 0.7142857142857143,
+              "tp": 5,
+              "fp": 2,
+              "fn": 2,
+              "n": 7
+            }
           },
-          "email": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
+          "micro": {
+            "precision": 0.9004329004329005,
+            "recall": 0.9162995594713657,
+            "f1": 0.9082969432314411,
+            "tp": 208,
+            "fp": 23,
+            "fn": 19,
+            "n": 227
           },
-          "phone": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
+          "macro": {
+            "precision": 0.9075224174262091,
+            "recall": 0.9314165042235216,
+            "f1": 0.9188768216838391,
+            "n": 18
           },
-          "skills": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 27,
-            "fp": 0,
-            "fn": 0,
-            "n": 27
-          },
-          "education.institution": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
-          },
-          "education.degree": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
-          },
-          "education.start_date": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
-          },
-          "education.end_date": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
-          },
-          "experience.company": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 8,
-            "fp": 0,
-            "fn": 0,
-            "n": 8
-          },
-          "experience.title": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 8,
-            "fp": 0,
-            "fn": 0,
-            "n": 8
-          },
-          "experience.start_date": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 8,
-            "fp": 0,
-            "fn": 0,
-            "n": 8
-          },
-          "experience.end_date": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 8,
-            "fp": 0,
-            "fn": 0,
-            "n": 8
-          },
-          "experience.description": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 8,
-            "fp": 0,
-            "fn": 0,
-            "n": 8
-          },
-          "projects.name": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
-          },
-          "projects.description": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 4,
-            "fp": 0,
-            "fn": 0,
-            "n": 4
-          },
-          "certifications.name": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 3,
-            "fp": 0,
-            "fn": 0,
-            "n": 3
-          },
-          "certifications.issuer": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 3,
-            "fp": 0,
-            "fn": 0,
-            "n": 3
-          },
-          "certifications.date": {
-            "precision": 1.0,
-            "recall": 1.0,
-            "f1": 1.0,
-            "tp": 3,
-            "fp": 0,
-            "fn": 0,
-            "n": 3
+          "ci": {
+            "micro_f1": [
+              0.865979381443299,
+              0.9662162162162162
+            ],
+            "macro_f1": [
+              0.8711387332710863,
+              0.9629629629629629
+            ]
           }
         },
-        "micro": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "tp": 112,
-          "fp": 0,
-          "fn": 0,
-          "n": 112
-        },
-        "macro": {
-          "precision": 1.0,
-          "recall": 1.0,
-          "f1": 1.0,
-          "n": 18
-        },
-        "ci": {
-          "micro_f1": [
-            1.0,
-            1.0
-          ],
-          "macro_f1": [
-            1.0,
-            1.0
-          ]
+        "relaxed": {
+          "fields": {
+            "name": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "n": 6
+            },
+            "email": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 6,
+              "fp": 0,
+              "fn": 0,
+              "n": 6
+            },
+            "phone": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "n": 4
+            },
+            "skills": {
+              "precision": 0.967741935483871,
+              "recall": 0.9523809523809523,
+              "f1": 0.96,
+              "tp": 60,
+              "fp": 2,
+              "fn": 3,
+              "n": 63
+            },
+            "education.institution": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 9,
+              "fp": 0,
+              "fn": 0,
+              "n": 9
+            },
+            "education.degree": {
+              "precision": 0.8888888888888888,
+              "recall": 0.8888888888888888,
+              "f1": 0.8888888888888888,
+              "tp": 8,
+              "fp": 1,
+              "fn": 1,
+              "n": 9
+            },
+            "education.start_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 9,
+              "fp": 0,
+              "fn": 0,
+              "n": 9
+            },
+            "education.end_date": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 9,
+              "fp": 0,
+              "fn": 0,
+              "n": 9
+            },
+            "experience.company": {
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1": 0.9523809523809523,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0,
+              "n": 10
+            },
+            "experience.title": {
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1": 0.9523809523809523,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0,
+              "n": 10
+            },
+            "experience.start_date": {
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1": 0.9523809523809523,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0,
+              "n": 10
+            },
+            "experience.end_date": {
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1": 0.9523809523809523,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0,
+              "n": 10
+            },
+            "experience.description": {
+              "precision": 0.9090909090909091,
+              "recall": 1.0,
+              "f1": 0.9523809523809523,
+              "tp": 10,
+              "fp": 1,
+              "fn": 0,
+              "n": 10
+            },
+            "projects.name": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "n": 19
+            },
+            "projects.description": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 19,
+              "fp": 0,
+              "fn": 0,
+              "n": 19
+            },
+            "certifications.name": {
+              "precision": 0.8888888888888888,
+              "recall": 0.8888888888888888,
+              "f1": 0.8888888888888888,
+              "tp": 8,
+              "fp": 1,
+              "fn": 1,
+              "n": 9
+            },
+            "certifications.issuer": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "tp": 8,
+              "fp": 0,
+              "fn": 0,
+              "n": 8
+            },
+            "certifications.date": {
+              "precision": 0.7142857142857143,
+              "recall": 0.7142857142857143,
+              "f1": 0.7142857142857143,
+              "tp": 5,
+              "fp": 2,
+              "fn": 2,
+              "n": 7
+            }
+          },
+          "micro": {
+            "precision": 0.9523809523809523,
+            "recall": 0.9691629955947136,
+            "f1": 0.9606986899563319,
+            "tp": 220,
+            "fp": 11,
+            "fn": 7,
+            "n": 227
+          },
+          "macro": {
+            "precision": 0.9447366651667727,
+            "recall": 0.9691358024691357,
+            "f1": 0.956331569664903,
+            "n": 18
+          },
+          "ci": {
+            "micro_f1": [
+              0.915929203539823,
+              0.9914893617021276
+            ],
+            "macro_f1": [
+              0.9016835016835018,
+              0.9930864197530863
+            ]
+          }
         }
       }
     },
@@ -4472,7 +4859,7 @@
     "ci": "95% percentile bootstrap, 1000 resamples with a fixed seed, over resumes (extraction) or questions (retrieval, QA).",
     "n": "Extraction: label values (per field and micro), fields (macro) or resumes. Otherwise questions.",
     "by_file_type": "text_pdf, scanned_pdf (a PDF with any scanned page) or image. A question counts under every file type among its source resumes; unanswerable questions have none.",
-    "extraction_extra": "Extraction scores of the resumes labelled in labels/extra. They are not in the corpus that retrieval and the questions run on, and not in any other score or count.",
+    "extraction_extra": "Extraction scores of the resumes labelled in labels/extra, by file type. They are not in the corpus that retrieval and the questions run on, and not in any other score or count.",
     "quote_match": "Share of the quotes as the model wrote them, before any repair, found on the page it named (on_claimed_page) or on any page of that resume (on_any_page), after the strict text normalization. On scanned pages the page text is the model's own transcription.",
     "usage": "Tokens and seconds as recorded with each API response when it was made; failed attempts are not included. Embedding tokens are estimated (characters / 3) and embedding time is not recorded.",
     "latency_secs": "Model request time per resume (extraction) or per question (QA)."
@@ -4492,16 +4879,31 @@
       }
     },
     "extraction_extra": {
-      "calls": 4,
-      "input_tokens": 4770,
-      "output_tokens": 3225,
-      "usd": 0.0094935,
-      "latency_secs": {
-        "n": 4,
-        "mean": 3.089749999999185,
-        "median": 3.1014999999970314,
-        "max": 3.9689999999973224,
-        "total": 12.35899999999674
+      "text_pdf": {
+        "calls": 4,
+        "input_tokens": 4770,
+        "output_tokens": 3225,
+        "usd": 0.0094935,
+        "latency_secs": {
+          "n": 4,
+          "mean": 3.089749999999185,
+          "median": 3.1014999999970314,
+          "max": 3.9689999999973224,
+          "total": 12.35899999999674
+        }
+      },
+      "image": {
+        "calls": 6,
+        "input_tokens": 8523,
+        "output_tokens": 12599,
+        "usd": 0.0340544,
+        "latency_secs": {
+          "n": 6,
+          "mean": 4.919833333335798,
+          "median": 4.9614999999976135,
+          "max": 7.672000000005937,
+          "total": 29.519000000014785
+        }
       }
     },
     "qa": {
@@ -4553,7 +4955,8 @@
   "human_reviewed": {
     "ie_gold.json": true,
     "qa_gold.jsonl": true,
-    "p26-p29": true
+    "p26-p29": true,
+    "p30-p35": false
   },
   "resumes": {
     "n": 25,
@@ -4569,7 +4972,7 @@
     "recorded_on": "2026-12-30",
     "responses": {
       "generate": {
-        "recordings": 252,
+        "recordings": 258,
         "cache": 0,
         "live": 0
       },

@@ -20,6 +20,8 @@ def fake_api(request):
                 "skills": ["Python"], "projects": [],
                 "certifications": [{"name": "AWS", "issuer": None, "date": "May 2020", "page": 9,
                                     "quote": "AWS  certificate"}]}
+        if "are scans" in str(parts):
+            data["pages"] = [{"page": 1, "text": "Jane Doe"}]
     else:
         data = {"type": "single", "answerable": True, "answer": "Python",
                 "verdicts": [{"resume_id": "R1", "match": True, "evidence": [{"page": 1, "quote": "Python"}]}]}
@@ -197,25 +199,30 @@ def test_extra_resumes_are_scored_apart_from_the_corpus(world, capsys):
     with pymupdf.open() as doc:
         doc.new_page().insert_text((50, 50), "Jane Doe\nJava developer with a different resume")
         doc.save(world.path / "more" / "new.pdf")
+        doc[0].get_pixmap().save(world.path / "more" / "pic.png")
     (extra / "config.json").write_text('{"resumes": "../../more"}', encoding="utf-8")
-    (extra / "ie_gold.json").write_text('{"new": {"split": "dev", "name": "Jane Doe", "skills": ["Java"]}}',
-                                        encoding="utf-8")
+    (extra / "ie_gold.json").write_text(
+        '{"new": {"split": "dev", "name": "Jane Doe", "skills": ["Java"]}, "pic": {"name": "J"}}', encoding="utf-8")
     world.requests.clear()
     after = world.run(record=True)
-    assert len(world.requests) == 1  # its extraction; no question sees it
+    assert len(world.requests) == 2  # their extractions; no question sees them
     scores = after["scores"].pop("extraction_extra")
     assert after["scores"] == before["scores"] and after["experiments"] == before["experiments"]
     assert after["resumes"] == before["resumes"]
-    assert scores["n"] == 1 and scores["strict"]["fields"]["name"]["f1"] == 1.0
-    assert scores["strict"]["fields"]["skills"]["fn"] == 1
-    assert after["usage"].pop("extraction_extra")["calls"] == 1 and after["usage"] == before["usage"]
+    assert {kind: s["n"] for kind, s in scores.items()} == {"text_pdf": 1, "image": 1}
+    assert scores["text_pdf"]["strict"]["fields"]["name"]["f1"] == 1.0
+    assert scores["text_pdf"]["strict"]["fields"]["skills"]["fn"] == 1
+    assert scores["image"]["strict"]["fields"]["name"]["f1"] == 0.0
+    usage = after["usage"].pop("extraction_extra")
+    assert usage["text_pdf"]["calls"] == usage["image"]["calls"] == 1
+    assert after["usage"] == before["usage"]
 
     for path in (world.path / "cache").iterdir():
         path.unlink()
     world.cfg["GEMINI_API_KEY"] = ""
     capsys.readouterr()
     assert world.run()["scores"]["extraction_extra"] == scores
-    assert "7 replayed from recorded API responses, 0 live" in capsys.readouterr().out
+    assert "8 replayed from recorded API responses, 0 live" in capsys.readouterr().out
     for path in (world.path / "recordings").iterdir():
         path.unlink()
     with pytest.raises(gemini.ApiError, match="extraction of new"):

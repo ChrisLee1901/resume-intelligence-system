@@ -24,8 +24,8 @@ DEFINITIONS = {
     **metrics.METRICS,
     "by_file_type": "text_pdf, scanned_pdf (a PDF with any scanned page) or image. A question counts under every "
                     "file type among its source resumes; unanswerable questions have none.",
-    "extraction_extra": "Extraction scores of the resumes labelled in labels/extra. They are not in the corpus that "
-                        "retrieval and the questions run on, and not in any other score or count.",
+    "extraction_extra": "Extraction scores of the resumes labelled in labels/extra, by file type. They are not in the "
+                        "corpus that retrieval and the questions run on, and not in any other score or count.",
     "quote_match": "Share of the quotes as the model wrote them, before any repair, found on the page it named "
                    "(on_claimed_page) or on any page of that resume (on_any_page), after the strict text "
                    "normalization. On scanned pages the page text is the model's own transcription.",
@@ -110,18 +110,21 @@ def _human_reviewed(labels: Path) -> dict:
 
 
 def _extra(labels: Path, missing: list) -> tuple[dict, dict]:
-    """Extraction scores and usage for the resumes of labels/extra, which are not in the question corpus."""
-    gold, predicted, calls = json.loads((labels / "ie_gold.json").read_bytes()), {}, []
+    """Extraction scores and usage per file type for labels/extra, whose resumes are not in the question corpus."""
+    gold, predicted, golds, calls = json.loads((labels / "ie_gold.json").read_bytes()), {}, {}, {}
     paths = dict(docs.find_resumes(_resume_folder(labels)))
     if unknown := sorted(set(gold) - set(paths)):
         raise ValueError(f"resumes labelled in {labels} not found: {', '.join(unknown)}")
-    for resume_id in gold:
+    for resume_id, path in ((i, paths[i]) for i in gold):
+        kind = _kind(path, docs.load_pages(path))
+        golds.setdefault(kind, {})[resume_id] = gold[resume_id]
         start = len(gemini.LOG)
         if result := _try(missing, f"extraction of {resume_id}",
-                          lambda: extract.extract(resume_id, paths[resume_id], fallback=False)):
+                          lambda: extract.extract(resume_id, path, fallback=False)):
             predicted[resume_id] = result[0]
-            calls.append(_replies(start))
-    return metrics.score_ie(gold, predicted), _usage(calls)
+            calls.setdefault(kind, []).append(_replies(start))
+    return ({kind: metrics.score_ie(part, predicted) for kind, part in golds.items()},
+            {kind: _usage(part) for kind, part in calls.items()})
 
 
 def _evaluate(labels: Path) -> dict:

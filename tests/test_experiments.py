@@ -85,7 +85,8 @@ def answer_first(body):
 @pytest.mark.parametrize("response, named", [
     (httpx.Response(429, text="PerDay"), "daily quota"),
     (httpx.Response(400, text="bad"), "q1 (baseline), question q1 (hybrid), question q1 (per_resume)")])
-def test_a_failed_experiment_keeps_the_task_1_scores(world, capsys, response, named):  # noqa: F811
+def test_a_failed_experiment_keeps_the_task_1_scores(world, monkeypatch, capsys, response, named):  # noqa: F811
+    monkeypatch.setattr(gemini, "_clock", lambda: 0.0)  # both runs call the API, so real times would differ
     whole = world.run()
     for path in (world.path / "cache").iterdir():
         path.unlink()

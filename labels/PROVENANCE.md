@@ -49,4 +49,4 @@ The scans and photos are simulated by `data/degrade.py`; none was made with a ca
 - **Checked by:** the same agent, in one second pass comparing every value with enlarged crops of the images. It changed no label.
 - No independent A/B passes, so there is no agreement figure and they are not in `passes/`.
 - The rules under "Added for p30-p35" in `LABEL_GUIDE.md` were written before the images were opened, but the task brief had named the kinds of case to cover. After the images were seen, still before any system output, three points were added: a role on the title line, a field printed next to "exchange semester", and prizes under a shared heading.
-- As with p26-p29, only extraction is scored on them, and their `split` field is not used.
+- As with p26-p29, only extraction is scored on them, and their `split` field is not used. After the first scores, every mismatch was checked on the images by another Claude agent (the one that wrote the pages); no label was wrong and none was changed.
