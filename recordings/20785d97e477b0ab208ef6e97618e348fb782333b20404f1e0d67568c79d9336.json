@@ -1,0 +1,1 @@
+{"data": {"conditions": [{"field": "skills", "terms": ["SAP"], "present": true}], "mode": "filter"}, "usage": {"promptTokenCount": 1012, "candidatesTokenCount": 54, "totalTokenCount": 1066, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 1012}], "serviceTier": "standard"}, "secs": 4.280999999988126, "model": "gemini-3.5-flash-lite"}

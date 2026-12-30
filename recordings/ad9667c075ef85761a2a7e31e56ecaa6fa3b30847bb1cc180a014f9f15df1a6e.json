@@ -1,0 +1,1 @@
+{"data": {"conditions": [{"field": "education", "terms": ["Northlake State University"], "present": true}], "mode": "filter"}, "usage": {"promptTokenCount": 992, "candidatesTokenCount": 57, "totalTokenCount": 1049, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 992}], "serviceTier": "standard"}, "secs": 5.562000000005355, "model": "gemini-3.5-flash-lite"}

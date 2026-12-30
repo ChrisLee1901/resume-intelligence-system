@@ -28,7 +28,7 @@ All labels except those of p26-p29, p30-p35 and p36-p41 (see the last three sect
 - **Changed by the second check:** q02 lost one reject string, q08 wording loosened, wrong-winner rejects added to q18-q20, q23 reworded, duplicate accept strings removed from q04 and q19.
 - **Known limits:** scoring is by string rules, so q17 still passes if the two jobs are swapped and the q18-q20 rejects cover only common phrasings.
 
-## qa_tune.jsonl and qa_holdout.jsonl (added 2026-12-30)
+## qa_tune.jsonl+qa_holdout.jsonl (added 2026-12-30)
 
 - `human_reviewed: false`
 - 40 questions over the same 25 resumes as `qa_gold.jsonl`: 20 for tuning the second round (t01-t20), 20 held out (h01-h20). Each file has 7 list, 3 compare, 3 jd, 3 single and 4 unanswerable questions, 6 of them in Vietnamese.

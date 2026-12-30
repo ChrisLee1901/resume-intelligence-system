@@ -1,0 +1,1 @@
+{"data": {"conditions": [{"field": "anywhere", "terms": ["Python"], "present": true}], "mode": "filter"}, "usage": {"promptTokenCount": 1005, "candidatesTokenCount": 55, "totalTokenCount": 1060, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 1005}], "serviceTier": "standard"}, "secs": 4.8289999999979045, "model": "gemini-3.5-flash-lite"}

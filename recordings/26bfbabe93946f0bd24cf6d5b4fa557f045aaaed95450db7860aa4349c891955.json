@@ -1,0 +1,1 @@
+{"data": {"conditions": [{"field": "skills", "terms": [], "present": false}], "mode": "filter"}, "usage": {"promptTokenCount": 999, "candidatesTokenCount": 46, "totalTokenCount": 1045, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 999}], "serviceTier": "standard"}, "secs": 4.375, "model": "gemini-3.5-flash-lite"}

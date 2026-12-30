@@ -1,0 +1,1 @@
+{"data": {"conditions": [{"field": "anywhere", "terms": ["Kubernetes", "K8s"], "present": true}], "mode": "filter"}, "usage": {"promptTokenCount": 991, "candidatesTokenCount": 63, "totalTokenCount": 1054, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 991}], "serviceTier": "standard"}, "secs": 5.546999999991385, "model": "gemini-3.5-flash-lite"}

@@ -1,0 +1,1 @@
+{"data": {"conditions": [{"field": "phone", "terms": ["+1", "Canada"], "present": true}], "mode": "filter"}, "usage": {"promptTokenCount": 999, "candidatesTokenCount": 59, "totalTokenCount": 1058, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 999}], "serviceTier": "standard"}, "secs": 1.062999999994645, "model": "gemini-3.5-flash-lite"}

@@ -3642,18 +3642,18 @@
           ]
         },
         "citation_precision": {
-          "value": 0.9583333333333334,
+          "value": 1.0,
           "n": 24,
           "ci": [
-            0.875,
+            1.0,
             1.0
           ]
         },
         "citation_recall": {
-          "value": 0.9583333333333334,
+          "value": 1.0,
           "n": 24,
           "ci": [
-            0.875,
+            1.0,
             1.0
           ]
         },
@@ -3756,8 +3756,8 @@
           },
           "q13": {
             "false_refusal": false,
-            "citation_precision": 0.0,
-            "citation_recall": 0.0,
+            "citation_precision": 1.0,
+            "citation_recall": 1.0,
             "list_precision": 1.0,
             "list_recall": 1.0,
             "list_f1": 1.0
@@ -3895,18 +3895,18 @@
           ]
         },
         "citation_precision": {
-          "value": 0.9166666666666666,
+          "value": 1.0,
           "n": 12,
           "ci": [
-            0.75,
+            1.0,
             1.0
           ]
         },
         "citation_recall": {
-          "value": 0.9166666666666666,
+          "value": 1.0,
           "n": 12,
           "ci": [
-            0.75,
+            1.0,
             1.0
           ]
         },
@@ -4030,18 +4030,18 @@
             ]
           },
           "citation_precision": {
-            "value": 0.9166666666666666,
+            "value": 1.0,
             "n": 12,
             "ci": [
-              0.75,
+              1.0,
               1.0
             ]
           },
           "citation_recall": {
-            "value": 0.9166666666666666,
+            "value": 1.0,
             "n": 12,
             "ci": [
-              0.75,
+              1.0,
               1.0
             ]
           },
@@ -4094,18 +4094,18 @@
             ]
           },
           "citation_precision": {
-            "value": 0.9,
+            "value": 1.0,
             "n": 10,
             "ci": [
-              0.7,
+              1.0,
               1.0
             ]
           },
           "citation_recall": {
-            "value": 0.9,
+            "value": 1.0,
             "n": 10,
             "ci": [
-              0.7,
+              1.0,
               1.0
             ]
           },
@@ -4158,18 +4158,18 @@
             ]
           },
           "citation_precision": {
-            "value": 0.9411764705882353,
+            "value": 1.0,
             "n": 17,
             "ci": [
-              0.8235294117647058,
+              1.0,
               1.0
             ]
           },
           "citation_recall": {
-            "value": 0.9411764705882353,
+            "value": 1.0,
             "n": 17,
             "ci": [
-              0.8235294117647058,
+              1.0,
               1.0
             ]
           },
@@ -4199,6 +4199,733 @@
         "n": 81,
         "on_claimed_page": 0.9259259259259259,
         "on_any_page": 0.9259259259259259
+      }
+    }
+  },
+  "experiments": {
+    "definitions": {
+      "context_recall": "Share of a question's source (resume, page) pairs among the passages sent to the model, averaged over answerable questions, list questions included.",
+      "recall@5": "As above, on the ranking before selection; non-list and list questions separately.",
+      "outcome": "Per question: list_f1 for list questions, otherwise 1 for a correct answer or a correct refusal and 0 if not. 'changed' lists [baseline outcome, this outcome] where they differ.",
+      "settings": "All settings also send every passage of a resume whose candidate is named in the question, put the job description in every prompt (only for job questions is it also part of the search query), and repeat a request that left out needed verdicts."
+    },
+    "configs": {
+      "baseline": {
+        "differs": "BM25 ranking, the 10 best passages of all resumes, answer written before the per-resume verdicts.",
+        "settings": {
+          "hybrid": false,
+          "mode": "global",
+          "k": 10,
+          "verdicts_first": false,
+          "route": false
+        },
+        "scores": {
+          "all": {
+            "list_f1": 0.6211484593837535,
+            "answer_accuracy": 0.6875,
+            "citation_precision": 0.8888888888888888,
+            "citation_recall": 0.8090277777777778,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.08333333333333333,
+            "recall@5": 0.8125,
+            "list_recall@5": 0.49642857142857144,
+            "context_recall": 0.8420882936507937
+          },
+          "dev": {
+            "list_f1": 0.7780112044817927,
+            "answer_accuracy": 0.75,
+            "citation_precision": 1.0,
+            "citation_recall": 0.8472222222222222,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 0.6666666666666666,
+            "list_recall@5": 0.5,
+            "context_recall": 0.8246527777777778
+          },
+          "test": {
+            "list_f1": 0.4642857142857143,
+            "answer_accuracy": 0.625,
+            "citation_precision": 0.7777777777777778,
+            "citation_recall": 0.7708333333333334,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.16666666666666666,
+            "recall@5": 0.9583333333333334,
+            "list_recall@5": 0.4928571428571429,
+            "context_recall": 0.8595238095238096
+          }
+        },
+        "usage": {
+          "calls": 32,
+          "input_tokens": 77924,
+          "output_tokens": 8873,
+          "usd": 0.045559699999999995,
+          "latency_secs": {
+            "n": 32,
+            "mean": 3.2128749999997126,
+            "median": 1.5779999999940628,
+            "max": 8.25,
+            "total": 102.8119999999908
+          }
+        },
+        "changed": {}
+      },
+      "hybrid": {
+        "differs": "Baseline, but the ranking fuses BM25 with embedding similarity.",
+        "settings": {
+          "hybrid": true,
+          "mode": "global",
+          "k": 10,
+          "verdicts_first": false,
+          "route": false
+        },
+        "scores": {
+          "all": {
+            "list_f1": 0.831060606060606,
+            "answer_accuracy": 0.75,
+            "citation_precision": 1.0,
+            "citation_recall": 0.8923611111111112,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 0.8645833333333334,
+            "list_recall@5": 0.6304315476190476,
+            "context_recall": 0.9115823412698413
+          },
+          "dev": {
+            "list_f1": 0.8666666666666667,
+            "answer_accuracy": 0.75,
+            "citation_precision": 1.0,
+            "citation_recall": 0.8888888888888888,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 0.7291666666666666,
+            "list_recall@5": 0.6197916666666666,
+            "context_recall": 0.8975694444444445
+          },
+          "test": {
+            "list_f1": 0.7954545454545454,
+            "answer_accuracy": 0.75,
+            "citation_precision": 1.0,
+            "citation_recall": 0.8958333333333334,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 1.0,
+            "list_recall@5": 0.6410714285714285,
+            "context_recall": 0.9255952380952381
+          }
+        },
+        "usage": {
+          "calls": 32,
+          "input_tokens": 70971,
+          "output_tokens": 8376,
+          "usd": 0.042231300000000006,
+          "latency_secs": {
+            "n": 32,
+            "mean": 3.158749999997781,
+            "median": 1.7115000000048894,
+            "max": 7.5939999999827705,
+            "total": 101.07999999992899
+          }
+        },
+        "changed": {
+          "q09": [
+            0.5882352941176471,
+            0.6666666666666666
+          ],
+          "q10": [
+            0.8571428571428571,
+            1.0
+          ],
+          "q11": [
+            0.6666666666666666,
+            1.0
+          ],
+          "q12": [
+            0.0,
+            0.18181818181818182
+          ],
+          "q13": [
+            1.0,
+            0.8
+          ],
+          "q15": [
+            0.8571428571428571,
+            1.0
+          ],
+          "q16": [
+            0.0,
+            1.0
+          ],
+          "q18": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "per_resume": {
+        "differs": "Baseline, but from every resume its opening passage and its 2 best others, instead of the 10 best overall.",
+        "settings": {
+          "hybrid": false,
+          "mode": "per_resume",
+          "k": 3,
+          "verdicts_first": false,
+          "route": false
+        },
+        "scores": {
+          "all": {
+            "list_f1": 0.7825396825396825,
+            "answer_accuracy": 0.75,
+            "citation_precision": 0.9166666666666666,
+            "citation_recall": 0.8708333333333332,
+            "correct_refusal": 0.75,
+            "false_refusal": 0.041666666666666664,
+            "recall@5": 0.8125,
+            "list_recall@5": 0.49642857142857144,
+            "context_recall": 0.9947916666666666
+          },
+          "dev": {
+            "list_f1": 0.95,
+            "answer_accuracy": 0.75,
+            "citation_precision": 0.9166666666666666,
+            "citation_recall": 0.9166666666666666,
+            "correct_refusal": 0.5,
+            "false_refusal": 0.08333333333333333,
+            "recall@5": 0.6666666666666666,
+            "list_recall@5": 0.5,
+            "context_recall": 0.9895833333333334
+          },
+          "test": {
+            "list_f1": 0.6150793650793651,
+            "answer_accuracy": 0.75,
+            "citation_precision": 0.9166666666666666,
+            "citation_recall": 0.8250000000000001,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 0.9583333333333334,
+            "list_recall@5": 0.4928571428571429,
+            "context_recall": 1.0
+          }
+        },
+        "usage": {
+          "calls": 32,
+          "input_tokens": 324796,
+          "output_tokens": 18598,
+          "usd": 0.1439338,
+          "latency_secs": {
+            "n": 32,
+            "mean": 3.5722812499998327,
+            "median": 3.109500000005937,
+            "max": 8.437000000005355,
+            "total": 114.31299999999464
+          }
+        },
+        "changed": {
+          "q09": [
+            0.5882352941176471,
+            1.0
+          ],
+          "q10": [
+            0.8571428571428571,
+            0.8888888888888888
+          ],
+          "q11": [
+            0.6666666666666666,
+            0.8
+          ],
+          "q15": [
+            0.8571428571428571,
+            1.0
+          ],
+          "q16": [
+            0.0,
+            0.5714285714285714
+          ],
+          "q24": [
+            0.0,
+            1.0
+          ],
+          "q29": [
+            1.0,
+            0.0
+          ],
+          "q31": [
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "verdict": {
+        "differs": "Baseline, but the response schema has the per-resume verdicts before the answer. The prompt is the same.",
+        "settings": {
+          "hybrid": false,
+          "mode": "global",
+          "k": 10,
+          "verdicts_first": true,
+          "route": false
+        },
+        "scores": {
+          "all": {
+            "list_f1": 0.6211484593837535,
+            "answer_accuracy": 0.8125,
+            "citation_precision": 0.9166666666666666,
+            "citation_recall": 0.8090277777777778,
+            "correct_refusal": 0.875,
+            "false_refusal": 0.041666666666666664,
+            "recall@5": 0.8125,
+            "list_recall@5": 0.49642857142857144,
+            "context_recall": 0.8420882936507937
+          },
+          "dev": {
+            "list_f1": 0.7780112044817927,
+            "answer_accuracy": 0.875,
+            "citation_precision": 1.0,
+            "citation_recall": 0.8472222222222222,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 0.6666666666666666,
+            "list_recall@5": 0.5,
+            "context_recall": 0.8246527777777778
+          },
+          "test": {
+            "list_f1": 0.4642857142857143,
+            "answer_accuracy": 0.75,
+            "citation_precision": 0.8333333333333334,
+            "citation_recall": 0.7708333333333334,
+            "correct_refusal": 0.75,
+            "false_refusal": 0.08333333333333333,
+            "recall@5": 0.9583333333333334,
+            "list_recall@5": 0.4928571428571429,
+            "context_recall": 0.8595238095238096
+          }
+        },
+        "usage": {
+          "calls": 33,
+          "input_tokens": 79898,
+          "output_tokens": 8229,
+          "usd": 0.0445419,
+          "latency_secs": {
+            "n": 32,
+            "mean": 4.188125000001037,
+            "median": 5.047500000000582,
+            "max": 9.296999999991385,
+            "total": 134.02000000003318
+          }
+        },
+        "changed": {
+          "q18": [
+            0.0,
+            1.0
+          ],
+          "q19": [
+            0.0,
+            1.0
+          ],
+          "q26": [
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "shipped": {
+        "differs": "What `ask` does: read_all, but only over the resumes a question can be about, each read whole. These are the people it names, or those that pass the conditions a first model call makes of the question and code checks.",
+        "settings": {
+          "hybrid": true,
+          "mode": "per_resume",
+          "k": 8,
+          "verdicts_first": true,
+          "route": true
+        },
+        "scores": {
+          "all": {
+            "list_f1": 1.0,
+            "answer_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "citation_recall": 1.0,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 0.8645833333333334,
+            "list_recall@5": 0.6304315476190476,
+            "context_recall": 1.0
+          },
+          "dev": {
+            "list_f1": 1.0,
+            "answer_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "citation_recall": 1.0,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 0.7291666666666666,
+            "list_recall@5": 0.6197916666666666,
+            "context_recall": 1.0
+          },
+          "test": {
+            "list_f1": 1.0,
+            "answer_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "citation_recall": 1.0,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 1.0,
+            "list_recall@5": 0.6410714285714285,
+            "context_recall": 1.0
+          }
+        },
+        "usage": {
+          "calls": 43,
+          "input_tokens": 106338,
+          "output_tokens": 8191,
+          "usd": 0.0523789,
+          "latency_secs": {
+            "n": 32,
+            "mean": 3.6866562499953943,
+            "median": 2.3125,
+            "max": 10.25099999998929,
+            "total": 117.97299999985262
+          }
+        },
+        "changed": {
+          "q09": [
+            0.5882352941176471,
+            1.0
+          ],
+          "q10": [
+            0.8571428571428571,
+            1.0
+          ],
+          "q11": [
+            0.6666666666666666,
+            1.0
+          ],
+          "q12": [
+            0.0,
+            1.0
+          ],
+          "q15": [
+            0.8571428571428571,
+            1.0
+          ],
+          "q16": [
+            0.0,
+            1.0
+          ],
+          "q18": [
+            0.0,
+            1.0
+          ],
+          "q19": [
+            0.0,
+            1.0
+          ],
+          "q22": [
+            0.0,
+            1.0
+          ],
+          "q23": [
+            0.0,
+            1.0
+          ],
+          "q24": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "read_all": {
+        "differs": "What `ask` did before (v1.1). Against baseline: hybrid ranking, up to 8 passages of every resume, verdicts first.",
+        "settings": {
+          "hybrid": true,
+          "mode": "per_resume",
+          "k": 8,
+          "verdicts_first": true,
+          "route": false
+        },
+        "scores": {
+          "all": {
+            "list_f1": 0.9945652173913043,
+            "answer_accuracy": 0.8125,
+            "citation_precision": 1.0,
+            "citation_recall": 0.9548611111111112,
+            "correct_refusal": 0.875,
+            "false_refusal": 0.0,
+            "recall@5": 0.8645833333333334,
+            "list_recall@5": 0.6304315476190476,
+            "context_recall": 1.0
+          },
+          "dev": {
+            "list_f1": 0.9891304347826086,
+            "answer_accuracy": 0.875,
+            "citation_precision": 1.0,
+            "citation_recall": 0.9513888888888888,
+            "correct_refusal": 0.75,
+            "false_refusal": 0.0,
+            "recall@5": 0.7291666666666666,
+            "list_recall@5": 0.6197916666666666,
+            "context_recall": 1.0
+          },
+          "test": {
+            "list_f1": 1.0,
+            "answer_accuracy": 0.75,
+            "citation_precision": 1.0,
+            "citation_recall": 0.9583333333333334,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 1.0,
+            "list_recall@5": 0.6410714285714285,
+            "context_recall": 1.0
+          }
+        },
+        "usage": {
+          "calls": 32,
+          "input_tokens": 586555,
+          "output_tokens": 14882,
+          "usd": 0.2131715,
+          "latency_secs": {
+            "n": 32,
+            "mean": 3.8697500000007494,
+            "median": 2.813000000009197,
+            "max": 9.437000000005355,
+            "total": 123.83200000002398
+          }
+        },
+        "changed": {
+          "q09": [
+            0.5882352941176471,
+            0.9565217391304348
+          ],
+          "q10": [
+            0.8571428571428571,
+            1.0
+          ],
+          "q11": [
+            0.6666666666666666,
+            1.0
+          ],
+          "q12": [
+            0.0,
+            1.0
+          ],
+          "q15": [
+            0.8571428571428571,
+            1.0
+          ],
+          "q16": [
+            0.0,
+            1.0
+          ],
+          "q18": [
+            0.0,
+            1.0
+          ],
+          "q19": [
+            0.0,
+            1.0
+          ],
+          "q31": [
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "all_pages": {
+        "differs": "read_all, but every passage of every resume (no retrieval filter).",
+        "settings": {
+          "hybrid": true,
+          "mode": "all",
+          "k": 8,
+          "verdicts_first": true,
+          "route": false
+        },
+        "scores": {
+          "all": {
+            "list_f1": 0.9667874396135265,
+            "answer_accuracy": 0.8125,
+            "citation_precision": 0.9916666666666667,
+            "citation_recall": 0.9548611111111112,
+            "correct_refusal": 0.875,
+            "false_refusal": 0.0,
+            "recall@5": 0.8645833333333334,
+            "list_recall@5": 0.6304315476190476,
+            "context_recall": 1.0
+          },
+          "dev": {
+            "list_f1": 0.961352657004831,
+            "answer_accuracy": 0.875,
+            "citation_precision": 1.0,
+            "citation_recall": 0.9513888888888888,
+            "correct_refusal": 0.75,
+            "false_refusal": 0.0,
+            "recall@5": 0.7291666666666666,
+            "list_recall@5": 0.6197916666666666,
+            "context_recall": 1.0
+          },
+          "test": {
+            "list_f1": 0.9722222222222222,
+            "answer_accuracy": 0.75,
+            "citation_precision": 0.9833333333333334,
+            "citation_recall": 0.9583333333333334,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 1.0,
+            "list_recall@5": 0.6410714285714285,
+            "context_recall": 1.0
+          }
+        },
+        "usage": {
+          "calls": 32,
+          "input_tokens": 645690,
+          "output_tokens": 15768,
+          "usd": 0.233127,
+          "latency_secs": {
+            "n": 32,
+            "mean": 6.531687499999862,
+            "median": 6.351500000018859,
+            "max": 14.85899999999674,
+            "total": 209.01399999999558
+          }
+        },
+        "changed": {
+          "q09": [
+            0.5882352941176471,
+            0.9565217391304348
+          ],
+          "q10": [
+            0.8571428571428571,
+            1.0
+          ],
+          "q11": [
+            0.6666666666666666,
+            1.0
+          ],
+          "q12": [
+            0.0,
+            0.8888888888888888
+          ],
+          "q15": [
+            0.8571428571428571,
+            0.8888888888888888
+          ],
+          "q16": [
+            0.0,
+            1.0
+          ],
+          "q18": [
+            0.0,
+            1.0
+          ],
+          "q19": [
+            0.0,
+            1.0
+          ],
+          "q31": [
+            1.0,
+            0.0
+          ]
+        }
+      },
+      "shipped_run1": {
+        "differs": "Shipped, asked a second time (run=1), to see how much results move without any change.",
+        "settings": {
+          "hybrid": true,
+          "mode": "per_resume",
+          "k": 8,
+          "verdicts_first": true,
+          "route": true,
+          "run": 1
+        },
+        "scores": {
+          "all": {
+            "list_f1": 1.0,
+            "answer_accuracy": 1.0,
+            "citation_precision": 0.9583333333333334,
+            "citation_recall": 0.9583333333333334,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 0.8645833333333334,
+            "list_recall@5": 0.6304315476190476,
+            "context_recall": 1.0
+          },
+          "dev": {
+            "list_f1": 1.0,
+            "answer_accuracy": 1.0,
+            "citation_precision": 1.0,
+            "citation_recall": 1.0,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 0.7291666666666666,
+            "list_recall@5": 0.6197916666666666,
+            "context_recall": 1.0
+          },
+          "test": {
+            "list_f1": 1.0,
+            "answer_accuracy": 1.0,
+            "citation_precision": 0.9166666666666666,
+            "citation_recall": 0.9166666666666666,
+            "correct_refusal": 1.0,
+            "false_refusal": 0.0,
+            "recall@5": 1.0,
+            "list_recall@5": 0.6410714285714285,
+            "context_recall": 1.0
+          }
+        },
+        "usage": {
+          "calls": 43,
+          "input_tokens": 107311,
+          "output_tokens": 8054,
+          "usd": 0.052328299999999994,
+          "latency_secs": {
+            "n": 32,
+            "mean": 5.747874999997293,
+            "median": 2.4609999999811407,
+            "max": 15.920999999972992,
+            "total": 183.9319999999134
+          }
+        },
+        "changed": {
+          "q09": [
+            0.5882352941176471,
+            1.0
+          ],
+          "q10": [
+            0.8571428571428571,
+            1.0
+          ],
+          "q11": [
+            0.6666666666666666,
+            1.0
+          ],
+          "q12": [
+            0.0,
+            1.0
+          ],
+          "q15": [
+            0.8571428571428571,
+            1.0
+          ],
+          "q16": [
+            0.0,
+            1.0
+          ],
+          "q18": [
+            0.0,
+            1.0
+          ],
+          "q19": [
+            0.0,
+            1.0
+          ],
+          "q22": [
+            0.0,
+            1.0
+          ],
+          "q23": [
+            0.0,
+            1.0
+          ],
+          "q24": [
+            0.0,
+            1.0
+          ]
+        },
+        "changed_vs_shipped": {}
       }
     }
   },
@@ -7571,6 +8298,7 @@
   "human_reviewed": {
     "ie_gold.json": true,
     "qa_gold.jsonl": true,
+    "qa_tune.jsonl+qa_holdout.jsonl": false,
     "p26-p29": true,
     "p30-p35": true,
     "holdout/ie_gold.json": false
@@ -7589,14 +8317,14 @@
     "recorded_on": "2026-12-30",
     "responses": {
       "generate": {
-        "recordings": 24,
-        "cache": 24,
-        "live": 162
+        "recordings": 441,
+        "cache": 0,
+        "live": 0
       },
       "embed": {
-        "recordings": 178,
-        "cache": 41,
-        "live": 57
+        "recordings": 276,
+        "cache": 0,
+        "live": 0
       }
     }
   }
