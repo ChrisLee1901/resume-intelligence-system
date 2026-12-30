@@ -198,3 +198,6 @@ and disclose the citations.
 
 Open, not tried: one line per dropped resume in the prompt (h07), a citation for "not on the resume" answers, rules for expiry dates and
 single dates, project headings such as "Đề tài, sáng kiến".
+
+A live run of `extract`, `index` and `ask` on the six holdout resumes with the final code, three new questions: one right (master's degrees),
+one wrong (nobody without an e-mail address, see N11 in `docs/errors.md`), one plausible and not checked against a label (most years of experience).

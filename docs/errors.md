@@ -23,7 +23,7 @@ the 20 holdout questions one is wrong (h07). Label values missed under strict ma
 | N8 | p31, extra; p40, holdout | The word "Vai trò" (role) is dropped from 4 project descriptions, years are kept in 3. | Conventions. Relaxed matching accepts all 7. |
 | N9 | p34, p35, extra; p36, p40, holdout | "SQL (cơ bản)" keeps its level; a degree is missing or keeps "Exchange Semester" or the mode of study. | The model breaks a rule or meets a case the prompt does not name. |
 | N10 | p16, dev; p18, test | A separator lost in a degree; one word ("room") missing in a description. | Copying; both are accepted by relaxed matching. |
-| N11 | p37, p38, holdout | A web address returned as e-mail; an issuer ("Google", "Cambridge") filled in for certificates that print none. | The model infers what is not printed. |
+| N11 | p37, p38, holdout | A web address returned as e-mail; an issuer ("Google", "Cambridge") filled in for certificates that print none. | The model infers what is not printed. Code trusts the field: in a live run on the six holdout resumes, "Which candidates have no e-mail address?" was refused instead of naming p37. Not fixed, because it is a holdout error; code could require an "@". |
 
 **What they have in common.** The v1.1 weakness, questions about what a resume does not say, is mostly gone, but its risk has moved. A
 wrong condition drops a person before the model can see them, and nothing in the answer shows it (N1). Possible fix, not measured: tell the
