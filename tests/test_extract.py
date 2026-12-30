@@ -274,3 +274,10 @@ def test_scans_and_images_are_read_at_high_resolution(model, monkeypatch, tmp_pa
     model.replies = [EMPTY | {"pages": [{"page": 1, "text": "Jane"}]}]
     extract.extract("cv", path)
     assert seen == [want]
+
+
+def test_a_city_after_a_dot_is_not_part_of_a_name(model, tmp_path):
+    school = {"degree": "BSc · Physics", "start_date": None, "end_date": None, "page": 1, "quote": "Hillside"}
+    model.replies = [EMPTY | {"education": [school | {"institution": "Hillside College · Austin, TX"}]}]
+    [entry] = extract.extract("cv", pdf(tmp_path / "cv.pdf", "Jane Doe, a line of page one text"))[0]["education"]
+    assert (entry["institution"], entry["degree"]) == ("Hillside College", "BSc · Physics")

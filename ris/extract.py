@@ -210,6 +210,9 @@ def extract(resume_id: str, path: Path, *, fallback: bool = True, v1: bool = Fal
                         item[key] = date(item[key], end=key == "end_date")
                 if not v1:
                     _check_dates(item)
+                    for key in ("company", "institution"):  # "Company · City" copied as one name
+                        if item.get(key):
+                            item[key] = item[key].split(" · ")[0]
                 item["page"] = _page_of(item["quote"], pages, item["page"])
     jsonschema.validate(data, schema)
     try:
