@@ -244,7 +244,8 @@ def test_file_failing_twice_is_counted_once(model, tmp_path, capsys):
     ("Clerk, treasurer of the club 2013", {"start_date": "2010-09", "end_date": "2014-06"}, None),  # another date
     ("Clerk\nJan '23 – Present", {"start_date": "2023-01", "end_date": "present"}, None),
     ("TOEIC T8/2025", {"date": "2025-08"}, None),
-    ("Clerk 2024", {"start_date": None, "end_date": "2024"}, None)])
+    ("Clerk 2024", {"start_date": None, "end_date": "2024"}, None),
+    ("Current role since 03/2020", {"start_date": "2020", "end_date": "present"}, None)])
 def test_dates_are_checked_against_the_quote(quote, before, after):
     item = before | {"quote": quote}
     extract._check_dates(item)
@@ -276,8 +277,10 @@ def test_scans_and_images_are_read_at_high_resolution(model, monkeypatch, tmp_pa
     assert seen == [want]
 
 
-def test_a_city_after_a_dot_is_not_part_of_a_name(model, tmp_path):
+@pytest.mark.parametrize("printed, want", [("Hillside College · Austin, TX", "Hillside College"),
+                                           ("Khoa CNTT · Đại học Hillside", "Khoa CNTT · Đại học Hillside")])
+def test_a_city_after_a_dot_is_not_part_of_a_name(model, tmp_path, printed, want):
     school = {"degree": "BSc · Physics", "start_date": None, "end_date": None, "page": 1, "quote": "Hillside"}
-    model.replies = [EMPTY | {"education": [school | {"institution": "Hillside College · Austin, TX"}]}]
+    model.replies = [EMPTY | {"education": [school | {"institution": printed}]}]
     [entry] = extract.extract("cv", pdf(tmp_path / "cv.pdf", "Jane Doe, a line of page one text"))[0]["education"]
-    assert (entry["institution"], entry["degree"]) == ("Hillside College", "BSc · Physics")
+    assert (entry["institution"], entry["degree"]) == (want, "BSc · Physics")

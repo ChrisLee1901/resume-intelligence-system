@@ -176,6 +176,18 @@ All in `docs/experiments.md`.
 - The second run of `shipped` cites nothing on q12 (who has no phone number): citation 0.96 / 0.96 instead of 1.00 / 1.00.
 - 248 recordings that the current version does not use were deleted. `eval` without a key replays 717 replies, 0 live.
 
+## Changes after the review
+
+An AI review of the branch, after the holdout run, found cases outside this dataset. Fixed, with tests; every score, prompt and recorded reply stays the same:
+
+- If the selected resumes do not fit in one prompt, their passages are ranked with embeddings again, not by BM25 alone.
+- "Since 03/2020" can no longer turn a start date into "present".
+- Text after " · " stays in a name if it holds an organisation word ("Faculty · University").
+- A resume that prints "checked by code" cannot imitate the line that the model is told to trust.
+- A term that must be present also matches with other diacritics ("Hoà", "Hòa").
+
+Known and not fixed: other spellings ("ReactJS" for "React") depend on the terms that the planner lists.
+
 ## Decision
 
 The new version replaces v1.1. On the holdout, extraction is better (0.948 against 0.856) and answers are better and cheaper;

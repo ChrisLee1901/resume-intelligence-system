@@ -86,6 +86,10 @@ def date(value: str | None, *, end: bool = False) -> str | None:
     return f"{year}-{month:02}" if 1 <= month <= 12 else year
 
 
+ORGANISATION = re.compile(r"\b(?:đại học|cao đẳng|học viện|trường|viện|công ty|tập đoàn|ngân hàng|bệnh viện|university|college|"
+                          r"school|institute|academy|hospital|bank|company|group|corporation|inc|ltd|llc|jsc)\b", re.I)
+
+
 def _check_dates(item: dict) -> None:
     """Take a date from the entry's own quote where the quote settles it: a lost month, or a wrong end of a range."""
     printed = [date(m[0]) for m in DATE.finditer(unicodedata.normalize("NFC", item["quote"]).casefold())]
@@ -96,7 +100,7 @@ def _check_dates(item: dict) -> None:
             continue
         if len(value) == 4 and len(printed) == 1 and printed[0].startswith(value):
             item[key] = printed[0]
-        elif key != "date" and len(printed) == len(exact) == 2:
+        elif key != "date" and len(printed) == len(exact) == 2 and printed[0] != "present":
             item[key] = printed[key == "end_date"]
 
 
@@ -211,8 +215,9 @@ def extract(resume_id: str, path: Path, *, fallback: bool = True, v1: bool = Fal
                 if not v1:
                     _check_dates(item)
                     for key in ("company", "institution"):  # "Company · City" copied as one name
-                        if item.get(key):
-                            item[key] = item[key].split(" · ")[0]
+                        name, _, rest = (item.get(key) or "").partition(" · ")
+                        if rest and not ORGANISATION.search(rest):  # not "Faculty · University"
+                            item[key] = name
                 item["page"] = _page_of(item["quote"], pages, item["page"])
     jsonschema.validate(data, schema)
     try:

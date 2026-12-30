@@ -8,8 +8,8 @@ Replayed from `recordings/`, expected values compared with the labels. No error 
 matched line was added after the holdout run (`docs/improvement-log.md`).
 
 **Overview.** All 32 main questions are right, and so are the 20 tuning questions, which were used to choose the method. Of
-the 20 holdout questions one is wrong (h07). Values wrong under strict matching: 2 of 527 in the main set, 5 of 112 in p26 to p29,
-8 of 227 in p30 to p35 and 15 of 306 in the holdout, plus 7 and 17 extra values in the last two (0 and 2 before).
+the 20 holdout questions one is wrong (h07). Label values missed under strict matching: 2 of 527 in the main set, 5 of 112 in p26 to p29,
+8 of 227 in p30 to p35 and 15 of 306 in the holdout. Output values not in the labels: 2, 0, 7 and 17, mostly the same errors.
 
 | # | Where | What happened | Cause |
 |---|---|---|---|

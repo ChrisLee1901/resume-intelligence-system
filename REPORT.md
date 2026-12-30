@@ -152,7 +152,7 @@ not rank the rows: the same shipped requests took 3.7 s and 5.7 s in two runs.
 - **Verdict first fixed two comparisons** (q18, q19) where the model had the right figures and drew the wrong conclusion.
   It cannot add missing passages, so lists did not improve.
 - **Read all** has nearly complete lists at 4.7 times the baseline's cost. It fails q22, q23, q24 and q31 with the evidence in
-  the prompt. Version 1.1 got q22 and q24 right with the same method on its older transcriptions.
+  the prompt. Version 1.1 itself, on older transcriptions, got q22 and q24 right (list F1 0.96, accuracy 0.94, refusal 0.88).
 - **Shipped fixes those four and q09 at a quarter of the cost of read all.** The main 32 were partly used to choose it,
   so the holdout is the evidence: 1 wrong question against 3, a small difference, at 2.5 times lower cost.
 

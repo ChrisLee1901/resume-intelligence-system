@@ -42,7 +42,7 @@ PowerShell), `python run.py ...` is the same.
 - `index` takes the folder of resume files, not the `extract` output. It reuses what `extract` already did and
   writes `.ris/index`.
 - `ask` first decides whose resumes a question can be about: the people it names, or those that pass conditions which a
-  small model call makes of the question and code checks. It reads these whole, or every resume if nothing can be narrowed.
+  small model call makes of the question and code checks. It reads these whole if they fit, or passages of every resume if nothing can be narrowed.
 - `ask` reads one JSON object per line with `id` and `question`, and writes
   `{"id", "answer", "citations": [{"resume_id", "page", "quote"}], "answerable"}`. It needs `index` first.
   Questions about "the job" or "the role" are judged against `job_description.md`.
@@ -91,8 +91,8 @@ belong to you.
 
 On a key with a small quota, lower `RIS_TPM`; the passage limit follows. The target size of the passages sent with a
 question read from every resume is the smaller of `RIS_MAX_CONTEXT_TOKENS` and 3/4 of `RIS_TPM`, reached by taking fewer passages per resume.
-It is not a hard limit: at least one passage of every resume is kept, and resumes selected for a question are always
-read whole.
+It is not a hard limit: at least one passage of every resume is kept, and the resumes of people named in the
+question are always read whole. Resumes selected by conditions are read whole as long as they fit.
 
 ## Cost
 

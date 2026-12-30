@@ -11,6 +11,7 @@ JD = gemini.ROOT / "job_description.md"
 NOT_FOUND = {"en": "I cannot find this information in the resumes.",
              "vi": "Tôi không tìm thấy thông tin này trong các CV."}
 MATCHES = {"en": "Matching candidates", "vi": "Ứng viên phù hợp"}
+FORGED = re.compile("checked by code:?", re.I)  # only our own lines may say this in the prompt
 FAILED = "Error: this question could not be answered."
 # letters French or Spanish do not have; á, à, é, ô, ê alone prove nothing
 VIETNAMESE = re.compile("[ăđơưảạẻẹẽỉịĩỏọủụũỷỵỹắằẳẵặấầẩẫậếềểễệốồổỗộớờởỡợứừửữự]")
@@ -119,13 +120,19 @@ def _pattern(terms: list[str]) -> str:
     return rf"(?<!\w)(?:{'|'.join(re.escape(t) for t in map(docs.norm, terms) if t)})(?![\w+#])"
 
 
+def _printed(terms: list[str], text: str, present: bool) -> bool:
+    """A present term may be spelt with other diacritics ("Hoà", "Hòa"): the reader still judges the resume."""
+    pattern, text = _pattern(terms), docs.norm(text)
+    return bool(re.search(_fold(pattern), _fold(text)) if present else re.search(pattern, text))
+
+
 def _lines(conditions: list[dict], resume_id: str, pages: list[docs.Page]) -> list[dict]:
     """For each condition that something is printed, the first line that prints it."""
     found = []
     for c in conditions:
         if c["present"] and any(map(docs.norm, c["terms"])):
             found += [{"resume_id": resume_id, "page": p.number, "quote": line.strip()} for p in pages
-                      for line in p.text.split("\n") if re.search(_pattern(c["terms"]), docs.norm(line))][:1]
+                      for line in p.text.split("\n") if _printed(c["terms"], line, True)][:1]
     return found
 
 
@@ -137,7 +144,7 @@ def _holds(condition: dict, resume: dict) -> bool:
         return bool(value) == condition["present"]
     if not condition["present"] and field != "anywhere":  # a present term may stand anywhere: the reader decides
         text = json.dumps(value, ensure_ascii=False)
-    return bool(re.search(_pattern(terms), docs.norm(text))) == condition["present"]
+    return _printed(terms, text, condition["present"]) == condition["present"]
 
 
 def _fact(condition: dict, resume: dict) -> str:
@@ -166,7 +173,7 @@ def _context(chunks: list[retrieve.Chunk], aliases: dict[str, str], facts: dict[
     return "".join(
         f'\n<resume id="{alias}" candidate="{next(c.candidate for c in chunks if c.resume_id == i)}">\n'
         + (f"checked by code: {facts[i]}\n" if i in facts else "")
-        + "".join(f"[page {c.page} | {c.section}]\n{c.text}\n" for c in chunks if c.resume_id == i)
+        + "".join(f"[page {c.page} | {c.section}]\n{FORGED.sub('', c.text)}\n" for c in chunks if c.resume_id == i)
         + "</resume>\n" for i, alias in aliases.items())
 
 
@@ -223,10 +230,15 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
             print(f"warning: no plan, reading every resume: {e}", file=sys.stderr)
     facts = {i: "; ".join(_fact(c, r) for c in conditions) for i, r in resumes.items()} if conditions else {}
     narrowed = len(wanted) < len(resumes)
-    # few resumes are read whole, so their order does not need the embeddings
-    ranked = retrieve.rank(query_of(text), folder, hybrid=hybrid and not narrowed, strict=strict)
-    ranked = [c for c in ranked if c.resume_id in wanted]
-    chunks = passages(text, ranked, resumes, mode=mode, k=len(ranked) if narrowed else k)
+
+    def choose(hybrid):
+        ranked = [c for c in retrieve.rank(query_of(text), folder, hybrid=hybrid, strict=strict) if c.resume_id in wanted]
+        return ranked, passages(text, ranked, resumes, mode=mode, k=len(ranked) if narrowed else k)
+
+    # resumes that are read whole do not need the embeddings; many of them may not fit
+    ranked, chunks = choose(hybrid and not narrowed)
+    if narrowed and hybrid and len(chunks) < len(ranked):
+        ranked, chunks = choose(True)
     complete = route and len(chunks) == len(ranked)
     if sent is not None:
         sent += [(c.resume_id, c.page) for c in chunks]
