@@ -1,0 +1,572 @@
+{
+  "p36": {
+    "split": "holdout",
+    "name": "TRỊNH THỊ NGỌC DIỄM",
+    "email": "ngocdiem.trinh@example.com",
+    "phone": "0900 000 136",
+    "education": [
+      {
+        "institution": "Trường Đại học Y Dược Cồn Phụng",
+        "degree": "Cử nhân Điều dưỡng",
+        "start_date": "2021",
+        "end_date": "2023"
+      },
+      {
+        "institution": "Trường Cao đẳng Y tế Vàm Xáng",
+        "degree": "Cao đẳng Điều dưỡng đa khoa",
+        "start_date": "2014-09",
+        "end_date": "2017-07"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Bệnh viện Đa khoa Quốc tế Bến Ninh",
+        "title": "Điều dưỡng viên, từ 01/2024 là Tổ trưởng ca trực",
+        "start_date": "2022-03",
+        "end_date": "present",
+        "description": "Chăm sóc 2 đến 3 người bệnh thở máy mỗi ca, theo dõi dịch truyền và thuốc vận mạch. Phân ca cho tổ 11 người, giảm số ca đổi đột xuất từ 14 xuống 5 ca mỗi tháng. Kèm cặp 6 điều dưỡng mới trong 3 tháng đầu."
+      },
+      {
+        "company": "Bệnh viện Phục hồi chức năng Lộ Vòng Cung",
+        "title": "Điều dưỡng viên",
+        "start_date": "2018-01",
+        "end_date": "2022-02",
+        "description": "Tiêm truyền, thay băng, lấy mẫu xét nghiệm cho 25 giường bệnh. Hướng dẫn người nhà cách xoay trở, phòng loét tì đè."
+      },
+      {
+        "company": "Phòng khám Đa khoa Rạch Gỗ",
+        "title": "Điều dưỡng thử việc",
+        "start_date": "2017-08",
+        "end_date": "2017-12",
+        "description": "đo sinh hiệu, sắp lịch khám, quản lý tủ thuốc cấp cứu."
+      }
+    ],
+    "skills": [
+      "Chăm sóc người bệnh thở máy",
+      "Đặt đường truyền tĩnh mạch",
+      "Lọc máu liên tục",
+      "Đọc điện tâm đồ",
+      "Phần mềm bệnh án điện tử",
+      "Microsoft Excel",
+      "Giao tiếp với người nhà người bệnh"
+    ],
+    "projects": [
+      {
+        "name": "Bảng kiểm bàn giao ca 10 điểm",
+        "description": "soạn bảng kiểm một trang, thử tại 2 khoa; số lần thiếu thông tin khi bàn giao giảm từ 31 xuống 9 lần mỗi tháng. Chủ nhiệm đề tài"
+      },
+      {
+        "name": "Khảo sát vệ sinh tay tại khoa Nội",
+        "description": "quan sát 420 lượt và trình bày kết quả tại hội nghị điều dưỡng của bệnh viện. Thành viên"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Hồi sinh tim phổi nâng cao (ACLS)",
+        "issuer": "Trung tâm Huấn luyện Cấp cứu Tây Đô Mới",
+        "date": "2024-11"
+      },
+      {
+        "name": "Kiểm soát nhiễm khuẩn cơ bản",
+        "issuer": "Trường Cao đẳng Y tế Vàm Xáng",
+        "date": "2022-06"
+      },
+      {
+        "name": "Chứng chỉ hành nghề điều dưỡng",
+        "issuer": null,
+        "date": "2018"
+      },
+      {
+        "name": "Tiếng Anh bậc 3 (B1)",
+        "issuer": "Trường Đại học Y Dược Cồn Phụng",
+        "date": null
+      }
+    ]
+  },
+  "p37": {
+    "split": "holdout",
+    "name": "Desmond Achterberg",
+    "email": null,
+    "phone": "(912) 555-0137",
+    "education": [
+      {
+        "institution": "Ogeechee River Technical College",
+        "degree": "Associate of Applied Science, Logistics Management",
+        "start_date": null,
+        "end_date": "2018-05"
+      },
+      {
+        "institution": "Bibb Hollow High School",
+        "degree": "High School Diploma",
+        "start_date": null,
+        "end_date": "2014"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Tybee Gate Distribution",
+        "title": "Shift Supervisor, Inbound",
+        "start_date": "2023-03",
+        "end_date": "present",
+        "description": "Run a night crew of 28 that unloads about 45 trailers a shift. Moved receiving to timed dock slots; average driver wait fell from 74 to 31 minutes. Hold the site record of 410 days without a lost-time injury."
+      },
+      {
+        "company": "Tybee Gate Distribution",
+        "title": "Inventory Control Lead",
+        "start_date": "2020-10",
+        "end_date": "2023-03",
+        "description": "Started daily cycle counts and raised stock accuracy from 94.2% to 99.1%. Trained nine clerks on handheld scanners."
+      },
+      {
+        "company": "Pell & Orsini Freight Lines",
+        "title": "Dispatcher",
+        "start_date": "2017",
+        "end_date": "2020",
+        "description": "Planned routes for 36 drivers across Georgia and the Carolinas. Cut empty miles by 12% by pairing return loads."
+      },
+      {
+        "company": "Ocmulgee Cold Storage",
+        "title": "Forklift Operator (seasonal)",
+        "start_date": "2015",
+        "end_date": "2016",
+        "description": "Loaded frozen goods at −10 °F and kept temperature logs."
+      }
+    ],
+    "skills": [
+      "Warehouse management systems",
+      "Dock scheduling",
+      "Cycle counting",
+      "Route planning",
+      "Excel pivot tables",
+      "SAP EWM"
+    ],
+    "projects": [
+      {
+        "name": "Pick Path Redesign",
+        "description": "Tybee Gate Distribution, team of 5 Project lead. Re-slotted 3,200 items by order frequency, which shortened the average pick walk by 22%."
+      },
+      {
+        "name": "Paperless Yard Check-in",
+        "description": "Tybee Gate Distribution, with the IT department Operations representative. Wrote the requirements and tested a tablet form that replaced four paper sheets."
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Certified Logistics Associate (CLA)",
+        "issuer": "MSSC",
+        "date": "2019-03"
+      },
+      {
+        "name": "OSHA 30-Hour General Industry",
+        "issuer": null,
+        "date": "2021-08"
+      },
+      {
+        "name": "Lean Six Sigma Yellow Belt",
+        "issuer": null,
+        "date": "2023"
+      },
+      {
+        "name": "Forklift Operator Certification",
+        "issuer": null,
+        "date": null
+      },
+      {
+        "name": "First Aid and CPR",
+        "issuer": "American Red Cross",
+        "date": null
+      }
+    ]
+  },
+  "p38": {
+    "split": "holdout",
+    "name": "Vương Hoài Thương",
+    "email": "hoaithuong.vuong@example.com",
+    "phone": "0900 000 138",
+    "education": [
+      {
+        "institution": "Trường Đại học Sư phạm Đà Rằng",
+        "degree": "Cử nhân Sư phạm Tiếng Anh",
+        "start_date": "2016",
+        "end_date": "2020"
+      },
+      {
+        "institution": "Trường Đại học Ngoại ngữ Vân Phong",
+        "degree": "MA in TESOL",
+        "start_date": "2025-10",
+        "end_date": "present"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Trường THCS & THPT Song ngữ Hòn Yến",
+        "title": "Giáo viên tiếng Anh khối 8, 9",
+        "start_date": "2023-08",
+        "end_date": "present",
+        "description": "Dạy 18 tiết mỗi tuần, 4 lớp, sĩ số trung bình 32 học sinh. Xây dựng speaking rubric dùng chung cho tổ 7 giáo viên. 87% học sinh lớp 9 đạt từ 7 điểm trở lên trong kỳ thi cuối năm học 2024–2025."
+      },
+      {
+        "company": "Little Lighthouse English Center",
+        "title": "ESL Teacher (full-time)",
+        "start_date": "2020-09",
+        "end_date": "2023-07",
+        "description": "Taught young learners aged 6 to 11, up to 5 classes a day. Chuyển 12 lớp sang online trong 2 tuần, giữ lại 90% học viên. Mentored 3 teaching assistants and observed their lessons monthly."
+      },
+      {
+        "company": "Little Lighthouse English Center",
+        "title": "Trợ giảng (part-time)",
+        "start_date": "2019",
+        "end_date": "2020",
+        "description": "Chấm bài, gọi điện cho phụ huynh, chuẩn bị flashcards."
+      },
+      {
+        "company": "Khách sạn Gành Sóng",
+        "title": "Receptionist Intern",
+        "start_date": "2018",
+        "end_date": "2018",
+        "description": "Đón khách quốc tế và dịch menu nhà hàng sang tiếng Anh."
+      }
+    ],
+    "skills": [
+      "Lesson planning",
+      "Classroom management",
+      "Thiết kế đề kiểm tra",
+      "Canva",
+      "Google Classroom",
+      "Kahoot",
+      "Dựng video"
+    ],
+    "projects": [
+      {
+        "name": "Read Aloud Radio",
+        "description": "Founder & Editor Học sinh thu âm truyện ngắn, phát vào giờ ra chơi; 22 episodes, 64 học sinh tham gia."
+      },
+      {
+        "name": "Sổ tay Phát âm cho người miền Trung",
+        "description": "Đồng tác giả Tài liệu 58 trang về 15 lỗi phát âm thường gặp, kèm file nghe."
+      },
+      {
+        "name": "Pen Pals Across the Sea",
+        "description": "Coordinator Kết nối 40 học sinh với một lớp học ở Penang, mỗi tháng một lá thư."
+      }
+    ],
+    "certifications": [
+      {
+        "name": "IELTS 8.0 (Speaking 8.5)",
+        "issuer": null,
+        "date": "2024-02"
+      },
+      {
+        "name": "TKT Modules 1, 2, 3",
+        "issuer": "Cambridge",
+        "date": "2021-11"
+      },
+      {
+        "name": "Google Certified Educator Level 1",
+        "issuer": null,
+        "date": null
+      },
+      {
+        "name": "Bồi dưỡng chức danh nghề nghiệp giáo viên THCS",
+        "issuer": null,
+        "date": "2023"
+      },
+      {
+        "name": "Sơ cấp cứu trường học",
+        "issuer": null,
+        "date": null
+      }
+    ]
+  },
+  "p39": {
+    "split": "holdout",
+    "name": "Rosalind Okonjo-Feld",
+    "email": "r.okonjofeld@example.com",
+    "phone": null,
+    "education": [
+      {
+        "institution": "Mesabi State University",
+        "degree": "Master of Accountancy",
+        "start_date": null,
+        "end_date": "2017-12"
+      },
+      {
+        "institution": "College of the Pinewood Lakes",
+        "degree": "B.A., Economics, minor in Music",
+        "start_date": "2010",
+        "end_date": "2014"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Gitchi Harbor Paperworks",
+        "title": "Senior Accountant",
+        "start_date": "2021-11",
+        "end_date": "present",
+        "description": "Own the monthly close for three plants; shortened it from nine working days to five. Prepare the fixed-asset schedule (USD 41 million) and the lease schedule under ASC 842. Review the work of two staff accountants and one accounts payable clerk."
+      },
+      {
+        "company": "Aldous, Prewitt & Naismith LLP",
+        "title": "Staff Accountant",
+        "start_date": "2018-06",
+        "end_date": "2021-10",
+        "description": "Worked on 17 audits of nonprofits and city agencies, four of them as field lead. Found a duplicated grant payment of USD 86,000 while testing cash receipts."
+      },
+      {
+        "company": "Birchline Tax Service",
+        "title": "Tax Preparer (temporary)",
+        "start_date": "2017",
+        "end_date": "2018",
+        "description": "Prepared about 230 individual returns a season."
+      },
+      {
+        "company": "Hallgrim’s Hardware",
+        "title": "Bookkeeper",
+        "start_date": "2014",
+        "end_date": "2016",
+        "description": "Kept the ledger, payroll for 12 people and the sales tax filings."
+      }
+    ],
+    "skills": [
+      "GAAP reporting",
+      "Month-end close",
+      "Account reconciliation",
+      "Excel",
+      "NetSuite",
+      "Power Query",
+      "Audit sampling",
+      "Sales and use tax",
+      "SQL",
+      "Tableau",
+      "SAP"
+    ],
+    "projects": [
+      {
+        "name": "ERP Migration",
+        "description": "Finance Workstream Lead Mapped 1,150 accounts from an old ledger to NetSuite and ran two parallel closes before the switch."
+      },
+      {
+        "name": "Freight Accrual Model",
+        "description": "Sole Author Built an Excel and Power Query model that brought the average accrual error from 9% to 2%."
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Certified Public Accountant",
+        "issuer": "Minnesota",
+        "date": "2019"
+      },
+      {
+        "name": "NetSuite Certified Administrator",
+        "issuer": "Oracle NetSuite",
+        "date": "2022"
+      },
+      {
+        "name": "Certified Fraud Examiner",
+        "issuer": "ACFE",
+        "date": "2020-10"
+      },
+      {
+        "name": "QuickBooks Online ProAdvisor",
+        "issuer": "Intuit",
+        "date": null
+      }
+    ]
+  },
+  "p40": {
+    "split": "holdout",
+    "name": "MẠC ĐÌNH TRƯỜNG",
+    "email": "dinhtruong.mac@example.com",
+    "phone": "0900 000 140",
+    "education": [
+      {
+        "institution": "Trường Đại học Xây dựng Đồ Sơn Bắc",
+        "degree": "Kỹ sư Xây dựng dân dụng và công nghiệp",
+        "start_date": "2007",
+        "end_date": "2012"
+      },
+      {
+        "institution": "Trường Trung cấp nghề Lạch Tray Hạ",
+        "degree": "Lớp ngắn hạn Trắc đạc công trình",
+        "start_date": null,
+        "end_date": "2013"
+      }
+    ],
+    "experience": [
+      {
+        "company": "Công ty CP Xây lắp Cửa Cấm",
+        "title": "Chỉ huy phó công trường",
+        "start_date": "2020-04",
+        "end_date": "present",
+        "description": "Điều phối 6 đội thầu phụ, lúc cao điểm 210 công nhân. Lập tiến độ tuần và tổ chức họp giao ban mỗi sáng; hai công trình gần nhất bàn giao sớm 12 và 20 ngày. Kiểm tra cốt thép, cốp pha trước mỗi lần đổ bê tông, tỷ lệ nghiệm thu đạt ngay lần đầu là 96%. Giảm hao hụt thép từ 4,1% xuống 2,6% nhờ lập bảng cắt thép chung cho các đội."
+      },
+      {
+        "company": "Công ty TNHH Tư vấn Xây dựng Tràng Cát",
+        "title": "Giám sát viên",
+        "start_date": "2016-08",
+        "end_date": "2020-03",
+        "description": "Giám sát phần thân cho 3 chung cư từ 15 đến 22 tầng. Lập hồ sơ nghiệm thu, nhật ký giám sát và báo cáo tháng gửi chủ đầu tư. Phát hiện sai lệch trục cột ở tầng 7 và đề xuất cách xử lý được chủ đầu tư chấp thuận."
+      },
+      {
+        "company": "Công ty TNHH Xây dựng Tràng Cát Miền Đông",
+        "title": "Kỹ thuật viên hiện trường",
+        "start_date": "2012",
+        "end_date": "2016-07",
+        "description": "Trắc đạc, bóc tách khối lượng, theo dõi vật tư nhập kho."
+      },
+      {
+        "company": "Xưởng Mộc Gia đình Bến Bính",
+        "title": "Phụ việc",
+        "start_date": "2008",
+        "end_date": "2012",
+        "description": null
+      }
+    ],
+    "skills": [
+      "AutoCAD",
+      "Revit",
+      "MS Project",
+      "Đọc bản vẽ kết cấu",
+      "Lập dự toán",
+      "Tiếng Anh giao tiếp"
+    ],
+    "projects": [
+      {
+        "name": "Nhà máy Bao bì Nam Đình Trại",
+        "description": "Chỉ huy phó Quy mô: nhà xưởng thép 18.500 m², móng cọc ly tâm Phần việc: phụ trách móng, nền chịu tải và lắp dựng khung thép Kết quả: hoàn thành sau 9 tháng, không có tai nạn lao động"
+      },
+      {
+        "name": "Chung cư Hoa Phượng Tím, khối B",
+        "description": "Giám sát kết cấu Quy mô: 22 tầng nổi, 2 tầng hầm, 264 căn hộ Phần việc: nghiệm thu cốt thép, bê tông từ tầng 3 đến mái"
+      },
+      {
+        "name": "Trường Tiểu học Đồng Lác Thượng",
+        "description": "Trưởng nhóm thiết kế tình nguyện Quy mô: 4 phòng học và nhà vệ sinh cho điểm trường vùng cao Kết quả: bản vẽ được địa phương dùng lại cho một điểm trường khác"
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Chứng chỉ hành nghề giám sát thi công hạng II",
+        "issuer": null,
+        "date": "2021-09"
+      },
+      {
+        "name": "Huấn luyện an toàn lao động nhóm 2",
+        "issuer": null,
+        "date": "2025-03"
+      },
+      {
+        "name": "Autodesk Certified Professional: Revit for Structural Design",
+        "issuer": null,
+        "date": "2023"
+      },
+      {
+        "name": "Chỉ huy trưởng công trường",
+        "issuer": "Viện Đào tạo Xây dựng Cát Hải",
+        "date": "2019"
+      },
+      {
+        "name": "Tin học văn phòng trình độ B",
+        "issuer": null,
+        "date": null
+      }
+    ]
+  },
+  "p41": {
+    "split": "holdout",
+    "name": "Tamsin Verhoeven-Abara",
+    "email": "tamsin.va@example.com",
+    "phone": "207-555-0141",
+    "education": [
+      {
+        "institution": "Merrymeeting Bay University",
+        "degree": "BS, Hospitality and Tourism Management",
+        "start_date": null,
+        "end_date": "2016"
+      },
+      {
+        "institution": "Dirigo Coast Adult Education",
+        "degree": "Certificate in Event Design",
+        "start_date": null,
+        "end_date": "2017"
+      }
+    ],
+    "experience": [
+      {
+        "company": "The Gannet House Hotel",
+        "title": "Operations Manager",
+        "start_date": "2022-05",
+        "end_date": "present",
+        "description": "Lead 34 people across front office, housekeeping and events in a 96-room hotel. Raised the guest review average from 4.1 to 4.6 in eighteen months. Rebuilt the housekeeping rota, saving 60 overtime hours a month."
+      },
+      {
+        "company": "Casco Lantern Inn",
+        "title": "Events Coordinator → Events Manager",
+        "start_date": "2018",
+        "end_date": "2022-04",
+        "description": "Planned 140 weddings and conferences, the largest for 320 guests. Moved 26 bookings to new dates in spring 2020 and refunded only three."
+      },
+      {
+        "company": "Casco Lantern Inn",
+        "title": "Front Desk Agent",
+        "start_date": "2016-08",
+        "end_date": "2018",
+        "description": "Checked in up to 80 guests a shift and handled the night audit twice a week."
+      },
+      {
+        "company": "Slack Tide Coffee",
+        "title": "Barista",
+        "start_date": null,
+        "end_date": null,
+        "description": "Opened the shop at weekends while studying."
+      }
+    ],
+    "skills": [
+      "Opera PMS",
+      "Event budgeting",
+      "Staff scheduling",
+      "Complaint handling",
+      "Cvent",
+      "Revenue management",
+      "Excel",
+      "Canva",
+      "HubSpot"
+    ],
+    "projects": [
+      {
+        "name": "Zero-Waste Banquets",
+        "description": "Project Owner Worked with two farms and a compost firm; food waste per banquet guest fell from 310 g to 120 g."
+      },
+      {
+        "name": "Self Check-in Pilot",
+        "description": "Hotel-side Lead, with an outside vendor Ran a ten-week test on 20 rooms; 41% of guests chose it and the desk queue halved."
+      },
+      {
+        "name": "Harbor Lights Festival",
+        "description": "Venue Team Member Set the floor plan and power plan for 18 food stalls."
+      }
+    ],
+    "certifications": [
+      {
+        "name": "Certified Hospitality Supervisor (CHS)",
+        "issuer": "AHLEI",
+        "date": "2021-03"
+      },
+      {
+        "name": "Certified Meeting Professional",
+        "issuer": "Events Industry Council",
+        "date": "2023-06"
+      },
+      {
+        "name": "ServSafe Manager",
+        "issuer": "National Restaurant Association",
+        "date": "2025-01"
+      },
+      {
+        "name": "TIPS Alcohol Server Training",
+        "issuer": null,
+        "date": null
+      }
+    ]
+  }
+}

@@ -29,6 +29,8 @@ Because of the Windows fonts, `make_resumes.py` has to run on Windows to reprodu
 
 **p30 to p35** are six images with harder layouts, rendered by `make_extra.py` from `extra/*.typ`. The author collected 20 real resumes as a layout reference. Only layout patterns were reused, no text or personal data; the originals are not in this repository and were not sent to the Gemini API; an AI assistant (Claude) saw low-resolution thumbnails of them, for layout only. A Claude agent wrote the content: people, employers, schools, projects and links are invented, certification names and their issuers are mostly real. The phone screenshot (p32), the low resolution (p30) and the scribble over the phone number (p33, no number exists under it) are simulated in code.
 
+`resumes_holdout/` holds **p36 to p41**, six more resumes made the same way by `make_extra.py` (text by a Claude agent in `extra/*.typ`, everything invented except most certification names and issuers). The scan (p39) and the two-page phone photo (p40) are simulated by `degrade.py`. The text PDF p41 embeds subsets of Libertinus Serif, SIL Open Font License 1.1.
+
 | File | Layout | Font drawn |
 |---|---|---|
 | p30.jpg | coloured left sidebar, low resolution | Segoe UI |

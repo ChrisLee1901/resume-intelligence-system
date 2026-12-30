@@ -21,3 +21,13 @@ Added for p30-p35, before any system output for them was seen. They follow the r
 - **Prizes:** a prize, scholarship or honour is not a certification, also under a shared "certificates and awards" heading.
 - **Season dates:** the season is dropped and the year kept ("Summer 2025" is `2025`). A single date covering a whole role is both `start_date` and `end_date`; a single date in education is `end_date`.
 - **Covered or missing values:** a value hidden by a scribble, stain or fold is `null` unless every character can still be read; never guess or rebuild it. A contact icon or label without a value is `null`.
+
+Added for p36-p41, after the images were seen and before any system output for them was seen.
+
+- **Vague and partial dates:** drop the day, quarter and words such as "late", "since" or "tax season"; keep the printed month and year. Several separate dates for one item give the first as `start_date` and the last as `end_date`. "To date" is `present`. An expiry date is never a `date`.
+- **Several phone numbers or emails:** label the first one printed.
+- **Letters after the name:** a credential ("CPA") is not part of `name`.
+- **Location and department:** a city or department printed after the employer is not part of `company` or `description`.
+- **Title change inside one entry:** an entry with one date range and one set of bullets is one item; `title` is copied as printed.
+- **Study mode:** mode, status and length of study ("hệ chính quy", "đang học", "3 tháng") are not part of `degree`; a minor is.
+- **Role in a table column:** project text is joined in reading order, so a role in the last column comes last.

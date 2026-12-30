@@ -1,6 +1,6 @@
 # Label provenance
 
-All labels except those of p26-p29 and p30-p35 (see the last two sections) were drafted and checked by AI (Claude) agents, then reviewed by the author on 2026-12-30 (the author's own statement). The review led to no change in the committed label files.
+All labels except those of p26-p29, p30-p35 and p36-p41 (see the last three sections) were drafted and checked by AI (Claude) agents, then reviewed by the author on 2026-12-30 (the author's own statement). The review led to no change in the committed label files.
 
 ## ie_gold.json
 
@@ -50,3 +50,11 @@ The scans and photos are simulated by `data/degrade.py`; none was made with a ca
 - No independent A/B passes, so there is no agreement figure and they are not in `passes/`.
 - The rules under "Added for p30-p35" in `LABEL_GUIDE.md` were written before the images were opened, but the task brief had named the kinds of case to cover. After the images were seen, still before any system output, three points were added: a role on the title line, a field printed next to "exchange semester", and prizes under a shared heading.
 - As with p26-p29, only extraction is scored on them, and their `split` field is not used. After the first scores, every mismatch was checked on the images by another Claude agent (the one that wrote the pages); no label was wrong and none was changed.
+
+## holdout/ie_gold.json
+
+- `human_reviewed: false`
+- Six resumes, p36-p41, in `data/resumes_holdout/` (p40 has two pages, the others one).
+- **Labelled by:** one Claude agent, from the rendered pages only (for p41 also the PDF text layer), blind to the source text of the pages and to any system output. The separation rests on the instructions given to the agent, not on a sandbox.
+- **Checked by:** the same agent, in a second full pass against enlarged crops of the images. No independent A/B passes, so there is no agreement figure.
+- The rules under "Added for p36-p41" in `LABEL_GUIDE.md` were written after the images were seen. The task brief had named two of the cases (vague dates, two phone numbers).

@@ -1,19 +1,26 @@
-"""Render the extra resumes p30 to p35 (extra/*.typ) to images. Run: uv run --group data python data/make_extra.py
+"""Render the extra resumes p30 to p35 and the holdout p36 to p41 (extra/*.typ). Run: uv run --group data python data/make_extra.py
 
 The fixed sizes and seed give the same files on every run. A resume that no longer fits its page fails to compile.
 """
 
 import io
 import random
+import tempfile
 from pathlib import Path
 
+import pymupdf
 import typst
 from PIL import Image, ImageDraw, ImageFilter
+
+from degrade import degrade
 
 DATA = Path(__file__).parent
 OUT = DATA / "resumes_extra"
 # id: (width in pixels, JPEG quality or None for PNG)
 PLAN = {"p30": (650, 72), "p31": (980, 70), "p32": (760, 60), "p33": (1000, 75), "p34": (1100, None), "p35": (1100, None)}
+HOLDOUT = DATA / "resumes_holdout"
+HOLDOUT_PLAN = {"p36": (1050, 70), "p37": (900, 68), "p38": (1100, None)}
+PDFS = {"p39": ("scan", 1), "p40": ("photo", 2), "p41": ("text", 1)}  # id: (kind for degrade.py, pages)
 SCRIBBLE = (0.05, 0.196, 0.215, 0.212)  # the phone number of p33: left, top, right, bottom as shares of the page
 
 
@@ -42,17 +49,30 @@ def screenshot(page: Image.Image) -> Image.Image:
 
 
 def main() -> None:
-    for pid, (width, quality) in PLAN.items():
+    HOLDOUT.mkdir(exist_ok=True)
+    for pid, (width, quality) in (PLAN | HOLDOUT_PLAN).items():
+        out = OUT if pid in PLAN else HOLDOUT
         img = render(pid, width)
         if pid == "p32":
             img = screenshot(img)
         if pid == "p33":
             scribble(img)
         if quality:
-            img.filter(ImageFilter.GaussianBlur(0.3)).save(OUT / f"{pid}.jpg", quality=quality)
+            img.filter(ImageFilter.GaussianBlur(0.3)).save(out / f"{pid}.jpg", quality=quality)
         else:
-            img.save(OUT / f"{pid}.png", optimize=True)
+            img.save(out / f"{pid}.png", optimize=True)
         print(pid, img.size)
+    for pid, (kind, pages) in PDFS.items():
+        pdf = typst.compile(DATA / f"extra/{pid}.typ", format="pdf")
+        with pymupdf.open(stream=pdf) as doc:
+            assert len(doc) == pages, f"{pid} has {len(doc)} pages, expected {pages}"
+        if kind == "text":
+            (HOLDOUT / f"{pid}.pdf").write_bytes(pdf)
+        else:
+            with tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / "page.pdf").write_bytes(pdf)
+                degrade(Path(tmp) / "page.pdf", HOLDOUT / pid, kind, seed=1000 + int(pid[1:]))
+        print(pid, kind, pages)
 
 
 if __name__ == "__main__":
