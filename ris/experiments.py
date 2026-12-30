@@ -3,8 +3,8 @@ from ris import answer, metrics, retrieve
 
 REPEAT = "shipped_run1"  # optional: it only measures variance, so it runs last and may be left out
 
-_BASELINE = dict(hybrid=False, mode="global", k=10, verdicts_first=False)
-_SHIPPED = dict(hybrid=True, mode="per_resume", k=8, verdicts_first=True)  # the defaults of answer.answer
+_BASELINE = dict(hybrid=False, mode="global", k=10, verdicts_first=False, route=False)
+_SHIPPED = dict(hybrid=True, mode="per_resume", k=8, verdicts_first=True, route=True)  # the defaults of answer.answer
 # options of answer.answer; "shipped_run1" is the shipped system asked a second time
 CONFIGS = {
     "baseline": _BASELINE,
@@ -12,7 +12,8 @@ CONFIGS = {
     "per_resume": _BASELINE | {"mode": "per_resume", "k": 3},
     "verdict": _BASELINE | {"verdicts_first": True},
     "shipped": _SHIPPED,
-    "all_pages": _SHIPPED | {"mode": "all"},
+    "read_all": _SHIPPED | {"route": False},
+    "all_pages": _SHIPPED | {"route": False, "mode": "all"},
     "shipped_run1": _SHIPPED | {"run": 1},
 }
 DIFFERS = {
@@ -22,9 +23,12 @@ DIFFERS = {
                   "best overall.",
     "verdict": "Baseline, but the response schema has the per-resume verdicts before the answer. The prompt is the "
                "same.",
-    "shipped": "What `ask` does. Against baseline: hybrid ranking, up to 8 passages of every resume, verdicts "
-               "first.",
-    "all_pages": "Shipped, but every passage of every resume (no retrieval filter).",
+    "shipped": "What `ask` does: read_all, but only over the resumes a question can be about, each read whole. These are "
+               "the people it names, or those that pass the conditions a first model call makes of the question and "
+               "code checks.",
+    "read_all": "What `ask` did before (v1.1). Against baseline: hybrid ranking, up to 8 passages of every resume, "
+                "verdicts first.",
+    "all_pages": "read_all, but every passage of every resume (no retrieval filter).",
     "shipped_run1": "Shipped, asked a second time (run=1), to see how much results move without any change.",
 }
 DEFINITIONS = {

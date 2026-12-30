@@ -29,8 +29,8 @@ DEFINITIONS = {
     "extraction_change": "Extraction by the first version of the prompt and post-processing (before) and by the current one "
                          "(after): the resumes in labels, labels/extra and labels/holdout. The holdout was labelled "
                          "before either version had run on it.",
-    "qa_new": "The shipped system on questions written after it was finished (labels/qa_tune.jsonl, "
-              "labels/qa_holdout.jsonl), over the same resumes.",
+    "qa_new": "Shipped and read_all on questions written later, over the same resumes: labels/qa_tune.jsonl was used to "
+              "choose the changes that became shipped, labels/qa_holdout.jsonl was not.",
     "quote_match": "Share of the quotes as the model wrote them, before any repair, found on the page it named "
                    "(on_claimed_page) or on any page of that resume (on_any_page), after the strict text "
                    "normalization. On scanned pages the page text is the model's own transcription.",
@@ -276,11 +276,15 @@ def _evaluate(labels: Path) -> dict:
             second["extraction_change"] = _change(labels)
         if new := [q for name in ("qa_tune", "qa_holdout") if (labels / f"{name}.jsonl").is_file()
                    for q in _questions(labels / f"{name}.jsonl")]:
-            got = ask_all("new", experiments.CONFIGS["shipped"], new)
             people = {i: d.get("name") or i for i, d in predicted.items()}
-            second["qa_new"] = {s: metrics.score_qa([q for q in new if s in ("all", q["split"])], got["answers"], people)
-                                for s in ("all", "tune", "holdout")}
-            second["qa_new"]["usage"] = _usage(got["calls"])
+            second["qa_new"] = {}
+            for name in ("shipped", "read_all"):
+                second["qa_new"][name] = {}
+                for split in ("tune", "holdout"):
+                    part = [q for q in new if q["split"] == split]
+                    got = ask_all("new", experiments.CONFIGS[name], part)
+                    second["qa_new"][name][split] = {**metrics.score_qa(part, got["answers"], people),
+                                                     "usage": _usage(got["calls"])}
     except gemini.ApiError as e:
         second = {}
         del gemini.LOG[start:]

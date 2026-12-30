@@ -17,7 +17,7 @@ def test_each_variant_changes_one_thing_from_baseline():
 
 def test_shipped_is_the_default_of_answer():
     defaults = answer.answer.__kwdefaults__
-    assert experiments.CONFIGS["shipped"] == {k: defaults[k] for k in ("hybrid", "mode", "k", "verdicts_first")}
+    assert experiments.CONFIGS["shipped"] == {k: defaults[k] for k in ("hybrid", "mode", "k", "verdicts_first", "route")}
 
 
 def test_answer_first_changes_only_the_order_of_the_schema(world):  # noqa: F811
@@ -27,7 +27,7 @@ def test_answer_first_changes_only_the_order_of_the_schema(world):  # noqa: F811
     bodies = [json.loads(r.content) for r in world.requests if r.url.path.endswith("generateContent")]
     asked = [b for b in bodies if "inlineData" not in b["contents"][0]["parts"][0]]
     schema = lambda b: json.dumps(b["generationConfig"])
-    assert len({b["contents"][0]["parts"][0]["text"] for b in asked}) == 1
+    assert len({b["contents"][0]["parts"][0]["text"] for b in asked}) == 2  # read whole by shipped, "selected parts" to the others
     assert [schema(b) for b in asked] != [schema(asked[0])] * len(asked)
 
     configs = report["experiments"]["configs"]
@@ -63,8 +63,8 @@ def is_answer(body):
 @pytest.mark.parametrize("response", [httpx.Response(429, text="PerDay"), httpx.Response(400, text="bad")])
 def test_the_repeat_run_may_fail(world, response):  # noqa: F811
     seen = []
-    # the third answer request is shipped_run1: the first two are answer first and verdicts first
-    fails_on(world, lambda b: is_answer(b) and (seen.append(1) or len(seen) > 2), response)
+    # the fourth answer request is shipped_run1, after whole resume, answer first and verdicts first
+    fails_on(world, lambda b: is_answer(b) and (seen.append(1) or len(seen) > 3), response)
     report = world.run(record=True)
     configs = report["experiments"]["configs"]
     assert set(configs) == set(experiments.CONFIGS) - {experiments.REPEAT}

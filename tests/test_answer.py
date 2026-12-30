@@ -52,7 +52,7 @@ def folder(model, tmp_path):
 
 
 def ask(folder, question="Who knows Python?", **options):
-    return answer.answer({"id": 7, "question": question}, folder, **options)
+    return answer.answer({"id": 7, "question": question}, folder, **{"route": False} | options)
 
 
 def test_line_shape_and_schema_order(model, folder):
@@ -213,7 +213,7 @@ def test_answer_file(model, folder, tmp_path, capsys):
     good = reply(verdict("jane", True), verdict("bob", False), text="Jane Doe \ud800")
     model.replies = [good, gemini.ApiError("boom"), good]
     out = tmp_path / "out" / "a.jsonl"
-    assert answer.answer_file(questions, out, folder) == 2
+    assert answer.answer_file(questions, out, folder, route=False) == 2
     lines = [json.loads(x) for x in out.read_text(encoding="utf-8").splitlines()]
     assert [x["id"] for x in lines] == [1, "b", 4, 5]
     assert [x["answerable"] for x in lines] == [True, False, False, True]
@@ -250,3 +250,55 @@ def test_list_match_quoting_only_another_resume_is_dropped(model, folder):
 def test_quote_with_a_section_title_in_front_is_still_found(model, folder):
     model.replies = [reply(verdict("jane", True, (1, "Skills: Python developer")), verdict("bob", False))]
     assert ask(folder)["citations"] == [{"resume_id": "jane", "page": 1, "quote": "Python developer"}]
+
+
+def plan(*conditions, mode="filter"):
+    return {"conditions": [dict(zip(("field", "terms", "present"), c)) for c in conditions], "mode": mode, "verdicts": []}
+
+
+def test_route_reads_only_the_named_person(model, folder):
+    model.replies = [reply(verdict("jane", True, (1, "Python developer")), kind="single")]
+    ask(folder, "What does Jane Doe do?", route=True)
+    [(prompt, *_)] = model.calls
+    assert "Led the billing team" in prompt and "Bob Roe" not in prompt and "complete text" in prompt
+
+
+def test_route_reads_the_others_when_a_named_question_is_about_them(model, folder):
+    model.replies = [reply(verdict("jane", True)), plan(), reply(verdict("bob", True, (1, "Java developer")), verdict("jane", False),
+                                                                text="Bob Roe.")]
+    line = ask(folder, "Who else works with Jane Doe?", route=True)
+    assert len(model.calls) == 3 and [c["resume_id"] for c in line["citations"]] == ["bob"]
+
+
+def test_route_filters_by_the_plan(model, folder):
+    model.replies = [plan(("anywhere", ["Golang", "PYTHON"], True)), reply(verdict("jane", True, (1, "Python developer")))]
+    assert ask(folder, route=True)["answerable"]
+    prompt = model.calls[1][0]
+    assert "Java developer" not in prompt and "checked by code: Golang / PYTHON: found" in prompt
+
+
+@pytest.mark.parametrize("made", [plan(("anywhere", ["Cobol"], True)), plan(("anywhere", ["Python"], True), mode="rank"), plan()])
+def test_route_reads_everyone_when_the_plan_settles_nothing(model, folder, made):
+    model.replies = [made, reply(verdict("jane", True), verdict("bob", False))]
+    ask(folder, route=True)
+    assert "Python developer" in model.calls[1][0] and "Java developer" in model.calls[1][0]
+
+
+@pytest.mark.parametrize("condition, jane, bob", [
+    (("phone", [], False), False, True), (("phone", [], True), True, False),
+    (("anywhere", ["C"], True), False, False), (("anywhere", ["c++"], True), True, False),
+    (("anywhere", ["AWS"], False), False, True), (("skills", ["AWS"], False), True, True),
+    (("certifications", ["aws"], True), True, False), (("anywhere", [" "], True), True, True)])
+def test_conditions(condition, jane, bob):
+    resumes = [{"data": {"phone": "1", "skills": ["C++"]}, "pages": [Page(1, "Jane C++\nAWS", False)]},
+               {"data": {"phone": None}, "pages": [Page(1, "Bob, SQL", False)]}]
+    condition = dict(zip(("field", "terms", "present"), condition))
+    assert [answer._holds(condition, r) for r in resumes] == [jane, bob]
+
+
+def test_route_without_a_plan_reads_everyone(model, folder, capsys):
+    model.replies = [gemini.ApiError("busy"), reply(verdict("jane", True), verdict("bob", False))]
+    assert ask(folder, route=True)["answerable"] and "no plan" in capsys.readouterr().err
+    model.replies = [gemini.ApiError("busy")]
+    with pytest.raises(gemini.ApiError):
+        ask(folder, route=True, strict=True)

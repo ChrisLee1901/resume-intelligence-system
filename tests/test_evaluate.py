@@ -85,8 +85,8 @@ def test_recorded_run_replays_without_key_or_cache(world, capsys):
     capsys.readouterr()
     again = world.run()
     assert not world.requests
-    # 1 extraction, 3 answers (verdicts first, answer first, run=1), 1 passage and 1 question embedding
-    assert "6 replayed from recorded API responses, 0 live" in capsys.readouterr().out
+    # 1 extraction, 4 answers (whole resume, passages, answer first, run=1), 1 passage and 1 question embedding
+    assert "7 replayed from recorded API responses, 0 live" in capsys.readouterr().out
     assert again["scores"] == first["scores"] and again["usage"] == first["usage"]
 
     scores = again["scores"]
@@ -131,8 +131,8 @@ def test_live_ignores_recordings(world, capsys):
     world.requests.clear()
     capsys.readouterr()
     world.run(live=True)
-    assert len(world.requests) == 6
-    assert "0 replayed from recorded API responses, 6 live" in capsys.readouterr().out
+    assert len(world.requests) == 7
+    assert "0 replayed from recorded API responses, 7 live" in capsys.readouterr().out
 
 
 def test_record_dates_the_recordings_apart_from_the_scoring(world):
@@ -173,7 +173,7 @@ def test_broken_resume_is_scored_as_misses_and_listed(world, name):
     report = world.run()
     assert list(report["resumes"]["failed"]) == ["bad"]
     assert report["scores"]["extraction"]["all"]["strict"]["fields"]["name"]["fn"] == 1
-    assert len(world.requests) == 6  # the broken file is never sent
+    assert len(world.requests) == 7  # the broken file is never sent
 
 
 def test_invalid_extraction_is_scored_as_misses_and_listed(world, monkeypatch):
@@ -227,7 +227,7 @@ def test_extra_resumes_are_scored_apart_from_the_corpus(world, capsys):
     world.cfg["GEMINI_API_KEY"] = ""
     capsys.readouterr()
     assert world.run()["scores"]["extraction_extra"] == scores
-    assert "8 replayed from recorded API responses, 0 live" in capsys.readouterr().out
+    assert "9 replayed from recorded API responses, 0 live" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize("response", [httpx.Response(429, text="PerDay"), httpx.Response(400, text="bad")])
@@ -258,7 +258,7 @@ def test_an_unusable_extra_resume_is_scored_as_misses_and_listed(world, monkeypa
     assert set(report["resumes"]["failed"]) == {"new", "pic"} and report["resumes"]["n"] == 1
     scores = report["scores"]["extraction_extra"]
     assert [scores[kind]["strict"]["fields"]["name"]["fn"] for kind in ("text_pdf", "image")] == [1, 1]
-    assert len(world.requests) == 6  # the broken file is never sent
+    assert len(world.requests) == 7  # the broken file is never sent
 
 
 def add_holdout(world):
@@ -297,7 +297,7 @@ def test_second_round_is_scored_before_and_after(world, capsys):
     recall = {v: change["holdout"][v]["strict"]["fields"]["skills"]["recall"] for v in ("before", "after")}
     assert recall == {"before": 0.5, "after": 1.0}
     assert change["holdout"]["after"]["usage"]["calls"] == 1
-    assert report["qa_new"]["holdout"]["answer_accuracy"]["value"] == 1.0 and report["qa_new"]["tune"]["n"] == 0
+    assert all(r["holdout"]["answer_accuracy"]["value"] == 1.0 and r["tune"]["n"] == 0 for r in report["qa_new"].values())
     assert report["scores"] == plain["scores"] and report["experiments"] == plain["experiments"]
 
     for path in (world.path / "cache").iterdir():
