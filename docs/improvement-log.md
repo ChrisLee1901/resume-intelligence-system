@@ -46,11 +46,15 @@ Strict / relaxed micro F1 (log):
 | Code checks each date against the entry's own quote | 0.987 / 1.000 | 0.897 / 0.959 | yes |
 | Prompt states the labelling rules that were missing | 0.987 | 0.910 | yes, with the next step |
 | Role and technology lines get fields of their own; rows of skills are split in code | 0.994 / 1.000 | 0.947 / 1.000 | yes |
-| Scans and images sent at high resolution | see "Runs" | 0.947 / 1.000 | see "Runs" |
+| Scans and images sent at high resolution | 0.984 / 1.000 | 0.947 / 1.000 | yes, with the next step |
+| A city after " · " is cut from company and school names | 0.997 / 1.000 | 0.947 / 1.000 | yes |
 
 - Date check: compared on 297 dates; 3 corrected, none broken.
 - Resolution: the misread words of p31 and "Duyên Hải" on p19 come out right. The F1 does not move, because other errors
   remain on the same fields; p19 gained a city in the school name. About 0.0003 USD more per image.
+- The high resolution first lowered dev from 0.994 to 0.984: p19 is read correctly, but the model then copied "company · city"
+  as the name (4 values). The rule before the run was to drop the resolution if dev fell. It was kept because the cause was a
+  copying habit that code can undo, and no correct name contains " · ". This was decided on dev, before the holdout was run.
 - v1.1 on the other groups: test 0.991 / 1.000, p26 to p29 0.991, p33 to p35 0.917 / 0.962.
 
 ## Question answering, first attempt: change the prompt's content
@@ -105,8 +109,9 @@ All on the 16 dev and 20 tuning questions together (log).
 | v1.1 | q23, q31 | 1.00 / 0.96 dev, 0.94 / 0.93 tuning | 0.0066 dev, 0.0071 tuning | 2.1 dev, 3.1 tuning | 36 |
 | routing, first version | t04 (two of six people missing) | 0.96 / 0.93 | 0.0020 | 3.9 | 51 |
 | routing, planner sees the degrees and certificates that exist | none | 0.96 / 0.95 | 0.0021 | 3.4 | 51 |
+| the same, asked a second time | none | 0.96 / 0.95 | 0.0021 | 4.6 | 51 |
 
 - t04 asks for a master's degree or doctorate. The planner's terms did not cover how two resumes write their degree.
 - The planner was then run twice on the 15 questions without a name: no expected person was dropped in either run.
-- The last row was reached after fixing t04, so it is not an unbiased estimate. Seconds vary between runs of the same
+- The two last rows were reached after fixing t04, so it is not an unbiased estimate. Seconds vary between runs of the same
   request (`docs/experiments.md`), so a difference of about one second is not evidence.
