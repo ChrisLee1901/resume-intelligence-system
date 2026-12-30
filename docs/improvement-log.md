@@ -157,6 +157,7 @@ Got worse:
 
 If none of the model's quotes for a matching resume is usable, code cites the line on which it found the condition. A first version
 did this only when the model gave no quote at all, from a wrong reading of the cause, and changed no score. The problem shows on q13
-(dev) and t01 (tuning), but h01, h02 and h11 had been seen too, so **citation scores on the holdout after this change are no longer
-clean**. The clean ones are in the table above. Answers, prompts and extraction do not change. A match on something that is absent
+(dev) and t01 (tuning), but h01, h02 and h11 had been seen too, so the change is not blind to the holdout.
+Rescored from the recorded replies: the 32 main questions go from 0.958 / 0.958 to 1.00 / 1.00 (q13); tuning (0.938 / 0.938) and
+**holdout (0.812 / 0.792) stay the same**, below the v1.1 method there. Answers, prompts and extraction do not change. A match on something that is absent
 still has no citation, because there is no line to quote.
