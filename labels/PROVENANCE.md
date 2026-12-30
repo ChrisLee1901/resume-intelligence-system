@@ -1,6 +1,6 @@
 # Label provenance
 
-All labels except those of p26-p29 (see the last section) were drafted and checked by AI (Claude) agents, then reviewed by the author on 2026-12-30 (the author's own statement). The review led to no change in the committed label files.
+All labels except those of p26-p29 and p30-p35 (see the last two sections) were drafted and checked by AI (Claude) agents, then reviewed by the author on 2026-12-30 (the author's own statement). The review led to no change in the committed label files.
 
 ## ie_gold.json
 
@@ -40,3 +40,13 @@ The scans and photos are simulated by `data/degrade.py`; none was made with a ca
 - Checked by the same agent: label strings (dates excluded) found in the PDF text layer; pages viewed as images. A second Claude agent then compared all labels, dates included, with the rendered pages and found no mismatch.
 - The agent that wrote the labels also wrote the pages, so they were not labelled blind from the rendered page.
 - Not part of the 25-resume corpus: retrieval and the questions in `qa_gold.jsonl` never see them, and the QA gold was not checked against them. Only extraction is scored on them, as one group apart from the 14 resumes above; their `split` field is not used.
+
+## p30-p35 (added 2026-12-30)
+
+- `human_reviewed: false`: no person has checked these labels yet.
+- Six resume images, one page each, in `data/resumes_extra/`; labels in `extra/ie_gold.json`.
+- **Labelled by:** one Claude agent, from the rendered images only, blind to the source text of the pages and to any system output. The separation rests on the instructions given to the agent, not on a sandbox.
+- **Checked by:** the same agent, in one second pass comparing every value with enlarged crops of the images. It changed no label.
+- No independent A/B passes, so there is no agreement figure and they are not in `passes/`.
+- The rules under "Added for p30-p35" in `LABEL_GUIDE.md` were written before the images were opened, but the task brief had named the kinds of case to cover. After the images were seen, still before any system output, three points were added: a role on the title line, a field printed next to "exchange semester", and prizes under a shared heading.
+- As with p26-p29, only extraction is scored on them, and their `split` field is not used.

@@ -10,3 +10,14 @@ Label what is visible on the rendered page, not what the source persona says. Fi
 - **skills:** only items listed in the skills section, one per item, without group headings or proficiency levels. No skills section means `[]`. Spoken languages count only if printed inside the skills section.
 - **projects:** `name` and `description` (the project's text joined with spaces). A printed technology line or date line is not description text; leave it out.
 - **certifications:** `name` keeps a score but drops the year ("TOEIC 850"); `issuer` and `date` as printed or `null`.
+
+Added for p30-p35, before any system output for them was seen. They follow the rules and labels above.
+
+- **Skill qualifiers:** a level set apart from the skill by brackets, a colon, a dash, a bar or dots is dropped ("SQL (cơ bản)" is "SQL"). A qualifier inside the phrase is part of the text and stays ("basic SQL", like "Thống kê cơ bản" in p10). Brackets that do not hold a level stay.
+- **Project role and technology:** a role or team-size line is project text and stays in `description` as printed, label included, also when it is printed on the title line. Technology, date and link lines are left out, also when they are a table or a row of tags. No other text gives `null`.
+- **High school:** an education item if printed in the education section. `degree` is the printed diploma or stream, else `null`.
+- **Exchange semester:** its own education item if it has its own entry. `degree` is the printed degree or field alone; "exchange semester" is not a degree, so with nothing else printed it is `null`. If it is only mentioned inside another entry, it is not an item.
+- **Clubs and activities:** the printed section decides. A club role under the experience heading is an experience item; one under a separate activities, volunteering or awards heading is not labelled.
+- **Prizes:** a prize, scholarship or honour is not a certification, also under a shared "certificates and awards" heading.
+- **Season dates:** the season is dropped and the year kept ("Summer 2025" is `2025`). A single date covering a whole role is both `start_date` and `end_date`; a single date in education is `end_date`.
+- **Covered or missing values:** a value hidden by a scribble, stain or fold is `null` unless every character can still be read; never guess or rebuild it. A contact icon or label without a value is `null`.
