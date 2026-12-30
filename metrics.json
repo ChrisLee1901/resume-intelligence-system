@@ -4956,7 +4956,7 @@
     "ie_gold.json": true,
     "qa_gold.jsonl": true,
     "p26-p29": true,
-    "p30-p35": false
+    "p30-p35": true
   },
   "resumes": {
     "n": 25,

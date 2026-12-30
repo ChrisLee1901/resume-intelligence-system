@@ -41,8 +41,8 @@ AI pass checked the pages and removed the technology line from 18 project descri
 
 **Extra set**, scored for extraction only and not part of QA. *p26 to p29* are simple one-page text PDFs, written and
 labelled (not blind) by one AI agent and reviewed by the author. *p30 to p35* are six harder images: narrow sidebars, dense
-text, a phone screenshot, a covered phone number. AI wrote them and another AI agent labelled them from the images alone;
-**no person has reviewed them**. Their layouts follow patterns in 20 real resumes the author collected, which are not
+text, a phone screenshot, a covered phone number. AI wrote them, another AI agent labelled them from the images alone and the author
+reviewed the labels. Their layouts follow patterns in 20 real resumes the author collected, which are not
 in the repository and were not sent to the API.
 
 **Question labels** cover 32 questions, split evenly into dev and test: 8 on one candidate, 8 lists, 4 comparisons, 4
@@ -175,7 +175,7 @@ present, not that it is missing. Retrieval caused none of the failed questions (
 
 ## 7. Limitations
 
-- **Labels.** AI drafted all labels and questions. One person, the author, reviewed them, except p30 to p35.
+- **Labels.** AI drafted all labels and questions. One person, the author, reviewed them.
 - **String scoring.** A correct answer in unexpected words can fail, and a wrong one with the expected strings can pass.
 - **Synthetic data.** 19 of the 25 resumes come from one Typst file with 13 designs, the other 6 from RenderCV themes. The
   harder images are only six and still digital renders, not camera photos. Expect lower scores on real resumes.

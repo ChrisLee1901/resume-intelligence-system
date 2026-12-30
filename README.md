@@ -47,7 +47,8 @@ PowerShell), `python run.py ...` is the same.
   In Docker, to use another one, add `-v "${PWD}/job_description.md:/app/job_description.md:ro"` to `ask`.
 - `eval` scores the system on `labels/` and needs no key for the committed dataset (see below). If `labels/extra/`
   exists, extraction is also scored on it, separately and per file type; those resumes are not in the question corpus.
-  In this repository it holds 4 simple text PDFs and 6 harder images, all AI-written and AI-labelled (`REPORT.md`).
+  In this repository it holds 4 simple text PDFs and 6 harder images, all AI-written, AI-labelled and reviewed by
+  the author (`REPORT.md`).
 
 `extract`, `index` and `ask` stop with an error if no key is set.
 

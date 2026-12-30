@@ -131,7 +131,7 @@ label was found among the failing items; the labels of passing items were not ch
 ### Extra images p30 to p35
 
 These errors were read after the scores were recorded. No prompt, setting, code or label was changed because of them. The
-labels are AI-made and no person has reviewed them; each error below was checked by an AI agent on the image. p32 (phone
+labels are AI-made and reviewed by the author; each error below was checked by an AI agent on the image. p32 (phone
 screenshot) and p33 (dark sidebar) have no error, and the covered phone number of p33 and the empty phone icon of p34 were left empty.
 
 ### E9: p35, the month of two certification dates is lost

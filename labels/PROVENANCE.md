@@ -43,7 +43,7 @@ The scans and photos are simulated by `data/degrade.py`; none was made with a ca
 
 ## p30-p35 (added 2026-12-30)
 
-- `human_reviewed: false`: no person has checked these labels yet.
+- `human_reviewed: true`: reviewed by the author on 2026-12-30 (the author's own statement), after labelling by one Claude Opus agent; no changes were reported. The first scores were recorded before this review was reported.
 - Six resume images, one page each, in `data/resumes_extra/`; labels in `extra/ie_gold.json`.
 - **Labelled by:** one Claude agent, from the rendered images only, blind to the source text of the pages and to any system output. The separation rests on the instructions given to the agent, not on a sandbox.
 - **Checked by:** the same agent, in one second pass comparing every value with enlarged crops of the images. It changed no label.
