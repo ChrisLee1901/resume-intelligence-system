@@ -37,7 +37,7 @@ def model(monkeypatch, tmp_path):
         replies = [EMPTY]
         calls = []
 
-        def generate(self, prompt, schema, *, files=(), model=None, run=0):
+        def generate(self, prompt, schema, *, files=(), model=None, run=0, resolution=None):
             self.calls.append({"prompt": prompt, "schema": schema, "files": list(files), "model": model})
             reply = self.replies.pop(0) if len(self.replies) > 1 else self.replies[0]
             if isinstance(reply, BaseException):
@@ -235,3 +235,42 @@ def test_file_failing_twice_is_counted_once(model, tmp_path, capsys):
     (out / "a.json").mkdir(parents=True)
     assert extract.extract_folder(cvs, out) == 1
     assert "extracted 0 of 1" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("quote, before, after", [
+    ("Licence, FCC Mar. 2024", {"date": "2024"}, {"date": "2024-03"}),  # the month was lost
+    ("Clerk\n08/2012 – 12/2014", {"start_date": "2012-08", "end_date": "2012-12"},
+     {"start_date": "2012-08", "end_date": "2014-12"}),
+    ("Clerk, treasurer of the club 2013", {"start_date": "2010-09", "end_date": "2014-06"}, None),  # another date
+    ("Clerk\nJan '23 – Present", {"start_date": "2023-01", "end_date": "present"}, None),
+    ("TOEIC T8/2025", {"date": "2025-08"}, None),
+    ("Clerk 2024", {"start_date": None, "end_date": "2024"}, None)])
+def test_dates_are_checked_against_the_quote(quote, before, after):
+    item = before | {"quote": quote}
+    extract._check_dates(item)
+    assert item == (after or before) | {"quote": quote}
+
+
+def test_role_technologies_and_skill_rows(model, tmp_path):
+    project = {"name": "Kiosk", "description": "Sells tea.", "page": 1, "quote": "Kiosk"}
+    model.replies = [EMPTY | {
+        "projects": [project | {"role": "Role: lead (3 people)", "technologies": "Go, SQL"},
+                     project | {"role": None, "technologies": None},
+                     project | {"description": None, "role": "Solo", "technologies": None}],
+        "skills": ["Selenium, Postman; SQL", "Cloud (AWS, GCP)", "C++"]}]
+    data, _ = extract.extract("cv", pdf(tmp_path / "cv.pdf", "Jane Doe, a line of page one text"))
+    assert [p["description"] for p in data["projects"]] == ["Role: lead (3 people) Sells tea.", "Sells tea.", "Solo"]
+    assert data["skills"] == ["Selenium", "Postman", "SQL", "Cloud (AWS, GCP)", "C++"]
+    jsonschema.validate(data, SCHEMA)
+
+
+@pytest.mark.parametrize("name, text, want", [("a.pdf", "Jane Doe, a line of page one text", None),
+                                               ("b.pdf", "", "HIGH"), ("c.png", None, "ULTRA_HIGH")])
+def test_scans_and_images_are_read_at_high_resolution(model, monkeypatch, tmp_path, name, text, want):
+    path = tmp_path / name
+    path.write_bytes(b"image") if text is None else pdf(path, text)
+    seen, plain = [], model.generate
+    monkeypatch.setattr(gemini, "generate", lambda *a, resolution=None, **k: seen.append(resolution) or plain(*a, **k))
+    model.replies = [EMPTY | {"pages": [{"page": 1, "text": "Jane"}]}]
+    extract.extract("cv", path)
+    assert seen == [want]

@@ -249,3 +249,13 @@ def test_decoding_error_is_retried(api):
     api.replies = [httpx.DecodingError("bad gzip"), ok()]
     assert gemini.generate("hi", SCHEMA)["data"] == {"a": 1}
     assert len(api.requests) == 2
+
+
+def test_resolution_is_sent_and_part_of_the_cache_key(api, tmp_path):
+    image = tmp_path / "a.png"
+    image.write_bytes(b"x")
+    api.replies = [ok(), ok()]
+    gemini.generate("hi", SCHEMA, files=[image])
+    gemini.generate("hi", SCHEMA, files=[image], resolution="HIGH")
+    first, second = (json.loads(r.content)["contents"][0]["parts"][0] for r in api.requests)
+    assert "mediaResolution" not in first and second["mediaResolution"] == {"level": "MEDIA_RESOLUTION_HIGH"}

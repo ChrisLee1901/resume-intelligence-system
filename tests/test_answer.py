@@ -245,3 +245,16 @@ def test_list_match_quoting_only_another_resume_is_dropped(model, folder):
     assert [c["resume_id"] for c in result["citations"]] == ["jane"]
     model.replies = [reply(verdict("jane", False), verdict("bob", True, (1, "Python developer")), text="Bob Roe.")]
     assert ask(folder) == {"id": 7, "answer": answer.NOT_FOUND["en"], "citations": [], "answerable": False}
+
+
+def test_quote_with_a_section_title_in_front_is_still_found(model, folder):
+    model.replies = [reply(verdict("jane", True, (1, "Skills: Python developer")), verdict("bob", False))]
+    assert ask(folder)["citations"] == [{"resume_id": "jane", "page": 1, "quote": "Python developer"}]
+
+
+def test_profile_and_fixed_order(model, folder):
+    model.replies = [reply(verdict("jane", True), verdict("bob", False))]
+    for question in ("Who knows Java?", "Who knows Python?"):
+        ask(folder, question, profile=True, fixed_order=True)
+    first, second = (prompt.split("Question:")[0] for prompt, *_ in model.calls)
+    assert first == second and "phone: none" in first and "certifications: none" in first

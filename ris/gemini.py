@@ -139,31 +139,36 @@ def record() -> None:
         _write(name, value, RECORDINGS)
 
 
-def _request(prompt, schema, files, model, run):
+def _request(prompt, schema, files, model, run, resolution=None):
     """Return (generationConfig, inline file parts, cache file name)."""
     generation = {"responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": schema}}}
     parts, hashes = [], []
     for path in map(Path, files):
         data, mime = path.read_bytes(), MIME[path.suffix.lower()]
-        parts.append({"inlineData": {"mimeType": mime, "data": base64.b64encode(data).decode()}})
+        part = {"inlineData": {"mimeType": mime, "data": base64.b64encode(data).decode()}}
         hashes.append([mime, hashlib.sha256(data).hexdigest()])
+        if resolution:
+            part["mediaResolution"] = {"level": f"MEDIA_RESOLUTION_{resolution}"}
+            hashes[-1].append(resolution)
+        parts.append(part)
     name = _cache_name({"model": model, "prompt": _clean(prompt), "generationConfig": generation,
                         "files": hashes, "run": run})
     return generation, parts, name
 
 
-def recorded(prompt: str, schema: dict, *, files: list[Path] = (), model: str, run: int = 0) -> bool:
+def recorded(prompt: str, schema: dict, *, files: list[Path] = (), model: str, run: int = 0,
+             resolution: str | None = None) -> bool:
     """Whether generate() would answer this request from recordings/."""
-    return not LIVE and (RECORDINGS / _request(prompt, schema, files, model, run)[2]).is_file()
+    return not LIVE and (RECORDINGS / _request(prompt, schema, files, model, run, resolution)[2]).is_file()
 
 
 def generate(prompt: str, schema: dict, *, files: list[Path] = (), model: str | None = None,
-             run: int = 0) -> dict:
+             run: int = 0, resolution: str | None = None) -> dict:
     """Return {"data", "usage", "secs", "model", "cached"}; data matches schema."""
     prompt = _clean(prompt)
     cfg = config.load()
     model = model or cfg["RIS_MODEL"]
-    generation, parts, name = _request(prompt, schema, files, model, run)
+    generation, parts, name = _request(prompt, schema, files, model, run, resolution)
     if hit := _read(name):
         return hit | {"cached": True}
     body = {"contents": [{"role": "user", "parts": [*parts, {"text": prompt}]}], "generationConfig": generation}
