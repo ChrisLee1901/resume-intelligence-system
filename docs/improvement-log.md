@@ -143,8 +143,9 @@ USD 0.0016 per question against 0.0068.
 
 Got worse:
 
-- **p26:** a club role that the label counts as a job is now left out (5 values). The new prompt line about clubs causes it. The
-  line fixed p30, so it helps one resume and hurts another.
+- **p26:** a club role that the label counts as a job is now left out (5 values). The role is printed
+  under the work experience heading, so by the new prompt it should have stayed. The likely cause is the new line about clubs, which
+  the model applies too widely. The same line fixed p30, so it helped one resume and hurt another.
 - **Citations:** in q13, t01, h01, h02 and h11 the answer is right but the model gives no quote, probably because the "checked by
   code" line has already told it the result.
 - **h07** (who lives in Canada): p11 is missing. Not fixed: it is a holdout error.
