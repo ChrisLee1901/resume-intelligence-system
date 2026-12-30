@@ -265,9 +265,6 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
     matches = [i for i in ids if i in verdicts and verdicts[i]["match"]]
     cites = {i: [c for e in verdicts[i]["evidence"][:3]
                  if (c := _cite(i, resumes[i]["pages"], e["page"], e["quote"]))] for i in matches}
-    for i in matches:  # the model often gives no quote for what the search has already settled
-        if not verdicts[i]["evidence"]:
-            cites[i] = _lines(conditions, i, resumes[i]["pages"])
     language = "vi" if VIETNAMESE.search(rest) else "en"
     reply = data["answer"].strip()
     listing = data["type"] == "list"
@@ -283,6 +280,8 @@ def answer(question: dict, folder: Path, *, hybrid: bool = True, mode: str = "pe
         reply = (not data["answerable"] and reply) or NOT_FOUND[language]
         return {"id": question["id"], "answer": reply, "citations": [], "answerable": False}
 
+    for i in matches:  # no quote, or none that is on the page: cite what the search found
+        cites[i] = cites[i] or _lines(conditions, i, resumes[i]["pages"])
     citations = []
     if quotes is not None:  # as the model wrote them, before any correction
         quotes += [(i, e["page"], e["quote"]) for i in matches for e in verdicts[i]["evidence"][:3]]

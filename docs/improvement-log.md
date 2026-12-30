@@ -146,15 +146,17 @@ Got worse:
 - **p26:** a club role that the label counts as a job is now left out (5 values). The role is printed
   under the work experience heading, so by the new prompt it should have stayed. The likely cause is the new line about clubs, which
   the model applies too widely. The same line fixed p30, so it helped one resume and hurt another.
-- **Citations:** in q13, t01, h01, h02 and h11 the answer is right but the model gives no quote, probably because the "checked by
-  code" line has already told it the result.
+- **Citations:** in q13, t01, h01, h02 and h11 the answer is right but no citation is left. Read on dev and tuning only: on q13 the model
+  copies "·" as the letter "p" ("Northlake State University p Tacoma, WA"), so its quotes are not on the page and code drops
+  them; on t01 (who has no certification) it gives no quote, and there is nothing to quote.
 - **h07** (who lives in Canada): p11 is missing. Not fixed: it is a holdout error.
 - **Quotes copied in extraction:** 0.87 found on the page, against 0.96. The model joins several lines into one quote.
 - The run stopped on the daily quota after these scores, so the Task 2 configurations had to be run later.
 
 ### One change after the holdout
 
-If the model gives no quote for a matching resume, code cites the line on which it found the condition. The problem shows on q13
+If none of the model's quotes for a matching resume is usable, code cites the line on which it found the condition. A first version
+did this only when the model gave no quote at all, from a wrong reading of the cause, and changed no score. The problem shows on q13
 (dev) and t01 (tuning), but h01, h02 and h11 had been seen too, so **citation scores on the holdout after this change are no longer
 clean**. The clean ones are in the table above. Answers, prompts and extraction do not change. A match on something that is absent
 still has no citation, because there is no line to quote.
