@@ -1,0 +1,1 @@
+{"data": {"conditions": [{"field": "certifications", "terms": ["Basic Life Support (BLS)"], "present": true}], "mode": "filter"}, "usage": {"promptTokenCount": 1990, "candidatesTokenCount": 60, "totalTokenCount": 2050, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 1990}], "serviceTier": "standard"}, "secs": 1.6090000000003783, "model": "gemini-3.5-flash-lite"}

@@ -1,0 +1,1 @@
+{"data": {"conditions": [], "mode": "filter"}, "usage": {"promptTokenCount": 1997, "candidatesTokenCount": 17, "totalTokenCount": 2014, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 1997}], "serviceTier": "standard"}, "secs": 4.657000000002881, "model": "gemini-3.5-flash-lite"}

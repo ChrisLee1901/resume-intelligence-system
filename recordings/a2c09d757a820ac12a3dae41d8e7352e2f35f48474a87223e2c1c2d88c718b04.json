@@ -1,1 +1,0 @@
-{"data": {"conditions": [{"field": "phone", "terms": [], "present": false}], "mode": "filter"}, "usage": {"promptTokenCount": 995, "candidatesTokenCount": 46, "totalTokenCount": 1041, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 995}], "serviceTier": "standard"}, "secs": 0.7029999999795109, "model": "gemini-3.5-flash-lite"}

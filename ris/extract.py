@@ -248,8 +248,14 @@ def _report(resume_id: str, e: Exception) -> None:
     print(f"error: {resume_id}: {' '.join(str(e).split()) or type(e).__name__}", file=sys.stderr)
 
 
+def pages_file(resume_id: str, data: dict) -> Path:
+    """The pages behind an output file, found by its content, so that `index` can take the output folder wherever it is."""
+    key = json.dumps([resume_id, data]).encode()
+    return STORE.parent / "pages" / (hashlib.sha256(key).hexdigest() + ".json")
+
+
 def extract_folder(folder: Path, output: Path) -> int:
-    """Write <resume_id>.json for every resume; return how many failed."""
+    """Write <resume_id>.json for every resume; return 1 if every one failed, else 0 (errors are printed)."""
     output.mkdir(parents=True, exist_ok=True)
     resumes, failed = docs.find_resumes(folder), 0
     if not resumes:
@@ -257,7 +263,9 @@ def extract_folder(folder: Path, output: Path) -> int:
     for resume_id, path in resumes:
         ok = True
         try:
-            data = extract(resume_id, path)[0]
+            data, pages = extract(resume_id, path)
+            pages_file(resume_id, data).parent.mkdir(parents=True, exist_ok=True)
+            _write(pages_file(resume_id, data), [asdict(p) for p in pages])
         except Exception as e:  # one bad file must not stop the batch
             ok = False
             data = _empty()
@@ -269,4 +277,4 @@ def extract_folder(folder: Path, output: Path) -> int:
             _report(resume_id, e)
         failed += not ok
     print(f"extracted {len(resumes) - failed} of {len(resumes)} resumes into {output}")
-    return failed
+    return 1 if resumes and failed == len(resumes) else 0

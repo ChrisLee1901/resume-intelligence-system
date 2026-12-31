@@ -15,3 +15,5 @@ out
 handoff.md
 smoke
 docs/superpowers
+# private resumes, never in git or the image
+cv_collection

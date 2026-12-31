@@ -1,0 +1,1 @@
+{"data": {"conditions": [{"field": "anywhere", "terms": ["Redis"], "present": true}], "mode": "filter"}, "usage": {"promptTokenCount": 1985, "candidatesTokenCount": 55, "totalTokenCount": 2040, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 1985}], "serviceTier": "standard"}, "secs": 1.0470000000022992, "model": "gemini-3.5-flash-lite"}

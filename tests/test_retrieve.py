@@ -110,13 +110,13 @@ def test_index_skips_bad_files_and_replaces_old_index(embed, monkeypatch, tmp_pa
 
     monkeypatch.setattr(extract, "extract", fake)
     retrieve.build_index([item("old", "Old", "old text")], out)
-    assert retrieve.index_folder(cvs, out) == 1
+    assert retrieve.index_folder(cvs, out) == 0
     assert "bad: broken PDF" in capsys.readouterr().err
     assert list(retrieve.load(out)["resumes"]) == ["good"]
     assert retrieve.load(out)["chunks"][0].candidate == "good"
     before = (out / "index.json").read_bytes()
     monkeypatch.setattr(gemini, "embed", broken)
-    assert retrieve.index_folder(cvs, out) == 1  # embedding down: a BM25-only index
+    assert retrieve.index_folder(cvs, out) == 0  # embedding down: a BM25-only index
     assert "BM25" in capsys.readouterr().err
     index = retrieve.load(out)
     assert (index["embed_model"], index["vectors"], list(index["resumes"])) == (None, [], ["good"])
@@ -127,6 +127,26 @@ def test_index_skips_bad_files_and_replaces_old_index(embed, monkeypatch, tmp_pa
     (cvs / "good.pdf").unlink()
     assert retrieve.index_folder(cvs, out) == 1
     assert (out / "index.json").read_bytes() == before and [p.name for p in out.iterdir()] == ["index.json"]
+
+
+def test_index_accepts_the_output_folder_of_extract(embed, monkeypatch, tmp_path):
+    cvs, extracted, out = tmp_path / "cvs", tmp_path / "extracted", tmp_path / "index"
+    cvs.mkdir()
+    monkeypatch.setattr(extract, "STORE", tmp_path / "store")
+    (cvs / "cv.pdf").write_bytes(b"x")
+    (cvs / "cv.png").write_bytes(b"x")  # the ids cv_pdf and cv_png must survive the round trip
+    monkeypatch.setattr(extract, "extract",
+                        lambda resume_id, path: ({"name": path.suffix}, [Page(1, path.name, False)]))
+    assert extract.extract_folder(cvs, extracted) == 0
+    assert sorted(p.name for p in extracted.glob("*.json")) == ["cv_pdf.json", "cv_png.json"]
+    moved = extracted.rename(tmp_path / "moved")
+    for path in cvs.iterdir():
+        path.unlink()  # only the JSON and .ris are needed
+    assert retrieve.index_folder(moved, out) == 0
+    assert sorted(retrieve.load(out)["resumes"]) == ["cv_pdf", "cv_png"]
+    (moved / "cv_pdf.json").write_text('{"name": "edited"}', encoding="utf-8")
+    assert retrieve.index_folder(moved, out) == 0
+    assert list(retrieve.load(out)["resumes"]) == ["cv_png"]  # the edited file is left out
 
 
 def test_cli_index(monkeypatch, tmp_path):

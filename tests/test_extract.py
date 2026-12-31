@@ -103,7 +103,7 @@ def test_batch_survives_bad_files(model, tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["run.py", "extract", "--input", str(cvs), "--output", str(out)])
     with pytest.raises(SystemExit) as stop:
         run.main()
-    assert stop.value.code == 1
+    assert stop.value.code == 0
     results = {p.name: json.loads(p.read_text(encoding="utf-8")) for p in out.iterdir()}
     assert results == {"a_broken.json": EMPTY, "b_locked.json": EMPTY, "c_good.json": EMPTY | {"name": "Jane Doe"}}
     for data in results.values():
@@ -118,7 +118,7 @@ def test_daily_quota_falls_back_for_the_rest_of_the_run(model, tmp_path, capsys)
     for name in "abc":
         pdf(cvs / f"{name}.pdf", "Jane Doe, a perfectly fine resume page")
     model.replies = [gemini.DailyQuota("used up"), EMPTY, EMPTY, gemini.DailyQuota("spare used up")]
-    assert extract.extract_folder(cvs, out) == 1
+    assert extract.extract_folder(cvs, out) == 0
     assert [c["model"] for c in model.calls] == ["main", "spare", "spare", "spare"]
     assert len(list(out.glob("*.json"))) == 3
     err = capsys.readouterr().err
@@ -143,7 +143,7 @@ def test_unwritable_output_and_lone_surrogate_do_not_stop_the_batch(model, tmp_p
         pdf(cvs / f"{name}.pdf", f"Jane Doe, a perfectly fine resume page {name}")
     (out / "a.json").mkdir(parents=True)
     model.replies = [EMPTY | {"name": "Jane\ud800"}]
-    assert extract.extract_folder(cvs, out) == 1
+    assert extract.extract_folder(cvs, out) == 0
     assert json.loads((out / "b.json").read_text(encoding="utf-8"))["name"] == "Jane?"
 
 

@@ -1,1 +1,0 @@
-{"data": {"conditions": [{"field": "anywhere", "terms": ["Kafka"], "present": true}], "mode": "filter"}, "usage": {"promptTokenCount": 992, "candidatesTokenCount": 55, "totalTokenCount": 1047, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 992}], "serviceTier": "standard"}, "secs": 0.75, "model": "gemini-3.5-flash-lite"}

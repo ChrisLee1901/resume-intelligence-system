@@ -29,7 +29,7 @@ docker build -t resume-intelligence .
 
 ```
 uv run --no-dev run.py extract --input data/resumes --output out/extracted
-uv run --no-dev run.py index   --input data/resumes
+uv run --no-dev run.py index   --input data/resumes      # or --input out/extracted
 uv run --no-dev run.py ask     --questions labels/qa_gold.jsonl --output out/answers.jsonl
 uv run --no-dev run.py eval    --labels labels/ --output metrics.json
 ```
@@ -39,8 +39,8 @@ PowerShell), `python run.py ...` is the same.
 
 - `extract` writes one `<resume_id>.json` per file, following `resume.schema.json`. The id is the file name without
   its extension (with the extension appended if two files share a name). Subfolders are included.
-- `index` takes the folder of resume files, not the `extract` output. It reuses what `extract` already did and
-  writes `.ris/index`.
+- `index` takes the folder of resume files, or the output folder of `extract`. It reuses what `extract` already did and
+  writes `.ris/index`. For the output folder, keep the `.ris` that `extract` wrote (in Docker, mount the same `.ris` for both).
 - `ask` first decides whose resumes a question can be about: the people it names, or those that pass conditions which a
   small model call makes of the question and code checks. It reads these whole if they fit, or passages of every resume if nothing can be narrowed.
 - `ask` reads one JSON object per line with `id` and `question`, and writes
@@ -51,7 +51,9 @@ PowerShell), `python run.py ...` is the same.
   exists, extraction is also scored on it, separately and per file type; those resumes are not in the question corpus.
   In this repository it holds 4 simple text PDFs and 6 harder images, all AI-written, AI-labelled and reviewed by
   the author (`REPORT.md`). `labels/holdout/` (6 resumes), `labels/qa_tune.jsonl` and `labels/qa_holdout.jsonl` are scored
-  too, with the method of version 1.1 next to the current one; no person has reviewed those labels.
+  too, with the method of version 1.1 next to the current one; the scored files of these sets were made by AI. The author
+  states that they typed the 10 main-set extraction labels by hand (identical to the earlier AI draft) and labelled
+  p36 to p41 by hand in `labels/manual/ie_gold_hand.json` (`labels/PROVENANCE.md`).
 
 `extract`, `index` and `ask` stop with an error if no key is set.
 
@@ -102,12 +104,12 @@ Computed from the token counts in `metrics.json` (`usage`) at the paid standard 
 | Step | Measured | USD measured | Basis for 30 resumes | USD for 30 resumes |
 |---|---|---|---|---|
 | Extraction | 25 resumes: 57,571 in, 36,674 out | 57,571 x 0.30/1M + 36,674 x 2.50/1M = 0.1090 | x 30/25 | 0.131 |
-| Embeddings | 276 texts, about 29,389 tokens | 29,389 x 0.20/1M = 0.0059 | x 30/25 (upper bound, includes the questions) | 0.007 |
-| 32 questions | 43 calls: 106,338 in, 8,191 out | 106,338 x 0.30/1M + 8,191 x 2.50/1M = 0.0524 | x 30/25, if prompts grow with the number of resumes | 0.063 |
+| Embeddings | 276 texts, about 52,026 tokens | 52,026 x 0.20/1M = 0.0104 | x 30/25 (upper bound, includes the questions) | 0.012 |
+| 32 questions | 43 calls: 151,770 in, 9,237 out | 151,770 x 0.30/1M + 9,237 x 2.50/1M = 0.0686 | x 30/25, if prompts grow with the number of resumes | 0.082 |
 
-So processing 30 resumes costs about **USD 0.14**, and each question about them about USD 0.002 (USD 0.20 for 30
+So processing 30 resumes costs about **USD 0.14**, and each question about them about USD 0.002 (USD 0.23 for 30
 resumes and 32 questions). Two thirds of these questions name a person, which is the cheapest case; the 20 holdout questions
-cost USD 0.0028 each, and one that reads from every resume about USD 0.007. These are estimates from 25 synthetic resumes; longer resumes cost more, and failed
+cost USD 0.0030 each, and one that reads from every resume about USD 0.007. These are estimates from 25 synthetic resumes; longer resumes cost more, and failed
 attempts and embedding token counts are not measured exactly. A question that names nobody takes two calls, and one more
 can be sent when verdicts are missing from the reply.
 
@@ -123,14 +125,14 @@ products. The dataset here is synthetic.
 
 `recordings/` holds the model replies for the committed dataset. Any request identical to a recorded one is answered
 from there, then from `.ris/cache`, and only otherwise sent to the API. So `eval` reproduces the scores in
-`metrics.json` without a key and prints `717 replayed from recorded API responses, 0 live` (441 generate
+`metrics.json` without a key and prints `718 replayed from recorded API responses, 0 live` (442 generate
 replies and 276 embeddings). If you change the
 resumes, the labels' questions, a prompt or a model, the missing replies need a key. Low values of `RIS_TPM` or
 `RIS_MAX_CONTEXT_TOKENS` also change the prompts, so `eval` then needs a key.
 
 - `eval --live` ignores recordings and cache and calls the API again (needs a key; scores can differ, model output
-  varies). It makes 441 generate calls for about USD 1.52, plus embeddings (about USD 0.006). Of these, 78 calls and
-  USD 0.21 are the system's own scores (35 extractions, 43 calls for 32 questions); the rest are the Task 2 experiments and
+  varies). It makes 442 generate calls for about USD 1.64, plus embeddings (about USD 0.01). Of these, 78 calls and
+  USD 0.22 are the system's own scores (35 extractions, 43 calls for 32 questions); the rest are the Task 2 experiments and
   the comparison with version 1.1. At the default 12 requests per minute this takes at least 37 minutes (computed).
 - The system's own scores come first. If an experiment then fails with an API error, such as a used-up daily quota,
   `eval` prints a warning and writes `metrics.json` without the `experiments` section. If only the repeated run
@@ -140,7 +142,8 @@ resumes, the labels' questions, a prompt or a model, the missing replies need a 
 ## Known behaviour
 
 - A file that cannot be processed does not stop the batch. `extract` writes an empty result for it; `index` leaves
-  it out but still writes the index for the rest. Both then exit with code 1.
+  it out but still writes the index for the rest. The error is printed; the exit code is 1 only if no file could be
+  processed.
 - If the daily quota of both `RIS_MODEL` and `RIS_FALLBACK_MODEL` runs out during `index`, the previous index is left
   unchanged.
 - If embedding fails, `index` and `ask` print a warning and use BM25 only; `index` then replaces the previous index with

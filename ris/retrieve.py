@@ -200,11 +200,20 @@ def select(ranked: list[Chunk], *, mode: str = "per_resume", k: int = 3) -> list
 
 
 def index_folder(folder: Path, out: Path = INDEX) -> int:
-    """Extract (through its cache) and index every resume; return how many failed."""
+    """Extract (through its cache) and index every resume; return 1 if none could be indexed, else 0."""
     resumes, items = docs.find_resumes(folder), []
+    if not resumes:  # the output folder of `extract`
+        resumes = [(p.stem, p) for p in sorted(folder.glob("*.json"))]
     for resume_id, path in resumes:
         try:
-            data, pages = extract.extract(resume_id, path)
+            if path.suffix == ".json":
+                data = json.loads(path.read_text(encoding="utf-8"))
+                stored = extract.pages_file(resume_id, data)
+                if not stored.is_file():
+                    raise ValueError(f"{path.name} has no page text here: give index the folder of resume files")
+                pages = [docs.Page(**p) for p in json.loads(stored.read_text(encoding="utf-8"))]
+            else:
+                data, pages = extract.extract(resume_id, path)
             items.append((data | {"resume_id": resume_id}, pages))
         except gemini.DailyQuota:  # out of quota: a partial index must not replace a complete one
             raise
@@ -212,7 +221,7 @@ def index_folder(folder: Path, out: Path = INDEX) -> int:
             extract._report(resume_id, e)
     if not items:
         print(f"error: no resume in {folder} could be read, index left unchanged", file=sys.stderr)
-        return len(resumes) or 1
+        return 1
     build_index(items, out)
     print(f"indexed {len(items)} of {len(resumes)} resumes into {out}")
-    return len(resumes) - len(items)
+    return 0

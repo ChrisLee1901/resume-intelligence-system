@@ -7,10 +7,17 @@
 | Claude Code (Anthropic Claude agents) | The plans, code, tests, synthetic resumes, labels, questions, tuning, the search for papers, error analysis and documents, including this file. Other Claude agents reviewed the work. |
 | Gemini API (`gemini-3.5-flash-lite`, `gemini-embedding-2`) | Part of the system itself: extraction, transcription of scans, answers and embeddings. |
 
-The author set the requirements and constraints, collected 20 real resumes as a layout reference for p30 to p35 (they are
-not in the repository; `data/ATTRIBUTION.md`), and reviewed the labels that AI had drafted, by the author's own statement
-(`labels/PROVENANCE.md`). The author asked for a second round that changes the method instead of the prompt. Its holdout
-labels and 40 questions are AI-made and no person has reviewed them.
+## What the author did
+
+- Proposed the system's architecture, by the author's own statement.
+- Set the requirements and constraints, and asked for a second round that changes the method instead of the prompt.
+- Collected 20 real resumes as a layout reference for p30 to p35 (not in the repository; `data/ATTRIBUTION.md`).
+- Reviewed the labels that AI had drafted, then typed the extraction labels of 10 main-set resumes by hand (identical
+  to the AI draft in all 374 values, so not an independent labelling) and labelled p36 to p41 by hand in
+  `labels/manual/ie_gold_hand.json` (not scored). By the author's own statement (`labels/PROVENANCE.md`).
+- Wrote `job_description.md` on 2026-12-31, replacing an AI draft, by the author's own statement.
+
+The scored holdout labels and the 40 later questions are AI-made and no person has reviewed the questions.
 
 ## Key prompts (summarised)
 
