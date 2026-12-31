@@ -143,7 +143,7 @@ resumes, the labels' questions, a prompt or a model, the missing replies need a 
 
 - A file that cannot be processed does not stop the batch. `extract` writes an empty result for it; `index` leaves
   it out but still writes the index for the rest. The error is printed; the exit code is 1 only if no file could be
-  processed.
+  processed, or if the daily quota ran out during `extract` (run it again later).
 - If the daily quota of both `RIS_MODEL` and `RIS_FALLBACK_MODEL` runs out during `index`, the previous index is left
   unchanged.
 - If embedding fails, `index` and `ask` print a warning and use BM25 only; `index` then replaces the previous index with

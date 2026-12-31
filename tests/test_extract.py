@@ -118,11 +118,22 @@ def test_daily_quota_falls_back_for_the_rest_of_the_run(model, tmp_path, capsys)
     for name in "abc":
         pdf(cvs / f"{name}.pdf", "Jane Doe, a perfectly fine resume page")
     model.replies = [gemini.DailyQuota("used up"), EMPTY, EMPTY, gemini.DailyQuota("spare used up")]
-    assert extract.extract_folder(cvs, out) == 0
+    assert extract.extract_folder(cvs, out) == 1  # a run cut short by the quota must not look complete
     assert [c["model"] for c in model.calls] == ["main", "spare", "spare", "spare"]
     assert len(list(out.glob("*.json"))) == 3
     err = capsys.readouterr().err
     assert "switching to spare" in err and "c: " in err
+
+
+def test_unwritable_page_store_keeps_the_result(model, tmp_path, capsys):
+    cvs, out = tmp_path / "in", tmp_path / "out"
+    cvs.mkdir()
+    pdf(cvs / "a.pdf", "Jane Doe, a perfectly fine resume page")
+    (extract.STORE.parent / "pages").write_text("a file where the folder should be", encoding="utf-8")
+    model.replies = [EMPTY | {"name": "Jane Doe"}]
+    assert extract.extract_folder(cvs, out) == 0
+    assert json.loads((out / "a.json").read_text(encoding="utf-8"))["name"] == "Jane Doe"
+    assert "warning" in capsys.readouterr().err
 
 
 def test_each_result_is_written_before_the_next_call(model, tmp_path):

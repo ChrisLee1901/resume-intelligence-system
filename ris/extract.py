@@ -255,21 +255,26 @@ def pages_file(resume_id: str, data: dict) -> Path:
 
 
 def extract_folder(folder: Path, output: Path) -> int:
-    """Write <resume_id>.json for every resume; return 1 if every one failed, else 0 (errors are printed)."""
+    """Write <resume_id>.json for every resume. Return 1 if every one failed or the daily quota ran out, else 0."""
     output.mkdir(parents=True, exist_ok=True)
-    resumes, failed = docs.find_resumes(folder), 0
+    resumes, failed, out_of_quota = docs.find_resumes(folder), 0, False
     if not resumes:
         print(f"warning: no PDF, JPG or PNG files in {folder}", file=sys.stderr)
     for resume_id, path in resumes:
         ok = True
         try:
             data, pages = extract(resume_id, path)
-            pages_file(resume_id, data).parent.mkdir(parents=True, exist_ok=True)
-            _write(pages_file(resume_id, data), [asdict(p) for p in pages])
         except Exception as e:  # one bad file must not stop the batch
             ok = False
             data = _empty()
+            out_of_quota |= isinstance(e, gemini.DailyQuota)
             _report(resume_id, e)
+        if ok:
+            try:  # only `index` on the output folder needs this: a failure must not discard the result
+                pages_file(resume_id, data).parent.mkdir(parents=True, exist_ok=True)
+                _write(pages_file(resume_id, data), [asdict(p) for p in pages])
+            except OSError as e:
+                print(f"warning: {resume_id}: give index the resume folder, not {output}: {e}", file=sys.stderr)
         try:
             _write(output / f"{resume_id}.json", data)
         except OSError as e:
@@ -277,4 +282,6 @@ def extract_folder(folder: Path, output: Path) -> int:
             _report(resume_id, e)
         failed += not ok
     print(f"extracted {len(resumes) - failed} of {len(resumes)} resumes into {output}")
-    return 1 if resumes and failed == len(resumes) else 0
+    if failed:
+        print(f"warning: {failed} of {len(resumes)} resumes failed, see the errors above", file=sys.stderr)
+    return 1 if resumes and (out_of_quota or failed == len(resumes)) else 0
