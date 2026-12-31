@@ -41,8 +41,9 @@ PowerShell), `python run.py ...` is the same.
   its extension (with the extension appended if two files share a name). Subfolders are included.
 - `index` takes the folder of resume files, or the output folder of `extract`. It reuses what `extract` already did and
   writes `.ris/index`. For the output folder, keep the `.ris` that `extract` wrote (in Docker, mount the same `.ris` for both).
-- `ask` first decides whose resumes a question can be about: the people it names, or those that pass conditions which a
-  small model call makes of the question and code checks. It reads these whole if they fit, or passages of every resume if nothing can be narrowed.
+- `ask` first works out whose resumes a question is about. If it names people, those are the ones. Otherwise a small model
+  call turns the question into conditions and code checks them. `ask` reads the matching resumes whole if they fit, or
+  passages of every resume if nothing can be narrowed.
 - `ask` reads one JSON object per line with `id` and `question`, and writes
   `{"id", "answer", "citations": [{"resume_id", "page", "quote"}], "answerable"}`. It needs `index` first.
   Questions about "the job" or "the role" are judged against `job_description.md`.
@@ -50,10 +51,9 @@ PowerShell), `python run.py ...` is the same.
 - `eval` scores the system on `labels/` and needs no key for the committed dataset (see below). If `labels/extra/`
   exists, extraction is also scored on it, separately and per file type; those resumes are not in the question corpus.
   In this repository it holds 4 simple text PDFs and 6 harder images, all AI-written, AI-labelled and reviewed by
-  the author (`REPORT.md`). `labels/holdout/` (6 resumes), `labels/qa_tune.jsonl` and `labels/qa_holdout.jsonl` are scored
-  too, with the method of version 1.1 next to the current one; the scored files of these sets were made by AI. The author
-  states that they typed the 10 main-set extraction labels by hand (identical to the earlier AI draft) and labelled
-  p36 to p41 by hand in `labels/manual/ie_gold_hand.json` (`labels/PROVENANCE.md`).
+  me (`REPORT.md`). `labels/holdout/` (6 resumes), `labels/qa_tune.jsonl` and `labels/qa_holdout.jsonl` are scored
+  too, with the method of version 1.1 next to the current one; the scored files of these sets were made by AI. I typed the
+  10 main-set extraction labels by hand (identical to the earlier AI draft) and labelled p36 to p41 by hand in `labels/manual/ie_gold_hand.json` (`labels/PROVENANCE.md`).
 
 `extract`, `index` and `ask` stop with an error if no key is set.
 
@@ -107,7 +107,7 @@ Computed from the token counts in `metrics.json` (`usage`) at the paid standard 
 | Embeddings | 276 texts, about 52,026 tokens | 52,026 x 0.20/1M = 0.0104 | x 30/25 (upper bound, includes the questions) | 0.012 |
 | 32 questions | 43 calls: 151,770 in, 9,237 out | 151,770 x 0.30/1M + 9,237 x 2.50/1M = 0.0686 | x 30/25, if prompts grow with the number of resumes | 0.082 |
 
-So processing 30 resumes costs about **USD 0.14**, and each question about them about USD 0.002 (USD 0.23 for 30
+So processing 30 resumes costs about USD 0.14, and each question about them about USD 0.002 (USD 0.23 for 30
 resumes and 32 questions). Two thirds of these questions name a person, which is the cheapest case; the 20 holdout questions
 cost USD 0.0030 each, and one that reads from every resume about USD 0.007. These are estimates from 25 synthetic resumes; longer resumes cost more, and failed
 attempts and embedding token counts are not measured exactly. A question that names nobody takes two calls, and one more
@@ -118,7 +118,7 @@ can be sent when verdicts are missing from the reply.
 Observed for `gemini-3.5-flash-lite` while building this: 15 requests per minute and 500 requests per day, counted per
 Google Cloud project, not per key. Limits can change; check yours in AI Studio.
 
-**Use a billed key for real people's resumes.** On the free tier Google may use the content you send to improve its
+Use a billed key for real people's resumes. On the free tier Google may use the content you send to improve its
 products. The dataset here is synthetic.
 
 ## Recorded responses, `--record` and `--live`
