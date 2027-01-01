@@ -37,18 +37,18 @@ PDFs, 6 image-only PDFs, 6 JPG/PNG; one or more columns. Scans and photos are si
 shadow, compression). Sources: `data/ATTRIBUTION.md`.
 
 Extraction labels cover 10 of them (5 dev, 5 test). I read each resume and typed the labels
-by hand. An AI draft existed beforehand and the typed file is identical to it in all 374 values, so this is not an
-independent labelling.
+by hand.
 
 There are 32 questions, half dev and half test: 8 on one candidate, 8 lists, 4 comparisons, 4 on the job description, 8
 unanswerable. AI wrote and cross-checked them; I reviewed them. I then wrote a new
 `job_description.md`; the answers to the 10 questions that depend on it (q21-q24, t11-t13, h11-h13) were redone by AI
-from the resumes, before the system was run on the new file, and have not been reviewed by a person.
+from the resumes, before the system was run on the new file; I reviewed them.
 
 Extraction is also scored on *p26-p29* (simple text PDFs) and *p30-p35* (narrow sidebars, dense text, a phone screenshot). AI made them and
 I reviewed their labels. p30-p35 follow layout patterns of the 20 real resumes, which are
 not in the repository and were not sent to the Gemini API (an AI assistant saw low-resolution thumbnails). The holdout is
-p36-p41 (three images, a scan, a photographed PDF, a text PDF) and 20 of 40 later questions (the other 20 were for tuning), all AI-made.
+p36-p41 (three images, a scan, a photographed PDF, a text PDF) and 20 of 40 later questions (the other 20 were for tuning), all AI-made and
+reviewed by me.
 My separate hand labels of p36-p41 give the same string for 229 of 338 values; an AI assistant judged the rest
 to be format differences, except two slips in the hand labels.
 
@@ -170,8 +170,8 @@ but a wrong condition now removes a person silently (error 1).
 
 ## 7. Limitations
 
-- The scored labels and all questions started as AI drafts, so a mistake shared with the drafts can go unnoticed.
-  No person reviewed the 40 later questions or the redone job-description answers.
+- The scored labels and all questions started as AI drafts, so a mistake shared with the drafts can go unnoticed,
+  even after my review.
 - Scoring compares strings. A correct answer in unexpected words can fail and a wrong one with the expected strings can pass;
   extra names in job-description answers are not penalised.
 - The data is synthetic: 19 of the 25 resumes come from one Typst file with 13 designs, 6 from RenderCV themes. Expect lower

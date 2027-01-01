@@ -1,7 +1,7 @@
 # Improvement log: from v1.1 to the current version
 
 Every step of the second round, including what was dropped. Model `gemini-3.5-flash-lite` throughout. The work, the holdout
-labels and the new questions were made by an AI agent (Claude); no human has reviewed the new labels and questions.
+labels and the new questions were made by an AI agent (Claude); the author has since reviewed them (`labels/PROVENANCE.md`).
 
 Numbers marked (log) were printed by one-off measuring scripts that are not in the repo, on the resumes and questions named
 next to them. Numbers that `run.py eval` reproduces are in `metrics.json`, and those are the ones to quote.

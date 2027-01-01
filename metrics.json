@@ -8313,11 +8313,11 @@
   },
   "human_reviewed": {
     "ie_gold.json": true,
-    "qa_gold.jsonl": false,
-    "qa_tune.jsonl+qa_holdout.jsonl": false,
+    "qa_gold.jsonl": true,
+    "qa_tune.jsonl+qa_holdout.jsonl": true,
     "p26-p29": true,
     "p30-p35": true,
-    "holdout/ie_gold.json": false
+    "holdout/ie_gold.json": true
   },
   "resumes": {
     "n": 25,

@@ -53,7 +53,7 @@ PowerShell), `python run.py ...` is the same.
   In this repository it holds 4 simple text PDFs and 6 harder images, all AI-written, AI-labelled and reviewed by
   me (`REPORT.md`). `labels/holdout/` (6 resumes), `labels/qa_tune.jsonl` and `labels/qa_holdout.jsonl` are scored
   too, with the method of version 1.1 next to the current one; the scored files of these sets were made by AI. I typed the
-  10 main-set extraction labels by hand (identical to the earlier AI draft) and labelled p36 to p41 by hand in `labels/manual/ie_gold_hand.json` (`labels/PROVENANCE.md`).
+  10 main-set extraction labels by hand (an AI draft came first) and labelled p36 to p41 by hand in `labels/manual/ie_gold_hand.json` (`labels/PROVENANCE.md`).
 
 `extract`, `index` and `ask` stop with an error if no key is set.
 
@@ -131,7 +131,7 @@ resumes, the labels' questions, a prompt or a model, the missing replies need a 
 `RIS_MAX_CONTEXT_TOKENS` also change the prompts, so `eval` then needs a key.
 
 - `eval --live` ignores recordings and cache and calls the API again (needs a key; scores can differ, model output
-  varies). It makes 442 generate calls for about USD 1.64, plus embeddings (about USD 0.01). Of these, 78 calls and
+  varies). It makes 442 generate calls for about USD 1.63, plus embeddings (about USD 0.01). Of these, 78 calls and
   USD 0.22 are the system's own scores (35 extractions, 43 calls for 32 questions); the rest are the Task 2 experiments and
   the comparison with version 1.1. At the default 12 requests per minute this takes at least 37 minutes (computed).
 - The system's own scores come first. If an experiment then fails with an API error, such as a used-up daily quota,

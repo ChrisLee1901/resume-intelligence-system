@@ -7,14 +7,15 @@ Two parts: the errors of the current version, then those of version 1.1, which t
 Replayed from `recordings/`, expected values compared with the labels. No error below led to a change, except that the citation of a
 matched line was added after the holdout run (`docs/improvement-log.md`).
 
-**Overview.** All 32 main questions are right, and so are the 20 tuning questions, which were used to choose the method. Of
-the 20 holdout questions one is wrong (h07). Label values missed under strict matching: 2 of 527 in the main set, 5 of 112 in p26 to p29,
-8 of 227 in p30 to p35 and 15 of 306 in the holdout. Output values not in the labels: 2, 0, 7 and 17, mostly the same errors.
+**Overview.** Of the 32 main questions two are wrong (q21, q22), of the 20 tuning questions, which were used to choose the
+method, one (t11), and of the 20 holdout questions three (h04, h07, h08). Label values missed under strict matching: 1 of
+372 in the main set, 5 of 112 in p26 to p29, 8 of 227 in p30 to p35 and 15 of 306 in the holdout. Output values not in the
+labels: 1, 0, 7 and 17, mostly the same errors. q21, q22, t11, h04 and h08 are described in `REPORT.md` section 6.
 
 | # | Where | What happened | Cause |
 |---|---|---|---|
 | N1 | h07, holdout | "Which candidates currently live in Canada?" returns two of three people; p11 (Ottawa, ON) is missing. | Verified: the condition was phone contains "+1" or "Canada". p11 has no phone number and does not print "Canada", so code dropped it before the model read it. |
-| N2 | h01, h02, h11, holdout; t01, tuning | Right answers without a citation. | Verified: the model gave no quote. All four ask for something missing, so no line proves it. q12 does the same in the second run. |
+| N2 | h01, h02, holdout; t01, tuning | Right answers without a citation. | Verified: the model gave no quote. All four ask for something missing, so no line proves it. |
 | N3 | p26, extra | The role in a student club is left out (5 values). It is printed under work experience, so it should count. | Hypothesis: the new prompt line about clubs is applied too widely. The same line fixed p30. |
 | N4 | p36, holdout | Two projects are missing. | They stand in a table under "Đề tài, sáng kiến" (topics, initiatives). Hypothesis: the model does not take this heading as projects. |
 | N5 | p36, holdout | The department ("Khoa Nội") stays in front of two descriptions. | Verified in the output; no rule in the prompt covers it. |
@@ -22,8 +23,8 @@ the 20 holdout questions one is wrong (h07). Label values missed under strict ma
 | N7 | p40, p38, holdout; p30, extra | "Nam Đình" read as "Nam Định", "Đà Rằng" as "Đà Rẵng", "Sổ" as "Số". | Misread accents; the quote check uses the same transcription. |
 | N8 | p31, extra; p40, holdout | The word "Vai trò" (role) is dropped from 4 project descriptions, years are kept in 3. | Conventions. Relaxed matching accepts all 7. |
 | N9 | p34, p35, extra; p36, p40, holdout | "SQL (cơ bản)" keeps its level; a degree is missing or keeps "Exchange Semester" or the mode of study. | The model breaks a rule or meets a case the prompt does not name. |
-| N10 | p16, dev; p18, test | A separator lost in a degree; one word ("room") missing in a description. | Copying; both are accepted by relaxed matching. |
-| N11 | p37, p38, holdout | A web address returned as e-mail; an issuer ("Google", "Cambridge") filled in for certificates that print none. | The model infers what is not printed. Code trusts the field: in a live run on the six holdout resumes, "Which candidates have no e-mail address?" was refused instead of naming p37. Not fixed, because it is a holdout error; code could require an "@". |
+| N10 | p18, test | One word ("room") missing in a description. | Copying; accepted by relaxed matching. |
+| N11 | p37, p38, holdout | A web address returned as e-mail; an issuer ("Google", "Cambridge") filled in for certificates that print none. | The model infers what is not printed. Code trusts the field: in a live run on the six holdout resumes (not recorded), "Which candidates have no e-mail address?" was refused instead of naming p37. Not fixed, because it is a holdout error; code could require an "@". |
 
 **What they have in common.** The v1.1 weakness, questions about what a resume does not say, is mostly gone, but its risk has moved. A
 wrong condition drops a person before the model can see them, and nothing in the answer shows it (N1). Possible fix, not measured: tell the

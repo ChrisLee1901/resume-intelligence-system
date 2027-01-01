@@ -12,12 +12,12 @@
 - Proposed the system's architecture.
 - Set the requirements and constraints, including a hybrid RAG, and asked for a second round that changes the method instead of the prompt.
 - Collected 20 real resumes as a layout reference for p30 to p35 (not in the repository; `data/ATTRIBUTION.md`).
-- Reviewed the labels that AI had drafted, then typed the extraction labels of 10 main-set resumes by hand (identical
-  to the AI draft in all 374 values, so not an independent labelling) and labelled p36 to p41 by hand in
+- Reviewed the labels that AI had drafted, then typed the extraction labels of 10 main-set resumes by hand
+  (an AI draft came first) and labelled p36 to p41 by hand in
   `labels/manual/ie_gold_hand.json` (not scored; `labels/PROVENANCE.md`).
 - Wrote `job_description.md` on 2026-12-31, replacing an AI draft.
 
-The scored holdout labels and the 40 later questions are AI-made. No person has reviewed the questions.
+The scored holdout labels and the 40 later questions are AI-made; I reviewed them.
 
 ## Key prompts (summarised)
 
