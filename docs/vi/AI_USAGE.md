@@ -2,23 +2,27 @@
 
 *Bản dịch của `AI_USAGE.md`. Bản chính thức là bản tiếng Anh.*
 
+## Em đã làm gì
+
+- **Định hướng:** Em đề xuất kiến trúc hệ thống, đặt yêu cầu và ràng buộc, trong đó có RAG hybrid. Em yêu cầu làm vòng
+  hai và yêu cầu vòng này thay đổi phương pháp thay vì prompt.
+- **Làm rõ đề bài:** Em hỏi nhà tuyển dụng các điểm đề còn để ngỏ: API key dùng khi chấm, định dạng file câu hỏi, đầu
+  vào của `index` và CV tiếng Việt.
+- **Dữ liệu:** Em thu thập 20 CV thật làm mẫu bố cục cho p30 đến p35 (không nằm trong repo; `data/ATTRIBUTION.md`) và
+  viết bản `job_description.md` cuối cùng, thay bản nháp của AI.
+- **Nhãn của 10 CV bộ main:** AI nháp trước, em duyệt rồi tự gõ lại toàn bộ bằng tay. Bản em gõ được dùng để chấm điểm.
+  Kết quả giống hệt bản nháp.
+- **Nhãn của p36 đến p41:** Em tự làm một bộ nhãn riêng (`labels/manual/ie_gold_hand.json`) để kiểm tra bộ của AI. Điểm
+  được tính theo bộ của AI, vì bộ này có trước khi chạy holdout.
+- **Duyệt:** Em duyệt nhãn do AI tạo của p26 đến p41, toàn bộ 72 câu hỏi và các câu trả lời về JD được làm lại
+  (`labels/PROVENANCE.md`).
+
 ## AI đã làm gì
 
 | Công cụ | Dùng cho |
 |---|---|
 | Claude Code (các agent Claude của Anthropic) | Kế hoạch, code, test, CV giả, nhãn, câu hỏi, tinh chỉnh, tìm bài báo, phân tích lỗi và tài liệu, kể cả file này. Các agent Claude khác rà soát. |
 | Gemini API (`gemini-3.5-flash-lite`, `gemini-embedding-2`) | Là một phần của chính hệ thống: trích xuất, chép chữ từ scan, trả lời và embedding. |
-
-## Em đã làm gì
-
-- Đề xuất kiến trúc hệ thống.
-- Đặt yêu cầu và ràng buộc, trong đó có RAG hybrid, và yêu cầu vòng hai thay đổi phương pháp thay vì prompt.
-- Thu thập 20 CV thật làm mẫu bố cục cho p30 đến p35 (không nằm trong repo; `data/ATTRIBUTION.md`).
-- Duyệt nhãn do AI nháp, sau đó tự gõ nhãn trích xuất cho 10 CV của bộ main (có bản nháp AI từ trước) và gán nhãn tay p36 đến p41 trong `labels/manual/ie_gold_hand.json` (không dùng để chấm).
-  Chi tiết ở `labels/PROVENANCE.md`.
-- Viết `job_description.md` ngày 2026-12-31, thay bản nháp của AI.
-
-Nhãn holdout được chấm và 40 câu hỏi làm sau do AI tạo; em đã duyệt.
 
 ## Các prompt chính (tóm tắt)
 

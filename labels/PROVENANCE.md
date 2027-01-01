@@ -4,6 +4,8 @@
 
 - **Extraction labels, main set:** I read each of the 10 resumes and typed all the labels by hand (`ie_gold.json`).
 - **Extraction labels, p36-p41:** I labelled these six resumes by hand (`manual/ie_gold_hand.json`), as a check on the scored file.
+- **Real resumes:** I collected 20 real resumes, with their owners' consent, as a layout reference for p30-p35
+  (`data/ATTRIBUTION.md`). They are not labelled, scored or in the repository.
 - **Job description:** I wrote `job_description.md`.
 - **Review:** I reviewed the labels of p26-p41, the 32 main questions, the 40 later questions and the redone job-description answers.
 
@@ -13,7 +15,8 @@ AI (Claude agents) drafted the rest, as listed below. `human_reviewed` says whet
 
 - `human_reviewed: true`
 - 10 resumes: dev p01 p03 p05 p06 p08, test p07 p10 p11 p15 p18. Typed by me on 2026-12-31.
-- AI drafts (`passes/A.json`, `passes/B.json`, then a check by a third agent) existed before I typed them.
+- AI drafts (`passes/A.json`, `passes/B.json`, then a check by a third agent) existed before I typed them. My typed labels
+  came out identical to the AI draft.
 - The file had 14 resumes until 2026-12-31; p14, p16, p19 and p24, labelled only by AI, were removed. Documents about
   version 1.1 still refer to 14.
 

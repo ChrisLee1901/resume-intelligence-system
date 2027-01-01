@@ -1,23 +1,26 @@
 # AI usage
 
+## What I did
+
+- **Direction:** I proposed the system's architecture and set the requirements and constraints, including a hybrid RAG.
+  I asked for the second round and required it to change the method instead of the prompt.
+- **Requirements:** I asked the recruiter about the points the assignment left open: the API key used for grading, the
+  format of the question file, the input of `index`, and resumes in Vietnamese.
+- **Data:** I collected 20 real resumes as a layout reference for p30 to p35 (not in the repository;
+  `data/ATTRIBUTION.md`), and wrote the final `job_description.md`, replacing an AI draft.
+- **Labels of 10 main-set resumes:** AI drafted them first; I reviewed the draft, then typed every label by hand. My
+  version is the one used for scoring. It came out identical to the draft.
+- **Labels of p36 to p41:** I made my own set by hand (`labels/manual/ie_gold_hand.json`) to check the AI's set. The
+  scores use the AI's set, which existed before the holdout was run.
+- **Review:** I reviewed the AI-made labels of p26 to p41, all 72 questions and the redone job-description answers
+  (`labels/PROVENANCE.md`).
+
 ## What AI did
 
 | Tool | Used for |
 |---|---|
 | Claude Code (Anthropic Claude agents) | The plans, code, tests, synthetic resumes, labels, questions, tuning, the search for papers, error analysis and documents, including this file. Other Claude agents reviewed the work. |
 | Gemini API (`gemini-3.5-flash-lite`, `gemini-embedding-2`) | Part of the system itself: extraction, transcription of scans, answers and embeddings. |
-
-## What I did
-
-- Proposed the system's architecture.
-- Set the requirements and constraints, including a hybrid RAG, and asked for a second round that changes the method instead of the prompt.
-- Collected 20 real resumes as a layout reference for p30 to p35 (not in the repository; `data/ATTRIBUTION.md`).
-- Reviewed the labels that AI had drafted, then typed the extraction labels of 10 main-set resumes by hand
-  (an AI draft came first) and labelled p36 to p41 by hand in
-  `labels/manual/ie_gold_hand.json` (not scored; `labels/PROVENANCE.md`).
-- Wrote `job_description.md` on 2026-12-31, replacing an AI draft.
-
-The scored holdout labels and the 40 later questions are AI-made; I reviewed them.
 
 ## Key prompts (summarised)
 

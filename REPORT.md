@@ -45,7 +45,7 @@ unanswerable. AI wrote and cross-checked them; I reviewed them. I then wrote a n
 from the resumes, before the system was run on the new file; I reviewed them.
 
 Extraction is also scored on *p26-p29* (simple text PDFs) and *p30-p35* (narrow sidebars, dense text, a phone screenshot). AI made them and
-I reviewed their labels. p30-p35 follow layout patterns of the 20 real resumes, which are
+I reviewed their labels. p30-p35 follow layout patterns of 20 real resumes that I collected with their owners' consent; they are
 not in the repository and were not sent to the Gemini API (an AI assistant saw low-resolution thumbnails). The holdout is
 p36-p41 (three images, a scan, a photographed PDF, a text PDF) and 20 of 40 later questions (the other 20 were for tuning), all AI-made and
 reviewed by me.

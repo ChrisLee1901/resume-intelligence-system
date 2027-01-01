@@ -51,7 +51,7 @@ PowerShell), `python run.py ...` is the same.
 - `eval` scores the system on `labels/` and needs no key for the committed dataset (see below). If `labels/extra/`
   exists, extraction is also scored on it, separately and per file type; those resumes are not in the question corpus.
   In this repository it holds 4 simple text PDFs and 6 harder images, all AI-written, AI-labelled and reviewed by
-  me (`REPORT.md`). `labels/holdout/` (6 resumes), `labels/qa_tune.jsonl` and `labels/qa_holdout.jsonl` are scored
+  me; the images follow layouts of 20 real resumes I collected (`REPORT.md`). `labels/holdout/` (6 resumes), `labels/qa_tune.jsonl` and `labels/qa_holdout.jsonl` are scored
   too, with the method of version 1.1 next to the current one; the scored files of these sets were made by AI. I typed the
   10 main-set extraction labels by hand (an AI draft came first) and labelled p36 to p41 by hand in `labels/manual/ie_gold_hand.json` (`labels/PROVENANCE.md`).
 
@@ -155,7 +155,7 @@ resumes, the labels' questions, a prompt or a model, the missing replies need a 
 ## More
 
 `REPORT.md` (design, results, errors, limitations), `docs/experiments.md` (Task 2), `docs/errors.md` (error analysis),
-`docs/tuning.md` (tuning log of version 1.1), `docs/improvement-log.md` (what changed after version 1.1, every run and source), `AI_USAGE.md` (what AI did), `data/ATTRIBUTION.md` (where the resumes come from),
+`docs/tuning.md` (tuning log of version 1.1), `docs/improvement-log.md` (what changed after version 1.1, every run and source), `AI_USAGE.md` (what I did and what AI did), `data/ATTRIBUTION.md` (where the resumes come from),
 `labels/PROVENANCE.md` (who labelled what).
 
 Tests: `uv run pytest`.

@@ -52,7 +52,7 @@ PowerShell), `python run.py ...` cũng tương đương.
   `-v "${PWD}/job_description.md:/app/job_description.md:ro"` vào `ask`.
 - `eval` chấm hệ thống trên `labels/` và không cần key với bộ dữ liệu đã commit (xem dưới). Nếu có `labels/extra/`, trích
   xuất cũng được chấm trên đó, tách riêng và theo loại file; các CV này không thuộc bộ dùng cho câu hỏi. Trong repo này đó
-  là 4 PDF chữ đơn giản và 6 ảnh khó hơn, đều do AI viết, AI gán nhãn và em duyệt (`REPORT.md`). `labels/holdout/`
+  là 4 PDF chữ đơn giản và 6 ảnh khó hơn, đều do AI viết, AI gán nhãn và em duyệt; 6 ảnh theo bố cục của 20 CV thật em tự thu thập (`REPORT.md`). `labels/holdout/`
   (6 CV), `labels/qa_tune.jsonl` và `labels/qa_holdout.jsonl` cũng được chấm, đặt cách của bản 1.1 cạnh cách hiện tại; các
   file được chấm của những bộ này do AI tạo. Em đã tự gõ 10 nhãn trích xuất của bộ main (có bản nháp AI từ trước) và gán tay p36 đến p41 trong `labels/manual/ie_gold_hand.json` (`labels/PROVENANCE.md`).
 
@@ -154,6 +154,6 @@ khi đó `eval` cần key.
 
 `REPORT.md` (thiết kế, kết quả, lỗi, hạn chế), `docs/experiments.md` (Task 2), `docs/errors.md` (phân tích lỗi),
 `docs/tuning.md` (nhật ký tinh chỉnh bản 1.1), `docs/improvement-log.md` (thay đổi sau bản 1.1, mọi lần chạy và nguồn),
-`AI_USAGE.md` (AI làm gì), `data/ATTRIBUTION.md` (CV từ đâu), `labels/PROVENANCE.md` (ai gán nhãn gì).
+`AI_USAGE.md` (em làm gì và AI làm gì), `data/ATTRIBUTION.md` (CV từ đâu), `labels/PROVENANCE.md` (ai gán nhãn gì).
 
 Test: `uv run pytest`.

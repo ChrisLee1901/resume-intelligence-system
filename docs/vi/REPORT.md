@@ -46,7 +46,7 @@ phụ thuộc vào nó (q21-q24, t11-t13, h11-h13) được AI làm lại từ C
 duyệt các đáp án này.
 
 Trích xuất còn được chấm trên *p26-p29* (PDF chữ đơn giản) và *p30-p35* (cột phụ hẹp, chữ dày, ảnh chụp màn hình điện thoại). AI tạo
-các CV này, em duyệt nhãn. p30-p35 theo kiểu bố cục của 20 CV thật; các CV này không nằm trong repo và
+các CV này, em duyệt nhãn. p30-p35 theo kiểu bố cục của 20 CV thật do em tự thu thập, chủ CV đã đồng ý; các CV này không nằm trong repo và
 không gửi lên Gemini API (một trợ lý AI đã xem ảnh thu nhỏ độ phân giải thấp). Holdout gồm p36-p41 (ba ảnh, một scan, một
 PDF chụp, một PDF chữ) và 20 trong 40 câu hỏi làm sau (20 câu còn lại để tinh chỉnh), do AI tạo và em đã duyệt.
 Nhãn tay riêng của em cho p36-p41 trùng chuỗi ở 229/338 giá trị; một trợ lý AI đánh giá phần còn lại là khác định dạng, trừ hai lỗi trong
